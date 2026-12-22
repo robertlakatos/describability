@@ -2,6 +2,8 @@
 
 *[English version](README.md) · Magyar változat*
 
+[![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
+
 Ez a projekt az „Árnyékok és tárgyak: a formális leírhatóság megfigyelési korlátai” című cikk
 eredményeit ellenőrzi a [Lean 4](https://lean-lang.org/) tételbizonyítóban, a
 [Mathlib](https://github.com/leanprover-community/mathlib4) könyvtárra építve. A cikk minden

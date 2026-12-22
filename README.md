@@ -2,6 +2,8 @@
 
 *English · [Magyar változat](README.hu.md)*
 
+[![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
+
 This project checks the results of the paper „Árnyékok és tárgyak: a formális leírhatóság
 megfigyelési korlátai” ("Shadows and Objects: the Observational Limits of Formal Describability")
 in the [Lean 4](https://lean-lang.org/) theorem prover, building on the
