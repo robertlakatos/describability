@@ -6,7 +6,7 @@ Dátum: 2026-12-22
 
 Mindkét cél teljesült. A feladaton túl formalizálva van a 8. lemma, a 9. tétel, valamint az 1. és a 2. tétel kiszámíthatósági része. A második körben („könnyű és közepes csomag”) elkészült a 3., az 5. és a 6. tétel, a 4. tétel (a) része, valamint a 12. állítás H1 és H3 sora. A harmadik körben elkészült a nyelv Gödel-számozása, és erre építve a 13. állítás teljes egészében, valamint a 14. tétel (a) része. A negyedik körben elkészült az aritmetizálás: a primitív rekurzív függvények reprezentálhatósága az aritmetika nyelvén. Ebből bizonyítva van, hogy χ_TA nem kiszámítható (a cikkben Tarski tételére hivatkozó lépés), valamint a 11. lemma egy konkrét Π₁-felsorolásra. Így a korábbi két átvett feltétel megszűnt: a 13. állítás „H5 minden gépet kizár” része és a 12. állítás H3 sora is feltétel nélkül bizonyított. Az ötödik körben elkészült a 12. állítás H2 és H4 sora. A H4 sorhoz meg kellett építeni a Peano-aritmetika levezetési rendszerét (primitív rekurzív bizonyításellenőrzéssel), bizonyítani a helyességét és Σ₁-teljességét, és erre építve a Rosser-érvet. Ezzel a 12. állítás táblázatának mind a négy sora formalizálva van. A hatodik körben elkészült a 4. tétel (b) része (de Leeuw–Moore–Shannon–Shapiro, Sacks: amit véletlent használó gép pozitív valószínűséggel előállít, az kiszámítható) és a (c) rész második fele, így a 4. tétel teljes. A hetedik körben elkészült a 14. tétel (b) része és a 15. következmény, W-re és Kleene O-ra is. Ezzel a cikk mindegyik számozott tétele, lemmája, állítása és következménye szerepel a formalizálásban, átvett feltétel nélkül. A nyolcadik körben a projekt új nevet kapott (`Describability`), független validáláson ment át (két külső kernel-ellenőrző és három független tartalmi átnézés, lásd „Validálás”), és a cikk öt számozatlan, de bizonyítással ellátott kijelentése is formalizálva lett; az ehhez használt definíciós választásokat (Σ¹₁ normálalakban, hiperaritmetikus := Δ¹₁) lásd az eltéréseknél. A kilencedik körben minden olyan állítás gépi bizonyítást kapott, amelyet korábban csak szövegesen indokoltunk: Tarski definiálhatatlansági tétele, a 2.4–2.5. és a 4.4. pont háttérállításai, a 8. lemma és a 9. tétel tetszőleges véges ábécére, a 3. tétel bithosszal mért bonyolultsággal, a 11. lemma és a 12. állítás H1–H3 sora *tetszőleges* kiszámítható Π₁-felsorolásra, a kvantorblokkok összevonása, valamint a 12. állítás H4 sora, a 13. állítás és a 14(a) tétel a cikk saját ábrázolásában (mondat-felsorolás, egy számba kódolt válaszpár). W-ről és O-ról a Π¹₁-nehézség is bizonyítva van; a tizenegyedik körben a Π¹₁-beliség is, így mindkettő Π¹₁-teljes. Ami ezután sem formalizált, azt az „Ami nincs formalizálva” rész sorolja fel, indoklással; a dokumentációból eltávolítottunk minden olyan matematikai állítást, amelyhez nincs gépi bizonyítás és nem kifejezetten irodalmi hivatkozásként szerepel. A tizedik körben a két, addig csak irodalmi hivatkozással alátámasztott definíciós választás is bizonyítást kapott: Kleene normálforma-tétele (a normálalakos Σ¹₁ = a másodrendű aritmetika Σ¹₁-formuláival definiálható), a Suslin–Kleene-tétel (a hiperaritmetikus hierarchiát felépítve: gráfja Δ¹₁ ⇔ f ≤_T H(a) valamely a ∈ O-ra), valamint a projekt PA-kalkulusának egyenértékűsége a tankönyvi, Hilbert-stílusú PA-val. A tizenegyedik körben bizonyítást kapott, hogy W és Kleene O Π¹₁-beli, így (a korábbi Π¹₁-nehézséggel együtt) Π¹₁-teljes.
 
-- A projekt (`Describability/`) hiba nélkül lefordul (`lake build`), tiszta újrafordítással is.
+- A projekt hiba nélkül lefordul (`lake build`), tiszta újrafordítással is.
 - 1044 tétel van benne, és mindegyik után áll egy `#print axioms`.
 - Mind a 1044 csak a `propext`, `Classical.choice` és `Quot.sound` axiómák valamely részhalmazát használja; 48 tétel egyiket sem.
 - Nincs `sorry`, `admit`, saját `axiom`, `native_decide` vagy `implemented_by`.
@@ -17,7 +17,8 @@ Környezet: Lean 4.37.1, Mathlib `v4.37.1` (a gyorsítótárból töltve, forrá
 Újrafordítás:
 
 ```
-cd Describability && lake build
+lake exe cache get          # a Mathlib előfordított változata
+lake build
 ./verification/verify.sh   # a teljes gépi ellenőrzés, lásd lent
 ```
 
@@ -29,46 +30,46 @@ Minden Lean-tétel fölött komment áll. A cikk állításainak megfelelő tét
 
 | Fájl | Tartalom |
 | --- | --- |
-| `Describability/Describability/Tarski.lean` | 1. cél: szintaxis, igazság, helyettesítés, H5, y*, egyértelműség (13. állítás magja) |
-| `Describability/Describability/Cantor.lean` | 2. cél, topológiai rész: 1(a), 8. lemma magja, 9. tétel magja, 2. tétel absztrakt alakja |
-| `Describability/Describability/Thm2.lean` | K (kiszámítható sorozatok); 1(a) és 1(b) teljes alakja, 2. tétel ¬K-ra, 4(c) első állítása |
-| `Describability/Describability/Lemma8.lean` | 8. lemma teljes alakja: kiszámítható Π⁰₁-osztály izolált pontja kiszámítható |
-| `Describability/Describability/Thm9.lean` | 7(a), 7(b) lemma; 9. tétel mindkét állítása; 10. következmény |
-| `Describability/Describability/Sanity.lean` | Ellenőrző példák arra, hogy a definíciók nem üresek vagy triviálisak |
-| `Describability/Describability/Coin.lean` | Érmetörvények a Cantor-téren; 4. tétel (a); 5. tétel |
-| `Describability/Describability/Chaitin.lean` | Kolmogorov-bonyolultság (programkód-szám és bithossz); 3. tétel mindkét mértékkel |
-| `Describability/Describability/FiniteRes.lean` | Cilinderek, teljes variációs távolság, kiszámítható törvény; 6. tétel |
-| `Describability/Describability/Prop12.lean` | 12. állítás, H1 és H3 sor |
-| `Describability/Describability/Godel.lean` | Gödel-számozás: `Term ≃ ℕ`, `Formula ≃ ℕ`, a szintaktikai műveletek primitív rekurzivitása |
-| `Describability/Describability/Prop13.lean` | 13. állítás indexelt alakban (cáfolhatóság, gépek kizárása, formátum); tanúsítási formátum; 14. tétel (a) |
-| `Describability/Describability/Arith.lean` | Aritmetizálás: primitív rekurzív függvények reprezentálhatósága (β-függvény); a megállás formulája; χ_TA nem kiszámítható; „H5 minden gépet kizár” |
-| `Describability/Describability/Sigma1.lean` | Korlátos (Δ₀) formulák; Σ₁-reprezentálhatóság: minden primitív rekurzív F-re z = F(x⃗) ⇔ ∃w δ(w, z, x⃗), δ Δ₀ |
-| `Describability/Describability/Lemma11.lean` | A megállás Σ₁-alakban; primitív rekurzív Δ₀-felismerő és -kiértékelő; a Π₁-mondatok felsorolása; 11. lemma; 12. állítás H1, H3 feltétel nélkül |
-| `Describability/Describability/Prop12H2.lean` | 12. állítás, H2 sor (általános R-re és a konkrét Π₁-felsorolásra) |
-| `Describability/Describability/PA1.lean` | Általános helyettesítés (term a k-adik változó helyére, eltolással); szemantikája; primitív rekurzív |
-| `Describability/Describability/PA2.lean` | A PA levezetési rendszere: axiómák, 12 szabály, primitív rekurzív bizonyításellenőrzés, helyesség |
-| `Describability/Describability/PA3.lean` | Levezetett szabályok (ítéletlogika, egyenlőség, számjegy-aritmetika, korlátos kvantor); Δ₀- és Σ₁-teljesség |
-| `Describability/Describability/Prop12H4.lean` | 12. állítás, H4 sor: Rosser-mondat, H4 definíciója, nem üres, Π⁰₁, minden gépet kizár |
-| `Describability/Describability/Thm4bc.lean` | Véletlent használó gép; sűrűségi lemma a Cantor-téren; 4. tétel (b) és (c) második fele |
-| `Describability/Describability/Hyp1.lean` | Σ¹₁ halmazok és hipotézisek, Δ¹₁, hiperaritmetikus függvény; 14. tétel (b) |
-| `Describability/Describability/Hyp2.lean` | Univerzális Σ¹₁ halmaz, átlós érv; Kleene–Brouwer-rendezés; W; 15. következmény W-re; U-ról W-re vivő visszavezetés |
-| `Describability/Describability/Hyp3.lean` | Kleene O; visszavezetés a rekurziótétellel; 15. következmény O-ra; Π¹₁; W és O Π¹₁-nehéz |
-| `Describability/Describability/Remarks.lean` | A cikk számozatlan kijelentései: H4 kontinuum számossága; H3 = H1 ∩ H2; H2, H3 topologikus cáfolhatósága; nem kiszámítható f formátuma kizárja a gépeket; a megállási idős ellenpélda; W ≠ ∅, 2 ∈ O |
-| `Describability/Describability/Background.lean` | 2.4–2.5. és 4.4. pont: biztosan igazolható = nyílt (mindkét irány), Π⁰₁ = kiszámítható fák ágai, nem üres Π⁰₁-osztály kiszámítható elem nélkül, 7. lemma és Π⁰₁ ⇔ eff. biztosan cáfolható ℕ^ℕ-ben |
-| `Describability/Describability/Undefinability.lean` | Tarski definiálhatatlansági tétele (diagonális lemmával) |
-| `Describability/Describability/FiniteAlphabet.lean` | A 8. lemma és a 9. tétel tetszőleges véges {0, …, k−1} ábécére (blokk-kódolással a Cantor-térre) |
-| `Describability/Describability/Enumerations.lean` | A 11. lemma és a 12. állítás H1–H3 sora tetszőleges kiszámítható Π₁-felsorolásra; kvantorblokk összevonása |
-| `Describability/Describability/Reindexing.lean` | A 12. állítás H4 sora, a 13. állítás és a 14(a) tétel a cikk ábrázolásában (σ-felsorolás, számba kódolt pár); ilyen felsorolás létezése |
-| `Describability/Describability/NormalForm1.lean` | Kleene normálforma, 1. rész: zártsági kalkulus (`Op`, `S11`) a ∃z∀k-alakú Σ¹₁ relációkra (∧, ∨, ∃x, ∀x, ∃f), normálalakra hozás |
-| `Describability/Describability/NormalForm2.lean` | Kleene normálforma, 2. rész: másodrendű aritmetika nyelve és szemantikája, Σ¹₁-formulák; `kleene_normal_form`, `kleene_normal_form_cl`, `hyperarithmetic_iff_formula` |
-| `Describability/Describability/Hyperarithmetic1.lean` | Hiperaritmetikus hierarchia: <_O és jólfundáltsága, relativizált ugrás, Turing-visszavezetés, H(a) halmazok, `HYP` |
-| `Describability/Describability/Hyperarithmetic2.lean` | Δ-zártsági kalkulus; H(a) gráfja Δ¹₁; Suslin–Kleene, HYP ⇒ Δ¹₁ |
-| `Describability/Describability/Hyperarithmetic3.lean` | Fák rangja (`Acc.rank`), rangösszevetés, beágyazások; Σ¹₁-korlátossági tétel |
-| `Describability/Describability/Hyperarithmetic4.lean` | O-jelölések a kiszámítható fa csúcsaihoz (rekurziótétellel), H-szeletek |
-| `Describability/Describability/Hyperarithmetic5.lean` | Effektív transzfinit rekurzió; Suslin–Kleene, Δ¹₁ ⇒ HYP; `suslin_kleene` |
-| `Describability/Describability/PAEquiv1.lean` … `PAEquiv5.lean` | Tankönyvi Hilbert-PA (`HProv`) és a projekt szekventkalkulusa (`Prov`) egyenértékűsége; `pa_equivalence` |
-| `Describability/Describability/Pi11Complete.lean` | W ∈ Π¹₁, O ∈ Π¹₁ (O mint legkisebb aritmetikusan zárt halmaz); W és O Π¹₁-teljes |
-| `Describability/verification/` | A gépi ellenőrzés szkriptje (`verify.sh`), axióma-audit, névlista a független kernelhez |
+| `Describability/Tarski.lean` | 1. cél: szintaxis, igazság, helyettesítés, H5, y*, egyértelműség (13. állítás magja) |
+| `Describability/Cantor.lean` | 2. cél, topológiai rész: 1(a), 8. lemma magja, 9. tétel magja, 2. tétel absztrakt alakja |
+| `Describability/Thm2.lean` | K (kiszámítható sorozatok); 1(a) és 1(b) teljes alakja, 2. tétel ¬K-ra, 4(c) első állítása |
+| `Describability/Lemma8.lean` | 8. lemma teljes alakja: kiszámítható Π⁰₁-osztály izolált pontja kiszámítható |
+| `Describability/Thm9.lean` | 7(a), 7(b) lemma; 9. tétel mindkét állítása; 10. következmény |
+| `Describability/Sanity.lean` | Ellenőrző példák arra, hogy a definíciók nem üresek vagy triviálisak |
+| `Describability/Coin.lean` | Érmetörvények a Cantor-téren; 4. tétel (a); 5. tétel |
+| `Describability/Chaitin.lean` | Kolmogorov-bonyolultság (programkód-szám és bithossz); 3. tétel mindkét mértékkel |
+| `Describability/FiniteRes.lean` | Cilinderek, teljes variációs távolság, kiszámítható törvény; 6. tétel |
+| `Describability/Prop12.lean` | 12. állítás, H1 és H3 sor |
+| `Describability/Godel.lean` | Gödel-számozás: `Term ≃ ℕ`, `Formula ≃ ℕ`, a szintaktikai műveletek primitív rekurzivitása |
+| `Describability/Prop13.lean` | 13. állítás indexelt alakban (cáfolhatóság, gépek kizárása, formátum); tanúsítási formátum; 14. tétel (a) |
+| `Describability/Arith.lean` | Aritmetizálás: primitív rekurzív függvények reprezentálhatósága (β-függvény); a megállás formulája; χ_TA nem kiszámítható; „H5 minden gépet kizár” |
+| `Describability/Sigma1.lean` | Korlátos (Δ₀) formulák; Σ₁-reprezentálhatóság: minden primitív rekurzív F-re z = F(x⃗) ⇔ ∃w δ(w, z, x⃗), δ Δ₀ |
+| `Describability/Lemma11.lean` | A megállás Σ₁-alakban; primitív rekurzív Δ₀-felismerő és -kiértékelő; a Π₁-mondatok felsorolása; 11. lemma; 12. állítás H1, H3 feltétel nélkül |
+| `Describability/Prop12H2.lean` | 12. állítás, H2 sor (általános R-re és a konkrét Π₁-felsorolásra) |
+| `Describability/PA1.lean` | Általános helyettesítés (term a k-adik változó helyére, eltolással); szemantikája; primitív rekurzív |
+| `Describability/PA2.lean` | A PA levezetési rendszere: axiómák, 12 szabály, primitív rekurzív bizonyításellenőrzés, helyesség |
+| `Describability/PA3.lean` | Levezetett szabályok (ítéletlogika, egyenlőség, számjegy-aritmetika, korlátos kvantor); Δ₀- és Σ₁-teljesség |
+| `Describability/Prop12H4.lean` | 12. állítás, H4 sor: Rosser-mondat, H4 definíciója, nem üres, Π⁰₁, minden gépet kizár |
+| `Describability/Thm4bc.lean` | Véletlent használó gép; sűrűségi lemma a Cantor-téren; 4. tétel (b) és (c) második fele |
+| `Describability/Hyp1.lean` | Σ¹₁ halmazok és hipotézisek, Δ¹₁, hiperaritmetikus függvény; 14. tétel (b) |
+| `Describability/Hyp2.lean` | Univerzális Σ¹₁ halmaz, átlós érv; Kleene–Brouwer-rendezés; W; 15. következmény W-re; U-ról W-re vivő visszavezetés |
+| `Describability/Hyp3.lean` | Kleene O; visszavezetés a rekurziótétellel; 15. következmény O-ra; Π¹₁; W és O Π¹₁-nehéz |
+| `Describability/Remarks.lean` | A cikk számozatlan kijelentései: H4 kontinuum számossága; H3 = H1 ∩ H2; H2, H3 topologikus cáfolhatósága; nem kiszámítható f formátuma kizárja a gépeket; a megállási idős ellenpélda; W ≠ ∅, 2 ∈ O |
+| `Describability/Background.lean` | 2.4–2.5. és 4.4. pont: biztosan igazolható = nyílt (mindkét irány), Π⁰₁ = kiszámítható fák ágai, nem üres Π⁰₁-osztály kiszámítható elem nélkül, 7. lemma és Π⁰₁ ⇔ eff. biztosan cáfolható ℕ^ℕ-ben |
+| `Describability/Undefinability.lean` | Tarski definiálhatatlansági tétele (diagonális lemmával) |
+| `Describability/FiniteAlphabet.lean` | A 8. lemma és a 9. tétel tetszőleges véges {0, …, k−1} ábécére (blokk-kódolással a Cantor-térre) |
+| `Describability/Enumerations.lean` | A 11. lemma és a 12. állítás H1–H3 sora tetszőleges kiszámítható Π₁-felsorolásra; kvantorblokk összevonása |
+| `Describability/Reindexing.lean` | A 12. állítás H4 sora, a 13. állítás és a 14(a) tétel a cikk ábrázolásában (σ-felsorolás, számba kódolt pár); ilyen felsorolás létezése |
+| `Describability/NormalForm1.lean` | Kleene normálforma, 1. rész: zártsági kalkulus (`Op`, `S11`) a ∃z∀k-alakú Σ¹₁ relációkra (∧, ∨, ∃x, ∀x, ∃f), normálalakra hozás |
+| `Describability/NormalForm2.lean` | Kleene normálforma, 2. rész: másodrendű aritmetika nyelve és szemantikája, Σ¹₁-formulák; `kleene_normal_form`, `kleene_normal_form_cl`, `hyperarithmetic_iff_formula` |
+| `Describability/Hyperarithmetic1.lean` | Hiperaritmetikus hierarchia: <_O és jólfundáltsága, relativizált ugrás, Turing-visszavezetés, H(a) halmazok, `HYP` |
+| `Describability/Hyperarithmetic2.lean` | Δ-zártsági kalkulus; H(a) gráfja Δ¹₁; Suslin–Kleene, HYP ⇒ Δ¹₁ |
+| `Describability/Hyperarithmetic3.lean` | Fák rangja (`Acc.rank`), rangösszevetés, beágyazások; Σ¹₁-korlátossági tétel |
+| `Describability/Hyperarithmetic4.lean` | O-jelölések a kiszámítható fa csúcsaihoz (rekurziótétellel), H-szeletek |
+| `Describability/Hyperarithmetic5.lean` | Effektív transzfinit rekurzió; Suslin–Kleene, Δ¹₁ ⇒ HYP; `suslin_kleene` |
+| `Describability/PAEquiv1.lean` … `PAEquiv5.lean` | Tankönyvi Hilbert-PA (`HProv`) és a projekt szekventkalkulusa (`Prov`) egyenértékűsége; `pa_equivalence` |
+| `Describability/Pi11Complete.lean` | W ∈ Π¹₁, O ∈ Π¹₁ (O mint legkisebb aritmetikusan zárt halmaz); W és O Π¹₁-teljes |
+| `verification/` | A gépi ellenőrzés szkriptje (`verify.sh`), axióma-audit, névlista a független kernelhez |
 
 ## Mi fordult le
 
@@ -432,7 +433,7 @@ A bizonyítás a tizedik kör Δ-kalkulusát (`Dl`, `Hyperarithmetic2.lean`) és
 3. Tiltott kulcsszavak: `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, `extern`, `ofReduceBool`, `debug.skipKernelTC`. Egyik sincs.
 4. Axióma-audit (`AxiomAudit.lean`): egy Lean-metaprogram a lefordított környezet *minden* `Describability.*` deklarációján (3599 db, köztük a definíciók és az automatikusan generált segédtételek) kiszámítja a felhasznált axiómákat. Tiltott axióma nincs.
 5. Kernel-újrajátszás (`leanchecker`): mind a 43 modul deklarációit újra átfuttatja a Lean kernelén.
-6. Független kernel (`nanoda`, Rustban írt külső típusellenőrző): az összes `Describability.*` deklaráció teljes függőségi lezártját (38 364 deklaráció a core-ból, a Mathlibből és a projektből) exportálja, és csak a három megengedett axiómát engedve újra ellenőrzi. Típusellenőrzési hiba nincs. (A kimenetben szereplő „Unable to print axioms” üzenet a nanoda kiírási lépéséé, nem a típusellenőrzésé; a nyolcadik körben is megjelent.) Negatív próba: ha a `Classical.choice` nincs engedélyezve, az ellenőrzés elbukik, tehát az eszköz valóban ellenőriz.
+6. Független kernel (`nanoda`, Rustban írt külső típusellenőrző): az összes `Describability.*` deklaráció teljes függőségi lezártját (38 365 deklaráció a core-ból, a Mathlibből és a projektből) exportálja, és csak a három megengedett axiómát engedve újra ellenőrzi. Típusellenőrzési hiba nincs. (A kimenetben szereplő „Unable to print axioms” üzenet a nanoda kiírási lépéséé, nem a típusellenőrzésé; a nyolcadik körben is megjelent.) Negatív próba: ha a `Classical.choice` nincs engedélyezve, az ellenőrzés elbukik, tehát az eszköz valóban ellenőriz.
 
 A `lean4lean` (harmadik független kernel) a toolchainben lévő változatban nem tudja olvasni az .olean fájlokat („incompatible header”), ezért kimaradt.
 

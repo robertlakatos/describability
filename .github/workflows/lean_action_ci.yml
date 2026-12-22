@@ -1,0 +1,22 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      # Installs elan and the pinned toolchain, fetches the Mathlib cache and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+      # Full machine verification: clean rebuild, theorem / #print axioms counts, forbidden
+      # keywords, axiom audit, kernel replay (steps not available in the toolchain are skipped).
+      - name: Machine verification
+        run: ./verification/verify.sh

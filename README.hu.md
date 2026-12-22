@@ -12,7 +12,7 @@ választások egyenértékűsége a tankönyvi alakkal is bizonyított (Kleene n
 Suslin–Kleene-tétel, a PA-kalkulus és a tankönyvi PA egyenértékűsége). Ami nincs formalizálva
 (a cikk egy irodalmi hivatkozása és a gépmodell választása), azt az 5. szakasz sorolja fel.
 
-Részletes, körönkénti munkanapló és minden eltérés indoklása (angolul): [`REPORT.md`](REPORT.md).
+Részletes, körönkénti munkanapló és minden eltérés indoklása: [`REPORT.md`](REPORT.md).
 
 ---
 
@@ -291,7 +291,7 @@ tankönyvi alakkal való egyenértékűsége is. Nincs formalizálva:
 | Tiltott kulcsszavak (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | nincs |
 | Axióma-audit a lefordított környezet mind a 3599 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
 | Kernel-újrajátszás (`leanchecker`), mind a 43 modul | hibátlan |
-| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 38 364 deklaráció | hibátlan |
+| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 38 365 deklaráció | hibátlan |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -310,7 +310,8 @@ Követelmény: [elan](https://github.com/leanprover/elan). A `lean-toolchain` f�
 4.37.1-et, a `lakefile.toml` a Mathlib `v4.37.1`-et rögzíti.
 
 ```bash
-cd Describability
+git clone https://github.com/robertlakatos/describability.git
+cd describability
 lake exe cache get          # a Mathlib előfordított változata (forrásból fordítás helyett)
 lake build                  # a projekt fordítása, a #print axioms kimenetekkel
 ./verification/verify.sh   # a teljes gépi ellenőrzés (6 lépés)
@@ -321,7 +322,7 @@ Egy fájl önálló ellenőrzése: `lake env lean Describability/Hyp1.lean`.
 ## 8. Fájlszerkezet
 
 ```
-Describability/
+describability/
 ├── Describability.lean          a gyökérmodul (minden fájlt importál)
 ├── Describability/
 │   ├── Tarski.lean           szintaxis, igazság, H5, y* egyértelműsége (13. állítás magja)
@@ -360,6 +361,7 @@ Describability/
 │   ├── verify.sh          a teljes gépi ellenőrzés
 │   ├── AxiomAudit.lean       axióma-audit minden deklarációra
 │   └── Names.lean            névlista a független kernel exportjához
+├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
 ├── lakefile.toml
 └── lean-toolchain
 ```

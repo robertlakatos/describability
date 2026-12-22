@@ -12,21 +12,26 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 fail=0
 ok()  { echo "  OK  $*"; }
-bad() { echo "  HIBA $*"; fail=1; }
+bad() { echo "  ERROR $*"; fail=1; }
+# Code lines only: drop the lines that start inside a block comment (/- ... -/, /-- ... -/,
+# /-! ... -/, nested), so that a comment line beginning with "theorem" is not counted.
+code() { awk '{ if (d == 0) print; n = split($0, c, ""); for (i = 1; i < n; i++) {
+  if (c[i] == "/" && c[i+1] == "-") { d++; i++ } else if (c[i] == "-" && c[i+1] == "/" && d > 0) { d--; i++ } } }' "$@"; }
+THM='^(@\[[^]]*\] )?(private )?theorem '
 
 echo "[1] Clean build"
 rm -rf .lake/build
 if lake build > "$TMP/build.log" 2>&1; then ok "lake build"; else bad "lake build (see the log)"; tail -20 "$TMP/build.log"; fi
 
 echo "[2] Theorems and #print axioms"
-nthm=$(cat Describability/*.lean | grep -cE '^(@\[[^]]*\] )?(private )?theorem ')
-nprint=$(cat Describability/*.lean | grep -c '^#print axioms')
+nthm=$(for f in Describability/*.lean; do code "$f"; done | grep -cE "$THM")
+nprint=$(for f in Describability/*.lean; do code "$f"; done | grep -c '^#print axioms')
 nout=$(grep -cE 'depends on axioms|does not depend on any axioms' "$TMP/build.log")
 nfree=$(grep -c 'does not depend on any axioms' "$TMP/build.log")
 echo "      theorems: $nthm, #print axioms: $nprint, outputs: $nout, axiom-free: $nfree"
 [ "$nthm" = "$nprint" ] && [ "$nprint" = "$nout" ] && ok "every theorem is followed by #print axioms" || bad "counts differ"
 for f in Describability/*.lean; do
-  t=$(grep -cE '^(@\[[^]]*\] )?(private )?theorem ' "$f"); p=$(grep -c '^#print axioms' "$f")
+  t=$(code "$f" | grep -cE "$THM"); p=$(code "$f" | grep -c '^#print axioms')
   [ "$t" = "$p" ] || bad "$f: $t theorems, $p #print"
 done
 others=$(grep -oE 'depends on axioms: \[[^]]*\]' "$TMP/build.log" | sed 's/.*\[//; s/\]//' | tr ',' '\n' \
@@ -39,15 +44,22 @@ hits=$(grep -nE '\bsorry\b|\badmit\b|^axiom |native_decide|implemented_by|\bunsa
 [ -z "$hits" ] && ok "no sorry/admit/axiom/native_decide/implemented_by/unsafe/opaque" || bad "$hits"
 
 echo "[4] Axiom audit of every declaration"
-lake env lean verification/AxiomAudit.lean 2>&1 | grep -v 'module system' | sed 's/^/      /'
-lake env lean verification/AxiomAudit.lean 2>&1 | grep -q 'FORBIDDEN AXIOMS: none' && ok "axiom audit" || bad "axiom audit"
+lake env lean verification/AxiomAudit.lean > "$TMP/audit.log" 2>&1
+grep -v 'module system' "$TMP/audit.log" | sed 's/^/      /'
+grep -q 'FORBIDDEN AXIOMS: none' "$TMP/audit.log" && ! grep -q 'FORBIDDEN:' "$TMP/audit.log" \
+  && ok "axiom audit" || bad "axiom audit"
 
 echo "[5] Kernel replay (leanchecker)"
-for f in Describability/*.lean; do
-  m="Describability.$(basename "$f" .lean)"
-  lake env "$TC/leanchecker" "$m" > "$TMP/lc.log" 2>&1 || { bad "leanchecker $m"; cat "$TMP/lc.log"; }
-done
-[ $fail = 0 ] && ok "all $(ls Describability/*.lean | wc -l) modules"
+if [ -x "$TC/leanchecker" ]; then
+  lcfail=0
+  for f in Describability/*.lean; do
+    m="Describability.$(basename "$f" .lean)"
+    lake env "$TC/leanchecker" "$m" > "$TMP/lc.log" 2>&1 || { bad "leanchecker $m"; cat "$TMP/lc.log"; lcfail=1; }
+  done
+  [ $lcfail = 0 ] && ok "all $(ls Describability/*.lean | wc -l) modules"
+else
+  echo "      (skipped: leanchecker not found in the toolchain)"
+fi
 
 echo "[6] Independent kernel (nanoda)"
 if [ -x "$TC/leanexport" ] && [ -x "$TC/nanoda_bin" ]; then

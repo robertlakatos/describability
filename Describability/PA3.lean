@@ -5,9 +5,8 @@ import Describability.PA2
 
 The Rosser argument (H4: "excludes every machine") needs PA to decide the bounded (Δ₀)
 sentences: it proves the true ones, and proves the negation of the false ones (`delta0_complete`).
-For this we build up here the necessary derived rules: propositional logic, equality,
-axiom instances, evaluation of closed terms, comparison of numerals, bounded
-quantifiers.
+For this we build up here the necessary derived rules: propositional logic, equality, axiom
+instances, evaluation of closed terms, comparison of numerals, bounded quantifiers.
 -/
 
 namespace Describability

@@ -14,7 +14,7 @@ Suslin–Kleene theorem, the equivalence of the PA calculus with textbook PA). W
 formalized (one literature reference of the paper and the choice of machine model) is listed in
 Section 5.
 
-A detailed round-by-round work log and the justification of every deviation: [`REPORT.md`](REPORT.md).
+A detailed round-by-round work log and the justification of every deviation (in Hungarian): [`REPORT.md`](REPORT.md).
 
 ---
 
@@ -296,7 +296,7 @@ the definitional choices with the textbook form. Not formalized:
 | Forbidden keywords (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | none |
 | Axiom audit on all 3599 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
 | Kernel replay (`leanchecker`), all 43 modules | no errors |
-| Independent external kernel (`nanoda`, Rust): the full dependency closure, 38 364 declarations | no errors |
+| Independent external kernel (`nanoda`, Rust): the full dependency closure, 38 365 declarations | no errors |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -315,7 +315,8 @@ Requirement: [elan](https://github.com/leanprover/elan). The `lean-toolchain` fi
 4.37.1, and `lakefile.toml` pins Mathlib `v4.37.1`.
 
 ```bash
-cd Describability
+git clone https://github.com/robertlakatos/describability.git
+cd describability
 lake exe cache get          # precompiled Mathlib (instead of building from source)
 lake build                  # build the project, with the #print axioms outputs
 ./verification/verify.sh   # the full machine verification (6 steps)
@@ -326,7 +327,7 @@ Checking a single file on its own: `lake env lean Describability/Hyp1.lean`.
 ## 8. File structure
 
 ```
-Describability/
+describability/
 ├── Describability.lean          the root module (imports every file)
 ├── Describability/
 │   ├── Tarski.lean           syntax, truth, H5, uniqueness of y* (core of Proposition 13)
@@ -365,6 +366,7 @@ Describability/
 │   ├── verify.sh          the full machine verification
 │   ├── AxiomAudit.lean       axiom audit for every declaration
 │   └── Names.lean            name list for the independent kernel's export
+├── .github/workflows/        CI: build and full machine verification on every push
 ├── lakefile.toml
 └── lean-toolchain
 ```

@@ -353,9 +353,9 @@ theorem H4_nonempty : H4.Nonempty := ⟨trueArith, trueArith_mem_H4⟩
 /-! ### H4 excludes all machines (Rosser) -/
 
 /-- In the paper: Proposition 12, row H4, first column: H4 has no computable element. The paper
-cites the theorems of Gödel (1931) and Rosser (1936). Here, Rosser's argument: by the recursion
-theorem there is a program e that outputs 1 on input 0 if ω asserts its own Rosser sentence ρ_e,
-and 0 otherwise. If it outputs 1, PA ⊢ ¬ρ_e, so ω also asserts ¬ρ_e: contradiction. If it
+cites the theorems of Gödel (1931) and Rosser (1936). Here, Rosser's argument: by the
+recursion theorem there is a program e that outputs 1 on input 0 if ω asserts its own Rosser
+sentence ρ_e, and 0 otherwise. If it outputs 1, PA ⊢ ¬ρ_e, so ω also asserts ¬ρ_e: contradiction. If it
 outputs 0, PA ⊢ ρ_e, so ω asserts ρ_e: contradiction. -/
 theorem H4_excludes : ExcludesMachines H4 := by
   intro ω hω hcomp

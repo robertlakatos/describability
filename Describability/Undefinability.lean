@@ -5,8 +5,8 @@ import Describability.Prop12H4
 
 In the proof of Proposition 13 (and in the remark after Theorem 5) the paper cites Tarski's (1936)
 theorem: "arithmetical truth is not definable" in the language of arithmetic. Proposition 13 only
-needs the consequence (χ_TA is not computable, `chiTA_not_computable`); here we also prove the
-theorem itself, with the usual diagonal lemma.
+needs the consequence (χ_TA is not computable, `chiTA_not_computable`); here we also prove
+the theorem itself, with the usual diagonal lemma.
 
 **Claim.** There is no formula τ(x) (with a single free variable) such that for every sentence σ,
 τ(⌜σ⌝) is true exactly when σ is true (`tarski_undefinability`).
