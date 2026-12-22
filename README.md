@@ -63,6 +63,9 @@ finite observations about whether a behaviour can be produced by a formal system
      capability can be certified by a surely refutable hypothesis (Proposition 13, 14(a)).
    - A non-hyperarithmetic capability, however, cannot be certified this way in any format
      (14(b), Corollary 15).
+   - Conversely, every hyperarithmetic capability can be certified by an effectively surely
+     refutable hypothesis (converse of 14(b), proved here; not stated in the paper). So the
+     boundary is exactly the hyperarithmetic functions.
 
 ---
 
@@ -120,6 +123,7 @@ The table of Proposition 12, as the Lean theorems state it:
 | Proposition 13 | H5, given by Tarski witnesses, is a singleton, eff. surely refutable, and excludes all machines; χ_TA has such a format | `prop13_singleton`, `prop13_refutable`, `prop13_excludes`, `prop13_format`; in the paper's representation (y ∈ ℕ^ℕ, σ-enumeration) `SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP` | `Prop13.lean`, `Arith.lean`, `Tarski.lean`, `Reindexing.lean` |
 | Theorem 14(a) | Every arithmetical f has an eff. surely refutable certification format | `thm14a`; in the paper's representation `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
 | Theorem 14(b) | A non-hyperarithmetic f has no format with a Σ¹₁ (hence eff. surely refutable or verifiable in the limit) hypothesis | `thm14b`, `thm14b_special` | `Hyp1.lean` |
+| Converse of 14(b) (not in the paper) | Every hyperarithmetic f has an eff. surely refutable format; hence f is hyperarithmetic ⇔ it has such a format | `thm14_converse`, `thm14_iff` | `Thm14Converse.lean` |
 | Corollary 15, W | Recognizing computable well-orderings has no such format | `cor15` | `Hyp2.lean` |
 | Corollary 15, O | Neither does recognizing Kleene's O | `cor15_O` | `Hyp3.lean` |
 
@@ -217,6 +221,10 @@ up to the extent needed.
 - **Theorem 14(b)** (`Hyp1.lean`). The paper uses Kreisel's basis theorem; it is not needed.
   Since Φ^y = f for every y ∈ H, both the graph of f and its complement are directly Σ¹₁, so f
   is hyperarithmetic (Δ¹₁).
+- **Converse of 14(b)** (`Thm14Converse.lean`). The graph of f is Σ¹₁:
+  f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A behaviour carries a value for every n together with a
+  witness z; H = "every value has a valid witness" is a Π⁰₁ class, nonempty (true values with
+  their witnesses), and each of its elements carries exactly f.
 - **Corollary 15** (`Hyp2.lean`, `Hyp3.lean`). The paper takes it by citation that W and O are
   not hyperarithmetic. Here this is proved, and in a stronger form: neither is Σ¹₁.
   - Universal Σ¹₁ set → diagonal set → computable reduction.
@@ -294,11 +302,11 @@ the definitional choices with the textbook form. Not formalized:
 | Step | Result |
 | --- | --- |
 | Clean rebuild | no errors |
-| Theorems / `#print axioms` / outputs | 1044 / 1044 / 1044, matching per file as well |
+| Theorems / `#print axioms` / outputs | 1055 / 1055 / 1055, matching per file as well |
 | Forbidden keywords (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | none |
-| Axiom audit on all 3599 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
-| Kernel replay (`leanchecker`), all 43 modules | no errors |
-| Independent external kernel (`nanoda`, Rust): the full dependency closure, 38 365 declarations | no errors |
+| Axiom audit on all 3632 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
+| Kernel replay (`leanchecker`), all 44 modules | no errors |
+| Independent external kernel (`nanoda`, Rust): the full dependency closure, 38 392 declarations | no errors |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -352,6 +360,7 @@ describability/
 │   ├── Prop12H4.lean         Rosser sentence; Proposition 12, H4
 │   ├── Prop13.lean           Proposition 13, certification format, 14(a)
 │   ├── Hyp1.lean             Σ¹₁, Δ¹₁, hyperarithmetic; 14(b)
+│   ├── Thm14Converse.lean    converse of 14(b): hyperarithmetic ⇔ eff. surely refutable format
 │   ├── Hyp2.lean             universal Σ¹₁ set, Kleene–Brouwer, W; Corollary 15 (W)
 │   ├── Hyp3.lean             Kleene's O; Corollary 15 (O); W, O Π¹₁-hard
 │   ├── Pi11Complete.lean    W, O in Π¹₁, hence Π¹₁-complete

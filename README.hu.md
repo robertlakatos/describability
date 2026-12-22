@@ -63,6 +63,9 @@ véges megfigyelésekből arról, hogy egy viselkedés előállítható-e formá
      tanúsítható biztosan cáfolható hipotézissel (13. állítás, 14(a)).
    - Nem hiperaritmetikus képesség viszont semmilyen formátumban nem tanúsítható így
      (14(b), 15. következmény).
+   - Megfordítva: minden hiperaritmetikus képesség tanúsítható effektíven biztosan cáfolható
+     hipotézissel (a 14(b) megfordítása, itt bizonyítva; a cikkben nem szerepel). A határ tehát
+     pontosan a hiperaritmetikus függvényeknél húzódik.
 
 ---
 
@@ -119,6 +122,7 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 | 13. állítás | A Tarski-tanúkkal megadott H5 egyelemű, eff. biztosan cáfolható, és minden gépet kizár; χ_TA-nak van ilyen formátuma | `prop13_singleton`, `prop13_refutable`, `prop13_excludes`, `prop13_format`; a cikk ábrázolásában (y ∈ ℕ^ℕ, σ-felsorolás) `SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP` | `Prop13.lean`, `Arith.lean`, `Tarski.lean`, `Reindexing.lean` |
 | 14. tétel (a) | Minden aritmetikus f-nek van eff. biztosan cáfolható tanúsítási formátuma | `thm14a`; a cikk ábrázolásában `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
 | 14. tétel (b) | Nem hiperaritmetikus f-nek nincs Σ¹₁ (így eff. biztosan cáfolható vagy határértékben igazolható) hipotézisű formátuma | `thm14b`, `thm14b_special` | `Hyp1.lean` |
+| A 14(b) megfordítása (a cikkben nincs) | Minden hiperaritmetikus f-nek van eff. biztosan cáfolható formátuma; így f pontosan akkor hiperaritmetikus, ha van ilyen formátuma | `thm14_converse`, `thm14_iff` | `Thm14Converse.lean` |
 | 15. következmény, W | A kiszámítható jólrendezések felismerésének nincs ilyen formátuma | `cor15` | `Hyp2.lean` |
 | 15. következmény, O | Kleene O felismerésének sincs | `cor15_O` | `Hyp3.lean` |
 
@@ -214,6 +218,10 @@ szükséges mértékig a projekt építi fel.
 - **14(b) tétel** (`Hyp1.lean`). A cikk Kreisel bázistételét használja, erre nincs szükség.
   Mivel Φ^y = f minden y ∈ H-ra, f gráfja és komplementere is közvetlenül Σ¹₁, tehát f
   hiperaritmetikus (Δ¹₁).
+- **A 14(b) megfordítása** (`Thm14Converse.lean`). f gráfja Σ¹₁:
+  f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A viselkedés minden n-re egy értéket és hozzá egy z tanút
+  hordoz; H = „minden értéknek érvényes tanúja van” Π⁰₁-osztály, nem üres (a valódi értékek a
+  tanúikkal), és minden eleme pontosan f-et hordozza.
 - **15. következmény** (`Hyp2.lean`, `Hyp3.lean`). A cikk hivatkozással veszi át, hogy W és O
   nem hiperaritmetikus. Itt ez bizonyítva van, sőt erősebben: egyik sem Σ¹₁.
   - Univerzális Σ¹₁ halmaz → átlós halmaz → kiszámítható visszavezetés.
@@ -289,11 +297,11 @@ tankönyvi alakkal való egyenértékűsége is. Nincs formalizálva:
 | Lépés | Eredmény |
 | --- | --- |
 | Tiszta újrafordítás | hibátlan |
-| Tételek / `#print axioms` / kimenetek | 1044 / 1044 / 1044, fájlonként is egyezik |
+| Tételek / `#print axioms` / kimenetek | 1055 / 1055 / 1055, fájlonként is egyezik |
 | Tiltott kulcsszavak (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | nincs |
-| Axióma-audit a lefordított környezet mind a 3599 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
-| Kernel-újrajátszás (`leanchecker`), mind a 43 modul | hibátlan |
-| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 38 365 deklaráció | hibátlan |
+| Axióma-audit a lefordított környezet mind a 3632 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
+| Kernel-újrajátszás (`leanchecker`), mind a 44 modul | hibátlan |
+| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 38 392 deklaráció | hibátlan |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -347,6 +355,7 @@ describability/
 │   ├── Prop12H4.lean         Rosser-mondat; 12. állítás, H4
 │   ├── Prop13.lean           13. állítás, tanúsítási formátum, 14(a)
 │   ├── Hyp1.lean             Σ¹₁, Δ¹₁, hiperaritmetikus; 14(b)
+│   ├── Thm14Converse.lean    a 14(b) megfordítása: hiperaritmetikus ⇔ eff. biztosan cáfolható formátum
 │   ├── Hyp2.lean             univerzális Σ¹₁ halmaz, Kleene–Brouwer, W; 15. következmény (W)
 │   ├── Hyp3.lean             Kleene O; 15. következmény (O); W, O Π¹₁-nehéz
 │   ├── Pi11Complete.lean    W, O Π¹₁-beli, tehát Π¹₁-teljes
