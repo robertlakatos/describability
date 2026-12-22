@@ -162,7 +162,7 @@ The table of Proposition 12, as the Lean theorems state it:
 | The paper's statement | Lean theorem | Provenance |
 | --- | --- | --- |
 | Corollary 10, singleton case | `CantorSpace.cor10`, `CantorSpace.cor10_singleton` | Kelly & Schulte (1995), Lemma 7.B.4 |
-| Proposition 13 (truth + least witnesses, Π⁰₁ singleton) | `prop13_singleton`, `prop13_refutable`, `prop13_excludes` | Kelly & Schulte (1995), Lemmas 7.C.5–7.C.6 (after Hilbert–Bernays); here formulated for the sentences of arithmetic and Tarski's truth conditions |
+| Proposition 13 (truth + least witnesses, Π⁰₁ singleton) | `prop13_singleton`, `prop13_refutable`, `prop13_excludes` | Kelly & Schulte (1995), Lemmas 7.C.5–7.C.6; the authors trace it back to the classical result of Hilbert and Bernays (p. 30) and follow Hinman's (1978, Theorem 4.3) exposition in the proof; here formulated for the sentences of arithmetic and Tarski's truth conditions |
 | 14(b), singleton arithmetical case | `thm14b` | Kelly & Schulte (1995), Lemma 9.2 |
 | Theorem 14, full characterization | `thm14_converse`, `thm14_iff` | known: Monin & Patey (2019); Kihara, Marcone & Pauly (2020), Corollary 3.3 (the member of a Π⁰₁ singleton is hyperarithmetic) |
 | Remark 4.2 (unbounded answers) | `unbounded_counterexample` | consistent with Kelly & Schulte (1995), Theorem 5.1 (infinite observation alphabet) |
@@ -413,3 +413,5 @@ describability/
   Formal Logic* 60(1), 1–12.
 - Cenzer, D. (1999). Π⁰₁ classes in computability theory. In: Griffor (ed.), *Handbook of
   Computability Theory*, North-Holland, 37–85.
+- Hinman, P. G. (1978). *Recursion-Theoretic Hierarchies*. Perspectives in Mathematical Logic.
+  Springer.

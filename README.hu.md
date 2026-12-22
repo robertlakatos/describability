@@ -161,7 +161,7 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 | A cikk állítása | Lean-tétel | Eredet |
 | --- | --- | --- |
 | 10. következmény, egyelemű eset | `CantorSpace.cor10`, `CantorSpace.cor10_singleton` | Kelly & Schulte (1995), Lemma 7.B.4 |
-| 13. állítás (igazság + legkisebb tanúk, Π⁰₁-szingleton) | `prop13_singleton`, `prop13_refutable`, `prop13_excludes` | Kelly & Schulte (1995), Lemma 7.C.5–7.C.6 (Hilbert–Bernays nyomán); itt az aritmetika mondataira és a Tarski-féle igazságfeltételekre fogalmazva |
+| 13. állítás (igazság + legkisebb tanúk, Π⁰₁-szingleton) | `prop13_singleton`, `prop13_refutable`, `prop13_excludes` | Kelly & Schulte (1995), Lemma 7.C.5–7.C.6; a szerzők Hilbert és Bernays klasszikus eredményére vezetik vissza (30. o.), és a bizonyításban Hinman (1978, 4.3. tétel) kifejtését követik; itt az aritmetika mondataira és a Tarski-féle igazságfeltételekre fogalmazva |
 | 14(b), egyelemű aritmetikus eset | `thm14b` | Kelly & Schulte (1995), Lemma 9.2 |
 | 14. tétel, teljes jellemzés | `thm14_converse`, `thm14_iff` | ismert: Monin & Patey (2019); Kihara, Marcone & Pauly (2020), Corollary 3.3 (Π⁰₁-szingleton eleme hiperaritmetikus) |
 | 4.2. megjegyzés (korlátlan válaszok) | `unbounded_counterexample` | összhangban Kelly & Schulte (1995), Theorem 5.1 (végtelen megfigyelési ábécé) |
@@ -407,3 +407,5 @@ describability/
   Formal Logic* 60(1), 1–12.
 - Cenzer, D. (1999). Π⁰₁ classes in computability theory. In: Griffor (szerk.), *Handbook of
   Computability Theory*, North-Holland, 37–85.
+- Hinman, P. G. (1978). *Recursion-Theoretic Hierarchies*. Perspectives in Mathematical Logic.
+  Springer.

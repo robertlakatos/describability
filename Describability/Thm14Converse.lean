@@ -1,15 +1,15 @@
 import Describability.Hyp1
 
 /-!
-# Theorem 14: the converse of part (b)
+# Theorem 14: the full characterization (converse of part (b))
 
-In the paper: Theorem 14(b) says that a function that is not hyperarithmetic has no certification
-format (Φ, H) in which H is effectively surely refutable (`thm14b_special`). Here we prove the
-converse: **every hyperarithmetic function has a certification format in which H is effectively
-surely refutable** (`thm14_converse`), so the two together give a characterization
-(`thm14_iff`). By Theorem 14(a) the arithmetical functions have such a format; the paper's "open
-gap" between 14(a) and 14(b) (the hyperarithmetic but not arithmetical functions) is thereby
-closed for effectively surely refutable formats.
+In the paper: Theorem 14, full characterization. Part (b) says that a function that is not
+hyperarithmetic has no certification format (Φ, H) in which H is effectively surely refutable
+(`thm14b_special`). Here the converse is formalized: **every hyperarithmetic function has a
+certification format in which H is effectively surely refutable** (`thm14_converse`), so the two
+together give the characterization (`thm14_iff`). The characterization is a known result: Monin &
+Patey (2019); Kihara, Marcone & Pauly (2020), Corollary 3.3 (the member of a Π⁰₁ singleton is
+hyperarithmetic). See "Provenance of the results" in the README.
 
 **Proof.** Since f is hyperarithmetic, its graph is Σ¹₁ (in Kleene normal form):
 f(n) = m ⇔ ∃z ∈ ℕ^ℕ ∀k B((n, m), z↾k), with B computable. A behaviour y ∈ ℕ^ℕ carries in
@@ -180,10 +180,9 @@ theorem refutable_HConv {B : ℕ × ℕ → List ℕ → Bool} (hB : Computable�
 
 #print axioms Describability.refutable_HConv
 
-/-- In the paper: Theorem 14, converse of part (b) (not stated in the paper; it closes the
-"open gap" between 14(a) and 14(b) for effectively surely refutable formats): every
-hyperarithmetic function has a certification format (Φ, H) on ℕ^ℕ in which H is effectively
-surely refutable. -/
+/-- In the paper: Theorem 14, full characterization, converse direction of part (b) (a known
+result: Monin & Patey 2019; Kihara, Marcone & Pauly 2020, Corollary 3.3): every hyperarithmetic
+function has a certification format (Φ, H) on ℕ^ℕ in which H is effectively surely refutable. -/
 theorem thm14_converse {f : ℕ → ℕ} (hf : Hyperarithmetic f) :
     ∃ (Φ : List ℕ → ℕ → Option ℕ) (H : Set (ℕ → ℕ)), CertFormat f Φ H ∧ EffSurelyRefutableN H := by
   obtain ⟨⟨B, hB, hBA⟩, -⟩ := hf
@@ -210,8 +209,9 @@ theorem thm14_converse {f : ℕ → ℕ} (hf : Hyperarithmetic f) :
 
 #print axioms Describability.thm14_converse
 
-/-- In the paper: Theorem 14(b) together with its converse: a function is hyperarithmetic exactly
-when it has a certification format (Φ, H) on ℕ^ℕ in which H is effectively surely refutable. -/
+/-- In the paper: Theorem 14, full characterization (part (b) together with its converse; a known
+result, see `thm14_converse`): a function is hyperarithmetic exactly when it has a certification
+format (Φ, H) on ℕ^ℕ in which H is effectively surely refutable. -/
 theorem thm14_iff {f : ℕ → ℕ} :
     Hyperarithmetic f ↔ ∃ (Φ : List ℕ → ℕ → Option ℕ) (H : Set (ℕ → ℕ)),
       CertFormat f Φ H ∧ EffSurelyRefutableN H := by
