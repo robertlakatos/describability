@@ -1,0 +1,474 @@
+# Jelentés: az „Árnyékok és tárgyak” cikk állításainak gépi ellenőrzése Lean 4-ben
+
+Dátum: 2026-12-22
+
+## Összefoglaló
+
+Mindkét cél teljesült. A feladaton túl formalizálva van a 8. lemma, a 9. tétel, valamint az 1. és a 2. tétel kiszámíthatósági része. A második körben („könnyű és közepes csomag”) elkészült a 3., az 5. és a 6. tétel, a 4. tétel (a) része, valamint a 12. állítás H1 és H3 sora. A harmadik körben elkészült a nyelv Gödel-számozása, és erre építve a 13. állítás teljes egészében, valamint a 14. tétel (a) része. A negyedik körben elkészült az aritmetizálás: a primitív rekurzív függvények reprezentálhatósága az aritmetika nyelvén. Ebből bizonyítva van, hogy χ_TA nem kiszámítható (a cikkben Tarski tételére hivatkozó lépés), valamint a 11. lemma egy konkrét Π₁-felsorolásra. Így a korábbi két átvett feltétel megszűnt: a 13. állítás „H5 minden gépet kizár” része és a 12. állítás H3 sora is feltétel nélkül bizonyított. Az ötödik körben elkészült a 12. állítás H2 és H4 sora. A H4 sorhoz meg kellett építeni a Peano-aritmetika levezetési rendszerét (primitív rekurzív bizonyításellenőrzéssel), bizonyítani a helyességét és Σ₁-teljességét, és erre építve a Rosser-érvet. Ezzel a 12. állítás táblázatának mind a négy sora formalizálva van. A hatodik körben elkészült a 4. tétel (b) része (de Leeuw–Moore–Shannon–Shapiro, Sacks: amit véletlent használó gép pozitív valószínűséggel előállít, az kiszámítható) és a (c) rész második fele, így a 4. tétel teljes. A hetedik körben elkészült a 14. tétel (b) része és a 15. következmény, W-re és Kleene O-ra is. Ezzel a cikk mindegyik számozott tétele, lemmája, állítása és következménye szerepel a formalizálásban, átvett feltétel nélkül. A nyolcadik körben a projekt új nevet kapott (`Describability`), független validáláson ment át (két külső kernel-ellenőrző és három független tartalmi átnézés, lásd „Validálás”), és a cikk öt számozatlan, de bizonyítással ellátott kijelentése is formalizálva lett; az ehhez használt definíciós választásokat (Σ¹₁ normálalakban, hiperaritmetikus := Δ¹₁) lásd az eltéréseknél. A kilencedik körben minden olyan állítás gépi bizonyítást kapott, amelyet korábban csak szövegesen indokoltunk: Tarski definiálhatatlansági tétele, a 2.4–2.5. és a 4.4. pont háttérállításai, a 8. lemma és a 9. tétel tetszőleges véges ábécére, a 3. tétel bithosszal mért bonyolultsággal, a 11. lemma és a 12. állítás H1–H3 sora *tetszőleges* kiszámítható Π₁-felsorolásra, a kvantorblokkok összevonása, valamint a 12. állítás H4 sora, a 13. állítás és a 14(a) tétel a cikk saját ábrázolásában (mondat-felsorolás, egy számba kódolt válaszpár). W-ről és O-ról a Π¹₁-nehézség is bizonyítva van; a tizenegyedik körben a Π¹₁-beliség is, így mindkettő Π¹₁-teljes. Ami ezután sem formalizált, azt az „Ami nincs formalizálva” rész sorolja fel, indoklással; a dokumentációból eltávolítottunk minden olyan matematikai állítást, amelyhez nincs gépi bizonyítás és nem kifejezetten irodalmi hivatkozásként szerepel. A tizedik körben a két, addig csak irodalmi hivatkozással alátámasztott definíciós választás is bizonyítást kapott: Kleene normálforma-tétele (a normálalakos Σ¹₁ = a másodrendű aritmetika Σ¹₁-formuláival definiálható), a Suslin–Kleene-tétel (a hiperaritmetikus hierarchiát felépítve: gráfja Δ¹₁ ⇔ f ≤_T H(a) valamely a ∈ O-ra), valamint a projekt PA-kalkulusának egyenértékűsége a tankönyvi, Hilbert-stílusú PA-val. A tizenegyedik körben bizonyítást kapott, hogy W és Kleene O Π¹₁-beli, így (a korábbi Π¹₁-nehézséggel együtt) Π¹₁-teljes.
+
+- A projekt (`Describability/`) hiba nélkül lefordul (`lake build`), tiszta újrafordítással is.
+- 1044 tétel van benne, és mindegyik után áll egy `#print axioms`.
+- Mind a 1044 csak a `propext`, `Classical.choice` és `Quot.sound` axiómák valamely részhalmazát használja; 48 tétel egyiket sem.
+- Nincs `sorry`, `admit`, saját `axiom`, `native_decide` vagy `implemented_by`.
+- A build-figyelmeztetések mind a Mathlib stílus-linterétől jönnek: „module system” megjegyzés (fájlonként ismétlődve), Mathlib copyright-fejléc, `.1`/`.2` projekciók, 100 karakternél hosszabb sorok, „flexible” `simp`, `show` használata, 200 sornál hosszabb parancs, nem használt `Decidable` példány-feltétel. Elavult (deprecated) név és nem használt változó nincs. Egyik sem érinti a helyességet.
+
+Környezet: Lean 4.37.1, Mathlib `v4.37.1` (a gyorsítótárból töltve, forrásból fordítás nem kellett).
+
+Újrafordítás:
+
+```
+cd Describability && lake build
+./verification/verify.sh   # a teljes gépi ellenőrzés, lásd lent
+```
+
+Minden Lean-tétel fölött komment áll. A cikk állításainak megfelelő tételeknél ez docstring: megmondja, a cikk melyik állításának felel meg, és miben tér el tőle a formalizálás. A segédlemmák fölött egysoros komment áll („Segédlemma a(z) … állításhoz; a cikkben nincs önálló megfelelője”).
+
+*Javítás:* a korábbi jelentések azt írták, hogy minden tétel fölött docstring áll. Ez a segédlemmák nagy részére (kb. 360 tételre, főleg a korábbi körök fájljaiban) nem volt igaz. Az ötödik körben mindegyik megkapta a fenti egysoros kommentet; a tételek tartalma nem változott.
+
+## Fájlok
+
+| Fájl | Tartalom |
+| --- | --- |
+| `Describability/Describability/Tarski.lean` | 1. cél: szintaxis, igazság, helyettesítés, H5, y*, egyértelműség (13. állítás magja) |
+| `Describability/Describability/Cantor.lean` | 2. cél, topológiai rész: 1(a), 8. lemma magja, 9. tétel magja, 2. tétel absztrakt alakja |
+| `Describability/Describability/Thm2.lean` | K (kiszámítható sorozatok); 1(a) és 1(b) teljes alakja, 2. tétel ¬K-ra, 4(c) első állítása |
+| `Describability/Describability/Lemma8.lean` | 8. lemma teljes alakja: kiszámítható Π⁰₁-osztály izolált pontja kiszámítható |
+| `Describability/Describability/Thm9.lean` | 7(a), 7(b) lemma; 9. tétel mindkét állítása; 10. következmény |
+| `Describability/Describability/Sanity.lean` | Ellenőrző példák arra, hogy a definíciók nem üresek vagy triviálisak |
+| `Describability/Describability/Coin.lean` | Érmetörvények a Cantor-téren; 4. tétel (a); 5. tétel |
+| `Describability/Describability/Chaitin.lean` | Kolmogorov-bonyolultság (programkód-szám és bithossz); 3. tétel mindkét mértékkel |
+| `Describability/Describability/FiniteRes.lean` | Cilinderek, teljes variációs távolság, kiszámítható törvény; 6. tétel |
+| `Describability/Describability/Prop12.lean` | 12. állítás, H1 és H3 sor |
+| `Describability/Describability/Godel.lean` | Gödel-számozás: `Term ≃ ℕ`, `Formula ≃ ℕ`, a szintaktikai műveletek primitív rekurzivitása |
+| `Describability/Describability/Prop13.lean` | 13. állítás indexelt alakban (cáfolhatóság, gépek kizárása, formátum); tanúsítási formátum; 14. tétel (a) |
+| `Describability/Describability/Arith.lean` | Aritmetizálás: primitív rekurzív függvények reprezentálhatósága (β-függvény); a megállás formulája; χ_TA nem kiszámítható; „H5 minden gépet kizár” |
+| `Describability/Describability/Sigma1.lean` | Korlátos (Δ₀) formulák; Σ₁-reprezentálhatóság: minden primitív rekurzív F-re z = F(x⃗) ⇔ ∃w δ(w, z, x⃗), δ Δ₀ |
+| `Describability/Describability/Lemma11.lean` | A megállás Σ₁-alakban; primitív rekurzív Δ₀-felismerő és -kiértékelő; a Π₁-mondatok felsorolása; 11. lemma; 12. állítás H1, H3 feltétel nélkül |
+| `Describability/Describability/Prop12H2.lean` | 12. állítás, H2 sor (általános R-re és a konkrét Π₁-felsorolásra) |
+| `Describability/Describability/PA1.lean` | Általános helyettesítés (term a k-adik változó helyére, eltolással); szemantikája; primitív rekurzív |
+| `Describability/Describability/PA2.lean` | A PA levezetési rendszere: axiómák, 12 szabály, primitív rekurzív bizonyításellenőrzés, helyesség |
+| `Describability/Describability/PA3.lean` | Levezetett szabályok (ítéletlogika, egyenlőség, számjegy-aritmetika, korlátos kvantor); Δ₀- és Σ₁-teljesség |
+| `Describability/Describability/Prop12H4.lean` | 12. állítás, H4 sor: Rosser-mondat, H4 definíciója, nem üres, Π⁰₁, minden gépet kizár |
+| `Describability/Describability/Thm4bc.lean` | Véletlent használó gép; sűrűségi lemma a Cantor-téren; 4. tétel (b) és (c) második fele |
+| `Describability/Describability/Hyp1.lean` | Σ¹₁ halmazok és hipotézisek, Δ¹₁, hiperaritmetikus függvény; 14. tétel (b) |
+| `Describability/Describability/Hyp2.lean` | Univerzális Σ¹₁ halmaz, átlós érv; Kleene–Brouwer-rendezés; W; 15. következmény W-re; U-ról W-re vivő visszavezetés |
+| `Describability/Describability/Hyp3.lean` | Kleene O; visszavezetés a rekurziótétellel; 15. következmény O-ra; Π¹₁; W és O Π¹₁-nehéz |
+| `Describability/Describability/Remarks.lean` | A cikk számozatlan kijelentései: H4 kontinuum számossága; H3 = H1 ∩ H2; H2, H3 topologikus cáfolhatósága; nem kiszámítható f formátuma kizárja a gépeket; a megállási idős ellenpélda; W ≠ ∅, 2 ∈ O |
+| `Describability/Describability/Background.lean` | 2.4–2.5. és 4.4. pont: biztosan igazolható = nyílt (mindkét irány), Π⁰₁ = kiszámítható fák ágai, nem üres Π⁰₁-osztály kiszámítható elem nélkül, 7. lemma és Π⁰₁ ⇔ eff. biztosan cáfolható ℕ^ℕ-ben |
+| `Describability/Describability/Undefinability.lean` | Tarski definiálhatatlansági tétele (diagonális lemmával) |
+| `Describability/Describability/FiniteAlphabet.lean` | A 8. lemma és a 9. tétel tetszőleges véges {0, …, k−1} ábécére (blokk-kódolással a Cantor-térre) |
+| `Describability/Describability/Enumerations.lean` | A 11. lemma és a 12. állítás H1–H3 sora tetszőleges kiszámítható Π₁-felsorolásra; kvantorblokk összevonása |
+| `Describability/Describability/Reindexing.lean` | A 12. állítás H4 sora, a 13. állítás és a 14(a) tétel a cikk ábrázolásában (σ-felsorolás, számba kódolt pár); ilyen felsorolás létezése |
+| `Describability/Describability/NormalForm1.lean` | Kleene normálforma, 1. rész: zártsági kalkulus (`Op`, `S11`) a ∃z∀k-alakú Σ¹₁ relációkra (∧, ∨, ∃x, ∀x, ∃f), normálalakra hozás |
+| `Describability/Describability/NormalForm2.lean` | Kleene normálforma, 2. rész: másodrendű aritmetika nyelve és szemantikája, Σ¹₁-formulák; `kleene_normal_form`, `kleene_normal_form_cl`, `hyperarithmetic_iff_formula` |
+| `Describability/Describability/Hyperarithmetic1.lean` | Hiperaritmetikus hierarchia: <_O és jólfundáltsága, relativizált ugrás, Turing-visszavezetés, H(a) halmazok, `HYP` |
+| `Describability/Describability/Hyperarithmetic2.lean` | Δ-zártsági kalkulus; H(a) gráfja Δ¹₁; Suslin–Kleene, HYP ⇒ Δ¹₁ |
+| `Describability/Describability/Hyperarithmetic3.lean` | Fák rangja (`Acc.rank`), rangösszevetés, beágyazások; Σ¹₁-korlátossági tétel |
+| `Describability/Describability/Hyperarithmetic4.lean` | O-jelölések a kiszámítható fa csúcsaihoz (rekurziótétellel), H-szeletek |
+| `Describability/Describability/Hyperarithmetic5.lean` | Effektív transzfinit rekurzió; Suslin–Kleene, Δ¹₁ ⇒ HYP; `suslin_kleene` |
+| `Describability/Describability/PAEquiv1.lean` … `PAEquiv5.lean` | Tankönyvi Hilbert-PA (`HProv`) és a projekt szekventkalkulusa (`Prov`) egyenértékűsége; `pa_equivalence` |
+| `Describability/Describability/Pi11Complete.lean` | W ∈ Π¹₁, O ∈ Π¹₁ (O mint legkisebb aritmetikusan zárt halmaz); W és O Π¹₁-teljes |
+| `Describability/verification/` | A gépi ellenőrzés szkriptje (`verify.sh`), axióma-audit, névlista a független kernelhez |
+
+## Mi fordult le
+
+Minden alább felsorolt tétel lefordul, és csak a megengedett axiómákat használja.
+
+### 1. cél: Tarski-tanúsítvány (13. állítás)
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| a helyettesítés nem növeli a logikai jelek számát | `Formula.size_inst` | a feladatban kért külön lemma |
+| helyettesítési lemma | `Formula.sat_inst`, `Sentence.isTrue_ex` | `∃x τ(x)` igaz ⇔ valamely `τ(m)` igaz |
+| 13., „y* teljesíti a feltételeket” (1a) | `yStar_H5` | t = igazságérték, w = `Nat.find` |
+| 13., t(σ) = true ⇔ σ igaz (1c) | `H5.t_iff_isTrue`, `H5_t_iff_isTrue` | indukció a logikai jelek számán |
+| 13., egyértelműség (1b) | `H5.eq_yStar` | H5(y) ⇒ y = y* |
+| 13., „H5 egyetlen elemből áll” | `H5_eq_singleton` | `{y \| H5 y} = {y*}` |
+
+### 2. cél: topológiai tételek a Cantor-téren
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| 1. tétel (a), nyílt halmazokra | `thm1a_open` | nem üres nyílt U-nak van végül csupa false eleme |
+| 2.4., biztosan igazolható ⇒ nyílt | `isOpen_of_surelyVerifiable` | |
+| 1. tétel (a), módszeres alak | `thm1a` | |
+| 8. lemma, topológiai mag | `lemma8_core` | ekvivalencia; C zártsága nem kell |
+| 9. tétel, topológiai mag | `thm9_core`, `thm9_core'` | Mathlib: `Perfect.exists_nat_bool_injection` |
+| 2. tétel, absztrakt alak | `thm2_abstract` | a `thm2_general` speciális esete |
+
+### A feladaton túl: a kiszámíthatósági részek
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| K megszámlálható, D ⊆ K | `countable_K`, `D_subset_K` | |
+| 1. tétel (a), teljes alak | `thm1a_computable` | van kiszámítható eleme |
+| 1. tétel (b) | `thm1b` | K sem nem igazolható, sem nem cáfolható biztosan |
+| 2. tétel (¬K határértékben sem igazolható) | `thm2` | tetszőleges M módszerre |
+| 4. tétel (c), első állítás | `thm4c_not_surelyVerifiable` | |
+| 8. lemma (x kiszámítható) | `lemma8` | a cikk algoritmusa, `Nat.rfindOpt`-tal |
+| 7. lemma (a), (b) | `lemma7a`, `lemma7b` | |
+| 9. tétel, Π⁰₁-osztályokra | `thm9_pi01` | |
+| 9. tétel, első állítás | `thm9_limit` | határértékben igazolható ⇒ kontinuum |
+| 9. tétel, második állítás | `thm9_refutable` | biztosan cáfolható ⇒ kontinuum |
+| 10. következmény | `cor10`, `cor10_singleton` | a KK_f eset is |
+
+### Második kör: a könnyű és a közepes csomag
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| 3. tétel (Chaitin) | `thm3` | erősebb alak: minden m ≥ c_F-re; rekurziótétellel (`Code.fixed_point₂`) |
+| 4. tétel (a) | `thm4a`, `thm4a_ae` | szabályos érme: μ(K) = 0, azaz m.m. ω nem kiszámítható |
+| 5. tétel | `thm5` | a leírható p-k halmaza megszámlálható, a nem leírhatóké nem |
+| 6. tétel | `thm6` | van kiszámítható μ′, amelyre d_TV(μ↾n, μ′↾n) ≤ ε |
+| 6. tétel, eseményekre | `thm6_event` | \|μ(A) − μ′(A)\| ≤ d_TV minden n-megfigyeléses A-ra |
+| szabályos érme kiszámítható | `coin_half_computableLaw` | ellenőrzés, hogy a fogalom nem üres |
+| 12. állítás, H1 sor | `prop12_H1` | nem zár ki minden gépet; eff. biztosan cáfolható; határértékben cáfolható és igazolható |
+| 12. állítás, H3 sor | `prop12_H3` | minden gépet kizár; nem eff. biztosan cáfolható; határértékben cáfolható, de nem igazolható |
+
+### Harmadik kör: Gödel-számozás, 13. állítás, 14. tétel (a)
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| mondatok kiszámítható felsorolása | `Term.equiv`, `Formula.equiv` | kölcsönösen egyértelmű, primitív rekurzív kódolás; `Primcodable` példány |
+| strukturális rekurzió primitív rekurzív | `Term.primrec_rec`, `Formula.primrec_recK` | a ∃ alatt változó `k` paraméterrel is (Mathlib `Primrec.nat_omega_rec`) |
+| helyettesítés, zártság, atomi igazság | `Formula.primrec_inst`, `Formula.primrec_cb`, `Formula.primrec_truthA` | primitív rekurzívak |
+| 13., „H5 egyetlen elemből áll” (indexelt) | `prop13_singleton` | `H5N = {y*}` |
+| 13., „H5 effektíven biztosan cáfolható” | `prop13_refutable` | a bizonyításban leírt módszer (`checkH5`), primitív rekurzív |
+| 13., „H5 minden gépet kizár” | `prop13_excludes_iff` | pontosan akkor, ha χ_TA nem kiszámítható |
+| 13., χ_TA-nak van eff. biztosan cáfolható formátuma | `prop13_format` | Φ a tₙ koordinátákat olvassa ki |
+| Φ^y egyértékű | `Outputs.unique` | a Turing-funkcionál definíciójának ellenőrzése |
+| 14. tétel (a) | `thm14a` | H = H5, Φ^y(n) = a legkisebb m, amelyre φ(n̄, m̄) válasza 1 |
+| ellenőrző példák | `arithmeticFn_id`, `thm14a_id`, `const_not_mem_H5N` | a fogalmak nem üresek, H5 valóban megszorít |
+
+### Negyedik kör: aritmetizálás, Tarski, 11. lemma
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| kiszámítható függvények reprezentálhatósága | `repr_of_primrec'` | minden `Nat.Primrec'` függvény gráfja definiálható; a rekurziós lépés a Mathlib `Nat.beta` β-függvényével |
+| a β-függvény formulája | `sat_betaF`, `sat_betaD` | az utóbbi korlátos (Δ₀) formula |
+| „a program megáll” mint mondat | `exists_haltF` | H(e) igaz ⇔ az e kódú program a 0 bemeneten megáll |
+| 13., „Tarski tétele szerint χ_TA nem kiszámítható” | `chiTA_not_computable` | visszavezetés a megállási problémára (`ComputablePred.halting_problem`) |
+| 13., „H5 minden gépet kizár” | `prop13_excludes` | **feltétel nélkül** |
+| Σ₁-reprezentálhatóság | `reprS_of_primrec'` | z = F(x⃗) ⇔ ∃w δ, δ Δ₀ és w-ben monoton |
+| a megállás Σ₁-alakban | `exists_haltD` | megáll ⇔ ∃W D(W, e), D Δ₀ |
+| Δ₀-formulák felismerése és kiértékelése | `d0b_iff`, `primrec_d0b`, `ev_iff`, `primrec_ev` | primitív rekurzív, `Primrec.nat_omega_rec` saját gyerek-listával |
+| Π₁-mondatok kiszámítható felsorolása | `psi`, `psi_enc`, `psi_closed` | ψₙ = ∀x δₙ(x); minden ∀x δ alakú Π₁-mondat szerepel benne |
+| T = az igaz ψₙ indexei | `mem_Tset_iff`, `primrec_Rpi` | „x ellenpélda ψₙ-re” primitív rekurzív reláció |
+| 11. lemma, első állítás | `lemma11a` | T nem eldönthető |
+| 11. lemma, második állítás | `lemma11b` | ψₙ hamis ⇔ van primitív rekurzívan ellenőrizhető ellenpélda |
+| 12. állítás, H1 sor (konkrét felsorolással) | `prop12_H1_arith` | |
+| 12. állítás, H3 sor | `prop12_H3_arith` | **feltétel nélkül** |
+
+### Ötödik kör: a 12. állítás H2 és H4 sora
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| H2 = {ω \| ψₙ igaz ⇒ ω(n) = 1} | `H2` | |
+| H2, „nem zár ki minden gépet” | `H2_not_excludes` | a csupa 1 sorozat |
+| H2, „effektíven nem cáfolható biztosan” | `H2_not_effSurelyRefutable` | a 11. lemmából (T nem eldönthető) |
+| H2, „határértékben cáfolható” | `H2_effLimitRefutable` | a H3-nál leírt nₛ-módszer általánosítása (`refG`) |
+| H2, „határértékben nem igazolható” | `H2_not_effLimitVerifiable` | közvetlen diagonalizáció a rekurziótétellel (lásd az eltéréseknél) |
+| 12. állítás, H2 sor | `prop12_H2_arith` | a konkrét Π₁-felsorolással, **feltétel nélkül** |
+| PA levezetési rendszere | `Prov`, `valid`, `primrec_provB` | a bizonyítás-ellenőrzés primitív rekurzív |
+| PA helyessége | `prov_sound` | ami levezethető, az igaz (minden kiértékelésben) |
+| Δ₀- és Σ₁-teljesség | `delta0_complete`, `sigma1_complete` | igaz Δ₀-mondat vagy tagadása, ill. igaz Σ₁-mondat levezethető |
+| „a program 0-t / 1-et ad” Σ₁-alakban | `exists_sigma1D`, `outputs_iff'` | primitív rekurzív keresés Σ₁-formulája |
+| Rosser-mondat | `rosser`, `rosser_prov`, `rosser_refut` | ha c 0-t ad: PA ⊢ ρ_c; ha 1-et: PA ⊢ ¬ρ_c |
+| H4 = a PA teljes, ellentmondásmentes bővítései | `H4`, `H4_mem_of_prov`, `H4_closed`, `H4_exactly_one` | Th(ω) tartalmazza PA tételeit, deduktívan zárt |
+| H4 nem üres (igaz aritmetika) | `trueArith_mem_H4`, `H4_nonempty` | PA helyességéből |
+| H4, „minden gépet kizár” (Gödel–Rosser) | `H4_excludes` | |
+| H4, „effektíven biztosan cáfolható” (Π⁰₁) | `H4_effSurelyRefutable` | a sértéseket kereső primitív rekurzív módszer (`checkH4`) |
+| biztosan cáfolható ⇒ határértékben cáfolható és igazolható | `limit_of_surelyRefutable` | |
+| 12. állítás, H4 sor | `prop12_H4` | mind a négy oszlop, **feltétel nélkül** |
+
+### Hatodik kör: a 4. tétel (b) része és a (c) rész második fele
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| véletlent használó gép, „x-et állítja elő” | `Produces` | kiszámítható orákulumos funkcionál, orákulum = a szabályos érme bitjei |
+| sűrűségi lemma | `exists_dense_cyl` | pozitív mértékű E-hez van [σ], amelyben E relatív mértéke > 1/2 |
+| 4. tétel (b) | `thm4b` | pozitív valószínűséggel előállított sorozat kiszámítható |
+| 4. tétel (b) megfordítása | `thm4b_converse` | ellenőrzés: kiszámítható x-et egy gép 1 valószínűséggel előállít |
+| 4. tétel (c), második állítás | `thm4c_prob_zero`, `thm4c_prob_zero_bool` | nem kiszámítható f-et (χ-t) a gép 0 valószínűséggel valósítja meg |
+| 4. tétel (c), mindkét állítás | `thm4c` | a `thm4c_not_surelyVerifiable` és a `thm4c_prob_zero_bool` együtt |
+
+### Hetedik kör: a 14. tétel (b) része és a 15. következmény
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| paraméter nélkül Σ¹₁ halmaz / hipotézis | `Sigma11`, `Sigma11Cl` | Kleene normálalakjában: ∃z ∈ ℕ^ℕ ∀k B(·↾k, z↾k), B kiszámítható |
+| hiperaritmetikus f | `Hyperarithmetic` | f gráfja Δ¹₁ (Σ¹₁ és a komplementere is Σ¹₁) |
+| 14(b) bizonyításának magja | `hyperarithmetic_of_format` | ha (Φ, H) formátuma f-nek és H Σ¹₁, akkor f hiperaritmetikus |
+| 14. tétel (b), első mondat | `thm14b` | |
+| „eff. biztosan cáfolható ⇒ Σ¹₁”, „eff. határértékben igazolható ⇒ Σ¹₁” | `sigma11Cl_of_refutable`, `sigma11Cl_of_limitVerifiable` | |
+| 14. tétel (b), „speciálisan” | `thm14b_special` | |
+| ellenőrzés: 14(a) és 14(b) összhangja | `hyperarithmetic_of_arithmetic` | minden aritmetikai f hiperaritmetikus (a 14(a) formátumából) |
+| univerzális Σ¹₁ halmaz, átlós halmaz | `sigma11_universal`, `not_sigma11_Dg` | |
+| Kleene–Brouwer-rendezés | `kb`, `wf_iff_no_path` | fán pontosan akkor jólrendezés, ha nincs végtelen ág |
+| W | `W` | φₑ totális, 0–1 értékű, és a reláció jólrendezés |
+| „W nem hiperaritmetikus” | `not_sigma11_W`, `not_delta11_W`, `chiW_not_hyperarithmetic` | erősebben: W nem is Σ¹₁ |
+| 15. következmény, W | `cor15` | sem Σ¹₁, sem eff. biztosan cáfolható, sem eff. határértékben igazolható H |
+| Kleene O, <_O | `OK`, `KleeneO` | egyetlen induktív predikátum |
+| „O sem hiperaritmetikus” | `not_sigma11_O`, `not_delta11_O`, `chiO_not_hyperarithmetic` | erősebben: O nem is Σ¹₁ |
+| 15. következmény, O | `cor15_O` | mint `cor15` |
+
+### Nyolcadik kör: a cikk számozatlan kijelentései
+
+A független átnézés (lásd „Validálás”) öt olyan számozatlan kijelentést talált, amelyet a cikk bizonyítással együtt mond ki, de nem volt Lean-megfelelője. Ezek mind formalizálva vannak (`Remarks.lean`):
+
+| A cikkben | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| 12. állítás, H4 után: „a PA teljes bővítéseinek osztálya kontinuum számosságú” | `H4_card` | a 9. tétel alkalmazása H4-re |
+| 12. állítás, H3 definíciója: H3 = H1 ∩ H2 = {χ_T} | `H3_eq_inter` | a Lean-definíció közvetlenül {χ_T}; tetszőleges R-re |
+| 12. állítás utáni megjegyzés: H2 és H3 topologikusan zárt, nem kiszámítható módszerrel biztosan cáfolható | `H2_closed_refutable`, `H3_closed_refutable` | az effektív oldal (nem cáfolható, nem igazolható) a `prop12_H2_arith` és `prop12_H3_arith` |
+| tanúsítási formátum után: „Ha f nem kiszámítható, H minden gépet kizár” | `certFormat_excludes` | tetszőleges formátumra |
+| 10. következmény utáni megjegyzés: korlátlan válaszokra a 9. tétel nem érvényes | `unbounded_counterexample`, `haltTime_not_computable`, `haltTime_effSurelyRefutable` | a megállási idő sorozata: egyelemű, gépeket kizáró, effektíven biztosan cáfolható hipotézis |
+| (ellenőrzés) W és O nem triviális | `zero_mem_W`, `two_mem_O` | |
+
+A H3 határértékes cáfolása a cikk nₛ-módszere (`refH3`): „igen”, ha a legkisebb rossznak látszó index létezik, és nem változott az előző lépés óta. A két irányt a `refH3_of_ne` és a `not_refH3_chiT` bizonyítja.
+
+### Kilencedik kör: ami korábban csak szövegesen volt indokolva
+
+A cél: a dokumentációban ne maradjon olyan matematikai állítás, amelynek nincs gépi bizonyítása. Az alábbiak mind bizonyítva vannak:
+
+| A cikkben / a dokumentációban | Lean-név | Fájl | Megjegyzés |
+| --- | --- | --- | --- |
+| 13. állítás bizonyítása: „Tarski (1936) tétele szerint az aritmetikai igazság nem definiálható” | `tarski_undefinability`, `tarski_TA_not_definable` | `Undefinability.lean` | nincs τ(x) formula, amelyre minden σ mondatra τ(⌜σ⌝) ⇔ σ; a diagonális függvény primitív rekurzív, gráfja definiálható |
+| 2.4.: „a biztosan igazolható hipotézisek topologikusan pontosan a nyílt halmazok” | `surelyVerifiable_iff_isOpen` | `Background.lean` | mindkét irány (korábban csak az egyik) |
+| 2.4.: a topologikus korlátok az effektív módszerekre is érvényesek | `surelyVerifiable_of_eff`, `limitVerifiable_of_eff` | `Background.lean` | |
+| 2.5.: „a Π⁰₁-osztályok pontosan a kiszámítható fák ágainak halmazai” | `pi01_iff_tree` | `Background.lean` | `treeOf`: a kezdőszeletekre lezárt fa |
+| 2.5.: „léteznek nem üres Π⁰₁-osztályok kiszámítható elem nélkül” | `exists_pi01_no_computable` | `Background.lean` | H4 fája |
+| 4.4.: „a 7. lemma … ℕ^ℕ-ben is érvényes”; „egy Π⁰₁-osztály … effektíven biztosan cáfolható” | `lemma7a_N`, `lemma7b_N`, `effSurelyRefutableN_iff_pi01` | `Background.lean` | tetszőleges `Primcodable` ábécére |
+| 10. következmény utáni megjegyzés: a 8. lemma és a 9. tétel tetszőleges véges ábécére | `Alphabet.lemma8_fin`, `Alphabet.thm9_limit_fin`, `Alphabet.thm9_refutable_fin` | `FiniteAlphabet.lean` | a {0, …, k−1} ábécét egy-forró blokkokkal a Cantor-térbe kódoljuk; a kódolás és visszafejtése kiszámítható |
+| 3. tétel, KC bithosszal | `Chaitin.thm3_bits`, `Chaitin.thm3_bits_data` | `Chaitin.lean` | `KCbit x` = a legrövidebb program kódjának bithossza; a kódszámos változatból következik |
+| 11. lemma tetszőleges kiszámítható Π₁-felsorolásra | `Pi1Enum.lemma11a`, `Pi1Enum.lemma11b` | `Enumerations.lean` | `Pi1Enum`: kiszámítható, minden tagja Π₁, minden Π₁-mondatot felsorol; a konkrét felsorolás is ilyen (`psiEnum`) |
+| 12. állítás H1, H2 (mind a négy oszlop), H3 tetszőleges kiszámítható Π₁-felsorolásra | `Pi1Enum.prop12_H1`, `Pi1Enum.prop12_H2`, `Pi1Enum.prop12_H3` | `Enumerations.lean` | primitív rekurzív R-et építünk, amelyre `Tset R` pontosan az igaz ψ'ₙ indexei (`Tset_R`); H2 4. oszlopa általános diagonális lemmából (`not_effLimitVerifiable_of_tot`) |
+| „Π₁-mondatok kvantorblokkja egy ∀-ra vonható össze” | `pi1_block`, `Pi1Enum.exists_index_block` | `Enumerations.lean` | ∀x₁…∀xₖ δ ⇔ ∀x (∀x₁ ≤ x … ∀xₖ ≤ x δ); párosító függvény sem kell |
+| H5: „ez csak átnevezés” (σ-felsorolás, egy számba kódolt pár) | `SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP` | `Reindexing.lean` | tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra; a pár kódja 2w + t; kiszámítható átindexelés a kezdőszeleteken |
+| 12. állítás H4 sora a σ-felsorolással | `SentEnum.prop12_H4P`, `SentEnum.H4P_card` | `Reindexing.lean` | |
+| (ellenőrzés) van ilyen felsorolás | `sentEnumStd` | `Reindexing.lean` | a mondatkódok növekvő sorrendben |
+| „W és O Π¹₁-teljes” (korábbi megjegyzés) | `pi11_hard_W`, `pi11_hard_O` | `Hyp3.lean` | a kilencedik körben csak a nehézség (minden Π¹₁ halmaz kiszámítható függvénnyel visszavezethető W-re és O-ra); a Π¹₁-beliség a tizenegyedik körben készült el (`pi11_complete_W`, `pi11_complete_O`, `Pi11Complete.lean`). |
+
+A kör során talált hibák és javításaik:
+
+- `Undefinability.lean` két kongruencia-lemmát a `Prop12H4.lean`-nel azonos néven definiált (a fájlok külön lefordultak, a gyökérmodulban ütköztek); a duplikátumot töröltük, a meglévőt használjuk.
+- A jelentés több helyen bizonyítás nélküli állítást tett: „ez csak átnevezés” (H5), „ℕ-nel primitív rekurzívan izomorf” (válaszpár), „egy kvantorra vonható össze” (Π₁-blokk), „csak egy kiszámítható átindexelésben tér el” (Π₁-felsorolás, mondat-felsorolás), „a nem-hiperaritmetikusság minden elfogadható számozásra igaz” (O), „Π¹₁-teljesek” (W, O), „a két modell egyenértékű” (`Code` és Turing-gép), „minden orákulumos gép ilyen alakba írható” (use-elv). Az első négy most bizonyítva van; a többi át van fogalmazva definíciós választássá vagy kifejezett irodalmi hivatkozássá, lásd az eltéréseknél és az „Ami nincs formalizálva” részt.
+
+### Tizedik kör: Kleene normálforma-tétele, a Suslin–Kleene-tétel, PA-ekvivalencia
+
+A kilencedik kör után két definíciós választás maradt csak irodalmi hivatkozással alátámasztva (a Σ¹₁ és a hiperaritmetikus fogalom), és egy kalkulusválasztás (PA). Mindhárom bizonyítva van. Új fájlok: 12, kb. 5100 sor.
+
+**Kleene normálforma-tétele** (`NormalForm1.lean`, `NormalForm2.lean`, névtér `Describability.Normal`).
+
+| Állítás | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| a másodrendű aritmetika nyelve és szemantikája | `STerm`, `SForm`, `SForm.Sat` | szám- és függvényváltozók (de Bruijn-indexek), 0, S, +, ·, függvényalkalmazás, =, <, ¬, ∧, ∃x, ∃f |
+| Σ¹₁-formula | `IsSigma11F` | ∃f₁…∃fₖ φ, φ aritmetikai (függvényváltozó szabadon szerepelhet, függvénykvantor nem) |
+| Kleene normálforma-tétele, A ⊆ ℕ | `kleene_normal_form` | `Sigma11 A` ⇔ A definiálható Σ¹₁-formulával |
+| ugyanez viselkedéshalmazra, H ⊆ ℕ^ℕ | `kleene_normal_form_cl` | a viselkedés szabad függvényváltozó |
+| hiperaritmetikus ⇔ gráfja és komplementere Σ¹₁-formulával definiálható | `hyperarithmetic_iff_formula` | |
+
+Módszer. (⇐) A formula szerkezete szerinti indukció egy zártsági kalkulussal: `Op` a „kiszámítható, véges sok kezdőszeletből eldönthető” relációk, `S11` a ∃z ∀n Op alakúak. `S11` zárt ∧, ∨, ∃x, ∀x (a függvényeket egyetlen kódolt függvénybe fűzve) és ∃f szerint, a végén `S11.normal` visszaadja a ∃w ∀k B(·↾k, w↾k) alakot. (⇒) A normálalak kiszámítható mátrixát az aritmetizálás (`Arith.lean`) reprezentálhatósági tételével formulába írjuk; a kezdőszeletek kódját további függvényváltozók adják (`exists_formula_normal`).
+
+**A hiperaritmetikus hierarchia és a Suslin–Kleene-tétel** (`Hyperarithmetic1`–`5.lean`, névtér `Describability.Hyper`).
+
+| Állítás | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| <_O jólfundált | `wf_ltO` | a `Hyp3.lean` Kleene O-ján |
+| relativizált ugrás, Turing-visszavezetés | `JumpSet`, `Jf`, `RecIn` | X′ = {⟨e, y⟩ : φₑ^X(y) = 1}, a `Code` programszámozással; f ≤_T X ⇔ f(n) = m ⇔ ∃L D(n, m, X↾L), D kiszámítható |
+| H-halmazok | `Hs`, `Hs_one`, `Hs_two_pow`, `Hs_lim` | <_O szerinti jólfundált rekurzió: H(1) = ∅, H(2^a) = H(a)′, H(3·5^e) = {⟨u, v⟩ : u <_O 3·5^e, v ∈ H(u)} |
+| hiperaritmetikus a hierarchia szerint | `HYP` | ∃a ∈ O, f ≤_T H(a) |
+| H(a) gráfja Δ¹₁ | `hyperarithmetic_Hs` | a H(u) (u ≤_O a) család egyértelmű, lokálisan ellenőrizhető leírása (`Good`), Δ¹₁ zártsági kalkulussal |
+| Suslin–Kleene, (⇐) | `hyperarithmetic_of_HYP` | |
+| Σ¹₁-korlátossági tétel | `boundedness` | Σ¹₁ halmaznyi jólfundált (U-beli indexű) fa rangja egy jólfundált kiszámítható fa rangjával korlátos |
+| O-jelölések a fa csúcsaihoz | `N3_mem_O`, `child_ltO`, `Hs_N_slice` | rekurziótétellel; a csúcs jelölése a gyerekeiénél nagyobb, és H-ja tartalmazza a gyerekek H-ját |
+| effektív transzfinit rekurzió | `etr_claim` | egy második rekurziótétellel kapott e* indexre a rangösszevetés minden τ csúcsra kiolvasható H(N(t, τ))″-ből |
+| Suslin–Kleene, (⇒) | `HYP_of_hyperarithmetic` | |
+| **Suslin–Kleene-tétel** | `suslin_kleene` | `Hyperarithmetic f ↔ HYP f` |
+
+A (⇒) irány menete: f G gráfja Δ¹₁; Gᶜ univerzális Σ¹₁-alakjából k ∈ G ⇔ T_{p(k)} jólfundált. A korlátossági tétel ad egy jólfundált T_q-t, amelyre k ∈ G ⇔ rang(T_{p(k)}) ≤ rang(T_q) (`E`). Ez a reláció T_q mentén rekurzív (`E_iff`: Π⁰₂ a gyerekekre), így a csúcsokhoz rendelt O-jelölések H-halmazaiból effektív transzfinit rekurzióval kiszámítható. Végül f ≤_T H(2^2^N(1, ∅)).
+
+**A PA-kalkulus egyenértékűsége a tankönyvi PA-val** (`PAEquiv1`–`5.lean`, névtér `Describability.PAEquiv`, 111 tétel).
+
+| Állítás | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| tankönyvi Hilbert-PA | `HProv` | Łukasiewicz A1–A3 és ∧-sémák, kvantoraxiómák (∀-példányosítás, ∀ és →, ∃ ⇔ ¬∀¬), egyenlőség (reflexivitás, Leibniz), Q1–Q6, a < definíciója (x < y ↔ ∃z x + Sz = y), indukciós séma; szabályok: MP, Gen |
+| Kalmár-lemma, dedukciótétel | `PAEquiv1.lean` | |
+| a `PA2.lean` L1–L3 axiómái levezethetők a Hilbert-PA-ban | `prov_ltDef`, `hprov_baseAx` | indukcióval |
+| **főtétel** | `pa_equivalence` | minden σ mondatra `HProv σ ↔ Prov [σ]` |
+| formulákra és szekventekre | `hprov_iff_prov`, `prov_iff_hs` | |
+| ellenőrzés | `hprov_zero_add`, `hprov_two_add_two`, `hprov_delta0` | |
+
+A kör során talált hibák és javításaik:
+
+- A `Hyperarithmetic2.lean` `dl_prop` tétele után hiányzott a `#print axioms`; pótolva (a darabszám-ellenőrzés jelezte).
+- A `PAEquiv2.lean` globális `btauto` taktikamakrót definiált; ütközés elkerülésére `pa_btauto` lett a neve.
+- A `Hyp1.lean` és a `PA2.lean` fejléce még azt írta, hogy a normálforma-tétel, a Suslin–Kleene-tétel és a PA-ekvivalencia nincs formalizálva; javítva, a fejlécek a bizonyító fájlokra mutatnak.
+
+### Tizenegyedik kör: W és O Π¹₁-beli, tehát Π¹₁-teljes
+
+A tizedik kör után ez volt az egyetlen nyitott, a cikk saját állításaihoz közvetlenül kapcsolódó pont: a Π¹₁-nehézség (`pi11_hard_W`, `pi11_hard_O`) már bizonyított volt, a Π¹₁-beliség nem. Fájl: `Pi11Complete.lean`. A Π¹₁ definíciója a korábbi (`Hyp3.lean`): a komplementer Σ¹₁ Kleene-normálalakban.
+
+| Állítás | Lean-név | Megjegyzés |
+| --- | --- | --- |
+| W ∈ Π¹₁ | `pi11_W` | e ∉ W ⇔ a definíció aritmetikai része (totális, 0–1 értékű, a mezején reflexív lineáris rendezés; `WArith`) sérül, vagy ∃h ∈ ℕ^ℕ végtelen leszálló sorozat (`WDesc`, `not_mem_W_iff`); mindkettő Σ¹₁ |
+| O mint legkisebb zárt halmaz | `ClosedO`, `closedO_sound`, `closedO_hO`, `not_mem_O_iff` | a h által kódolt pároshalmaz zárt az `OK` hat konstruktorára; a limesz-konstruktorok ∀f kvantora kiküszöbölhető, mert f = φₑ egyértelmű, így a zártság aritmetikai feltétel h-ra; minden zárt halmaz tartalmazza `OK`-t, és `OK` maga is zárt |
+| O ∈ Π¹₁ | `pi11_O` | x ∉ O ⇔ ∃h (h zárt ∧ ⟨none, x⟩ ∉ h) |
+| W Π¹₁-teljes | `pi11_complete_W` | Π¹₁, és minden Π¹₁ halmaz kiszámíthatóan visszavezethető rá |
+| O Π¹₁-teljes | `pi11_complete_O` | ugyanígy |
+
+A bizonyítás a tizedik kör Δ-kalkulusát (`Dl`, `Hyperarithmetic2.lean`) és a függvénykvantor-lemmát (`sigma11_exists_fun`) használja. Elakadás nem volt, az állítás a szokásos, teljes alakban szerepel.
+
+## Eltérések a cikk szövegétől
+
+**Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).
+
+**Mondatok.** A mondat zárt formula (`Sentence` = `Formula` + zártság), a változók de Bruijn-indexesek. A helyettesítés `τ(m)` a 0 indexű változó helyére az `S…S0` számjegyet írja.
+
+**Igazság.** Az igazságot a csupa 0 változókiértékelés mellett definiáljuk. Zárt formulánál ez nem számít, és nem is kellett hozzá külön lemma.
+
+**Kiszámíthatóság.** Kiszámíthatóságon a Mathlib `Computable` fogalmát értjük (parciálisan rekurzív függvények `Primcodable` kódolással). A cikk 2.2. pontjához hasonlóan a Church–Turing-tézis alapján ezt azonosítjuk a Turing-kiszámíthatósággal. Ugyanez a tesztelő módszerre (`M : List Bool → Bool`) is áll, `true` = „igen”.
+
+**1. tétel (a).** A feladatban kért topológiai alak (`thm1a_open`) azt mondja, hogy az elem *végül csupa false*. A cikk „kiszámítható” állítását a `thm1a_computable` adja (D ⊆ K felhasználásával).
+
+**8. lemma, topológiai mag.** Ez ekvivalenciaként van kimondva (topológiai izoláltság ⇔ kezdőszeletes izoláltság). A C zártsága ehhez nem kell, ezért nem is szerepel feltételként. Ez erősebb a kért állításnál.
+
+**8. lemma, kiszámíthatósági rész.**
+- A Π⁰₁-osztály `C B = {ω | ∀ n, B(ω↾n)}`, a cikk 2.5. pontjának relációs definíciója szerint. B-ről nem tesszük fel, hogy fa (kezdőszeletekre zárt). Az algoritmus ehelyett a „jó” szavakat vizsgálja: σ-val kezdődnek, és minden kezdőszeletük B-ben van. Ez pontosan a cikkbeli fa csomópontjainak felel meg.
+- A Kőnig-lemma helyett a Cantor-tér kompaktságát használjuk (`IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed`). Ez ugyanaz az érv.
+
+**9. tétel, topológiai mag.** A feltétel: nincs izolált pont. Két alakban van meg: topológiai izoláltsággal (`thm9_core`) és a cikk kezdőszeletes fogalmával (`thm9_core'`).
+
+**2. tétel.**
+- A cikk bizonyítása a programok felsorolása elleni diagonalizáció. A Lean-bizonyítás a Baire-kategóriatételt használja: a cikk konstrukciója ennek egy közvetlen példánya.
+- Általános alakban bizonyítjuk (`thm2_general`): bármely megszámlálható S ⊇ D-re igaz.
+- A feladat absztrakt alakja S = D (`thm2_abstract`), a cikk alakja S = K (`thm2`).
+
+**10. következmény, KK_f.** A KK_f hipotézist közvetlenül egy nem kiszámítható χ sorozat képviseli (`{χ}`), az f függvény nem szerepel.
+
+**3. tétel (Chaitin).**
+- A bonyolultságot a program *kódszámával* mérjük (`KC x` = a legkisebb `encode c`, amelyre a Mathlib `Nat.Partrec.Code` c programja 0 bemeneten x-et ad). A kilencedik körben a bithosszal mért változat is bizonyítva van (`KCbit x` = a legrövidebb ilyen kód bithossza; `thm3_bits`, `thm3_bits_data`). A cikk önhatároló kódolását (2·log₂ m tag) a bizonyítás nem igényli.
+- Az F formális rendszert absztraktan modellezzük: egy kiszámítható felsorolás `F.thm k = some (x, m)`, amely a „KC(x) > m” tételeket listázza. Egyetlen feltétel a helyesség (minden felsorolt állítás igaz). A cikk további feltétele, hogy F tartalmazza az elemi aritmetikát, azt biztosítja, hogy F egyáltalán ki tudja mondani a „KC(x) > m” állításokat; a modell ezt absztrahálja, mert F ezeket közvetlenül (x, m) párokként sorolja fel. A feltétel tehát nem elhagyva, hanem a modellbe építve van. A Gödel-kódolás részletei nincsenek benne. (*Javítás:* a korábbi jelentések azt írták, hogy az „ellentmondás-mentesség” feltétele elhagyható; a cikk ilyet nem is követel meg, a helyesség pedig maga után vonja.)
+- Az állítás erősebb a cikkbelinél: F egyetlen m ≥ c_F-re sem bizonyít „KC(x) > m” alakú tételt, nemcsak m = c_F-re.
+
+**4. tétel (a).** A szabályos érmére (p = 1/2) van bizonyítva, ez a cikk állítása. Az érmetörvény a Mathlib `Measure.infinitePi` és `bernoulliMeasure` fogalmaival van megadva.
+
+**5. tétel.**
+- A „formulák” egy tetszőleges megszámlálható F típus elemei. A „φ kijelöli a μ törvényt” reláció tetszőleges `designates : F → Measure Cantor → Prop`, egyetlen feltétellel: minden formula legfeljebb egy törvényt jelöl ki. A cikk „a metaelméletben kifejezhető” feltétele ennél nem erősebb.
+- A bizonyításhoz kell még, hogy p ↦ (p-érme törvénye) injektív (`coin_injective`), és hogy [0, 1] kontinuum számosságú.
+- A cikk ZFC-modellekre vonatkozó megjegyzése (pontonként definiálható modellek, Hamkins–Linetsky–Reitz) nincs formalizálva; lásd az „Ami nincs formalizálva” részt.
+
+**6. tétel.**
+- „Kiszámítható törvény” (`ComputableLaw`): van olyan kiszámítható P, amely minden w szóra megadja a [w] cilinder valószínűségét pontos racionális számként (számláló, nevező). Ez erősebb a kiszámítható valós értékeknél, így a létezési állítás is erősebb.
+- A teljes variációs távolság a szokásos ½ Σ |μ[w] − ν[w]| (w ∈ {0,1}ⁿ).
+- A konstruált μ′ véges keverék: az első n bitet egy racionális súlyú eloszlás szerint rögzíti, utána szabályos érmét dob.
+- A cikk n ≥ 1 feltételére nincs szükség.
+
+**12. állítás (H1, H3).**
+- A Π₁-mondatok helyett egy absztrakt, primitív rekurzív `R n x` reláció szerepel („x ellenpélda ψₙ-re”), és T = {n | ∀x ¬R(n, x)}. Ez pontosan a Π₁-mondatok szerkezete (∀x Δ₀); az aritmetikai szintaxis nincs benne.
+- A `Prop12.lean` általános tételei a 11. lemma első állítását (T nem eldönthető) feltételként veszik át (`hT`). A negyedik körben a `Lemma11.lean` megadja a konkrét R-t, bizonyítja rá a 11. lemmát, és így a `prop12_H3_arith` már feltétel nélküli. Lásd lent, a 11. lemmánál.
+- A 11. lemma második állítása (a hamis Π₁-mondatok felsorolhatók) a modellben közvetlenül következik.
+- A H3 sor negatív állításai a 10. következményből jönnek (`cor10_singleton`), mivel χ_T nem kiszámítható.
+
+**Gödel-számozás.**
+- A termek és formulák kódja bijekció ℕ-re: a konstruktort a kód 4-es, illetve 5-ös maradéka adja, a részek kódjai `Nat.pair`-rel vannak összefűzve.
+- A szintaktikai műveletek primitív rekurzivitását egy általános lemma adja: a strukturális rekurzióval megadott függvény primitív rekurzív, ha a lépésfüggvénye az (a Mathlib `Primrec.nat_omega_rec` lemmájára építve).
+
+**13. állítás (harmadik kör).**
+- *Kérdések.* A cikk a mondatok σ₀, σ₁, … felsorolását veszi. A `Prop13.lean`-ben az n-edik kérdés az n kódú *formula*. Ha ez nem mondat, H5 a rögzített (false, 0) választ írja elő („nem kérdés”). A mondatokra vonatkozó feltételek szó szerint a `Tarski.lean` H5 feltételei, az n-edik mondat válasza `y n`. A cikk σ-felsorolásos ábrázolására való átvitel bizonyítva van (`Reindexing.lean`, lásd a kilencedik kört).
+- *Válaszok.* A (tₙ, wₙ) pár típusa `Bool × ℕ`. A cikk egy számba kódolt párjára (2w + t) való átvitel szintén az `Reindexing.lean`-ben van; a kódolás bijekció (`decP_encP`, `encP_decP`) és primitív rekurzív.
+- *Effektív biztos cáfolás* ℕ^ℕ-típusú téren: van olyan kiszámítható M, amely pontosan a H-n kívüli viselkedéseken mond valamikor „nem”-et (`EffSurelyRefutableN`). A cikk ugyanezt mondja a 4.4. pont elején („a módszer akkor mond nem-et, amikor a látott kezdőszelet kilép B-ből”).
+- *Minden gépet kizár.* A cikk ezt Tarski tételéből kapja (χ_TA nem kiszámítható). Először a pontos ekvivalencia van bizonyítva: H5 pontosan akkor zár ki minden gépet, ha χ_TA nem kiszámítható (`prop13_excludes_iff`). A nehezebb irány: ha χ_TA kiszámítható, akkor y* is az, mert a legkisebb tanú kereséssel adódik. A negyedik körben χ_TA kiszámíthatatlansága is bizonyítva van (`chiTA_not_computable`), így az állítás feltétel nélkül megvan (`prop13_excludes`).
+
+**Tanúsítási formátum és 14. tétel (a).**
+- *Turing-funkcionál.* A Turing-funkcionál kezdőszelet-alakban van megadva. Egy kiszámítható `Φ : List α → ℕ → Option ℕ` függvény `Φ(l, n) = some v` értéke azt jelenti, hogy a gép az `l` szeletet orákulumként használva `v`-t ad ki. Φ^y(n) = v pedig azt, hogy az első L, amelyre Φ(y↾L, n) definiált, `v`-t ad (`Outputs`). Ez a szokásos use-elv szerinti leírás, és itt ez *a definíció*: a Mathlibben nincs orákulumos gépmodell, így azt, hogy minden orákulumos Turing-gép ilyen alakba írható és viszont, nem formalizáltuk (lásd az „Ami nincs formalizálva” részt). Φ^y egyértékűsége bizonyítva van (`Outputs.unique`).
+- *Aritmetikus függvény.* f aritmetikus, ha van két szabad változós φ formula, amelyre f(n) = m ⇔ φ(n, m) igaz (`ArithmeticFn`).
+- A 14(a) bizonyítása a cikké: H = H5, és Φ^y(n) a legkisebb m, amelyre a φ(n̄, m̄) mondat válasza 1.
+
+**Aritmetizálás (negyedik kör).**
+- *Kiszámíthatóság modellje.* „Program” itt a Mathlib `Nat.Partrec.Code` programja (parciálisan rekurzív függvények), nem Turing-gép. A „megállás üres bemeneten” a 0 bemeneten való megállás. A Turing-gépekkel való egyenértékűség standard eredmény; a cikk 2.2. pontjához hasonlóan a Church–Turing-tézis alapján azonosítjuk a kettőt, a Lean-ben nem bizonyítjuk. A Mathlib megállási tétele (`ComputablePred.halting_problem`) erre a modellre szól.
+- *Reprezentálhatóság.* A primitív rekurzív függvényeket a Mathlib `Nat.Primrec'` (vektoros) definíciója adja. A β-függvény a Mathlib `Nat.beta` függvénye (`Nat.unpair`-rel és maradékkal); a kínai maradéktétel részét a Mathlib bizonyítja. A cikk nem részletezi, melyik β-függvényt használja, ez nem érinti az állításokat.
+- *Tarski.* A cikk úgy érvel, hogy az aritmetikai igazság nem definiálható (Tarski), ezért nem kiszámítható. A 13. állításhoz a következtetés eredményét bizonyítjuk közvetlenül: ha χ_TA kiszámítható volna, a megállási probléma is eldönthető lenne. A kilencedik körben maga a definiálhatatlansági tétel is bizonyítva van (`tarski_undefinability`).
+- *Megállás formulája.* A megállást a primitív rekurzív „s lépésen belül megáll” függvény (`Code.evaln` alapján) reprezentációjából kapjuk: megáll ⇔ ∃s haltStep(e, s) = 1.
+
+**11. lemma és a Π₁-mondatok.**
+- *Π₁-mondat.* ∀x δ(x), ahol δ korlátos (Δ₀) formula, és legfeljebb x szabad benne. A Δ₀ formulák: atomok, ¬, ∧, és a korlátos kvantor ∃y (y < t ∧ φ), ahol a t korlát nem tartalmazza y-t. A korlátos ∀ ezekből ¬∃¬ alakban fejezhető ki. Több ∀-kvantorból álló blokk itt nincs; a `pi1_block` szerint minden ∀x₁ … ∀xₖ δ mondat egyenértékű egy ilyen egykvantoros mondattal (∀x ∀x₁ ≤ x … ∀xₖ ≤ x δ), így ez a forma nem szűkebb a szokásosnál.
+- *Felsorolás.* ψₙ = ∀x δₙ(x), ahol δₙ az n kódú formula, ha az Δ₀, és legfeljebb a 0 indexű változó szabad benne; különben δₙ a 0 = 0 formula. A „rossz” indexek így az igaz ∀x (0 = 0) mondatot kapják. A felsorolás minden Π₁-mondatot tartalmaz (`psi_enc`). A kilencedik körben a 11. lemma és a 12. állítás H1–H3 sora *tetszőleges* kiszámítható, minden Π₁-mondatot felsoroló felsorolásra is bizonyítva van (`Enumerations.lean`).
+- *Primitív rekurzív ellenőrzés.* Az „x ellenpélda ψₙ-re” reláció primitív rekurzív (`primrec_Rpi`). Ehhez saját Δ₀-kiértékelő kellett (`ev`); a korlátos kvantornál a rekurzió a korlát alatti összes értékre lép tovább.
+- *11. lemma, első állítás.* A cikk bizonyítása: „az e-edik gép nem áll meg” e-ből kiszámíthatóan Π₁-mondatként írható fel. Ehhez a megállás Σ₁-alakja kell (∃W D(W, e), D Δ₀). Ezt a reprezentálhatóság Δ₀-változatával kapjuk (`Sigma1.lean`): minden primitív rekurzív F-re z = F(x⃗) ⇔ ∃w δ(w, z, x⃗), ahol δ Δ₀ és w-ben monoton. A monotonitás teszi lehetővé, hogy a kvantorok egyetlen ∃W-be olvadjanak.
+- *11. lemma, második állítás.* A „felsorolható” helyett a pontosabb alakot bizonyítjuk: ψₙ hamis ⇔ van x, amelyre a primitív rekurzív R(n, x) igaz (`lemma11b`).
+
+**12. állítás, H2 sor.**
+- Az első három oszlop tetszőleges primitív rekurzív R-re bizonyított (a második a 11. lemmát feltételként veszi), a negyedik a konkrét Π₁-felsorolásra. A `prop12_H2_arith` mind a négyet a konkrét felsorolásra mondja ki, feltétel nélkül; a `Pi1Enum.prop12_H2` mind a négyet tetszőleges kiszámítható Π₁-felsorolásra.
+- *Határértékben nem igazolható.* A cikk Tot Π⁰₂-teljességére hivatkozik. Ez nincs a Mathlibben, ezért a negyedik oszlopot közvetlen diagonalizációval bizonyítjuk. Minden e programhoz tartozik egy kiszámítható ωₑ viselkedés: a „φₑ(x) nem áll meg” Π₁-mondatok indexein 0, máshol 1. Így ωₑ ∈ H2 ⇔ φₑ totális. Ha M határértékben igazolná H2-t, a rekurziótétel adna olyan e-t, amely minden x-re akkor áll meg, ha M egy x utáni pontban „nem”-et mond ωₑ-n. Ebből ellentmondás adódik. Ez a Tot Π⁰₂-teljességének az a része, amelyet a cikk felhasznál.
+
+**PA és a 12. állítás H4 sora.**
+- *A PA axiómái.* A nyelv a cikk 4.4. pontjának nyelve (0, S, +, ·, =, <). Axiómák: Q1–Q6 (a rákövetkező injektív, 0 nem rákövetkező, + és · rekurziós egyenletei), L1–L3 (¬x < 0; x < Sy ↔ x < y ∨ x = y; trichotómia), és az indukció szabályként, paraméterekkel. Ez a PA egy szokásos, < jelet alapjelként tartalmazó változata. A tizedik kör óta bizonyított, hogy pontosan ugyanazokat a mondatokat bizonyítja, mint a tankönyvi Hilbert-stílusú PA, amelyben x < y ↔ ∃z x + Sz = y (`PAEquiv.pa_equivalence`). A 12. állítás bizonyítása ettől függetlenül csak azt használja, hogy a rendszer helyes, a bizonyítások primitív rekurzívan ellenőrizhetők, és a rendszer Σ₁-teljes. A H4 tehát itt az *ezen rendszer szerinti* teljes, ellentmondásmentes bővítések halmaza.
+- *Kalkulus.* Egyoldalú (Tait-féle) szekvent-kalkulus, vágással. A szabad változók de Bruijn-indexesek, így a ∀-bevezetésnél nem kell sajátváltozó-feltétel. Az egyenlőség a reflexivitással és egy általános Leibniz-szabállyal (s = t, φ(s) ⊢ φ(t)) van megadva. A levezetés sorok listája, és a premisszáknak korábbi sorokban kell szerepelniük; így a helyesség ellenőrzése egyetlen primitív rekurzív függvény (`valid`).
+- *H4 definíciója.* A kérdések indexei formulakódok, mint a 13. állításnál; nem-mondat kódra a válasz 0. Th(ω) = {σ mondat : ω(⌜σ⌝) = 1}, és ω ∈ H4, ha (1) minden σ mondatra σ vagy ¬σ ∈ Th(ω); (2) nincs olyan véges F ⊆ Th(ω), amelyre PA ⊢ ¬⋀F. Ez a cikk bizonyításának (i)–(iii) feltétele. A (ii) feltétel (PA axiómáit állítja) a másik kettőből következik, ezt a `H4_mem_of_prov` bizonyítja. A `H4_closed` szerint Th(ω) deduktívan is zárt, tehát valóban PA teljes, ellentmondásmentes bővítése.
+- *Minden gépet kizár.* A cikk Gödel és Rosser tételére hivatkozik. Itt a Rosser-érv közvetlen alakja szerepel. A rekurziótétel ad egy e programot, amely 1-et ad, ha ω állítja a saját ρₑ Rosser-mondatát („e előbb ad 0-t, mint 1-et”), különben 0-t. Ha 1-et ad, akkor PA ⊢ ¬ρₑ, tehát ω ¬ρₑ-t is állítja: ellentmondás. Ha 0-t ad, akkor PA ⊢ ρₑ, tehát ω állítja ρₑ-t: ismét ellentmondás. A Rosser-trükk miatt elég a PA ellentmondás-mentessége (sőt ω-ellentmondás-mentesség sem kell); a PA helyessége csak a nem-ürességhez kell.
+- *Π⁰₁.* A módszer három sértést keres a látott kezdőszeleten: nem-mondat kódra 1-es válasz; σ-ra és ¬σ-ra is 0; egy (a szeleten belüli kódú) helyes levezetés, amelynek valamelyik sora állított mondatok tagadásaiból áll. A módszer primitív rekurzív (`primrec_checkH4`), és pontosan a H4-en kívüli viselkedéseken jelez valamikor (`checkH4_iff`).
+
+**4. tétel (b) és (c).**
+- *Véletlent használó gép.* Kiszámítható `Φ : List Bool → ℕ → Option ℕ` orákulumos funkcionál, ugyanazzal a use-elvű leírással, mint a 14. tételnél (`Outputs`). Orákuluma a véletlen r ∈ {0,1}^ℕ bitsorozat. A gép r mellett x-et állítja elő, ha minden n-re Φ^r(n) = x(n). A valószínűség a szabályos érme törvénye (`coin half`), mint a 4(a) tételnél. A cikk „véletlent használó gép” fogalmát nem definiálja pontosabban; ez a szokásos modell (de Leeuw és mtsai., Sacks).
+- *Értékkészlet.* A (b) részt x : ℕ → ℕ sorozatokra bizonyítjuk; az igen–nem eset (x ∈ {0,1}^ℕ) ennek speciális esete, a válaszokat 0/1-ként kiadva (`thm4c_prob_zero_bool`).
+- *Bizonyítás.* A cikk de Leeuw–Moore–Shannon–Shapiro és Sacks tételére hivatkozik. Itt Sacks többségi szavazásos bizonyítása szerepel. (1) Sűrűségi lemma: ha E = {r : Φ^r = x} mértéke pozitív, van olyan [σ] cilinder, amelyben E relatív mértéke 1/2-nél nagyobb. Ezt a mérték külső regularitásából (Mathlib) és a nyílt halmazok azonos hosszú cilinderekre bontásából kapjuk, nem a Lebesgue-féle sűrűségi tételből. (2) x(n) az az egyetlen v, amelyre {r ∈ [σ] : Φ^r(n) = v} mértéke meghaladja [σ] mértékének felét. Ezt a mértéket alulról véges sok szó megszámlálásával közelítjük, így v kereséssel megtalálható. A helyesség a diszjunktságból, a keresés megállása a mérték alulról való folytonosságából következik.
+- *(c), második állítás.* A cikk szerint ez a (b) következménye; a Lean-bizonyítás is ez. KK_f-et itt is egyetlen nem kiszámítható sorozat képviseli, mint a 10. következménynél.
+
+**14. tétel (b) és 15. következmény.**
+- *Σ¹₁ definíciója.* A Mathlibben nincs másodrendű aritmetika, ezért a paraméter nélküli Σ¹₁ halmazokat Kleene normálalakjukkal definiáljuk: A ⊆ β Σ¹₁, ha van kiszámítható B, amelyre b ∈ A ⇔ ∃z ∈ ℕ^ℕ ∀k B(b, z↾k). Viselkedéshalmazra (hipotézisre) ugyanígy: y ∈ H ⇔ ∃z ∀k B(y↾k, z↾k). Ez definíciós választás. Kleene normálforma-tétele szerint ez ugyanaz, mint a Σ¹₁-formulával való definiálhatóság; ez a tizedik kör óta bizonyított (`Normal.kleene_normal_form`, `Normal.kleene_normal_form_cl`).
+- *Hiperaritmetikus.* f hiperaritmetikus, ha a gráfja Δ¹₁. Ez is definíciós választás. A Suslin–Kleene-tétel szerint a Δ¹₁ halmazok pontosan a hiperaritmetikusak. A tizedik körben a hiperaritmetikus hierarchiát (H-halmazok, a Kleene O jelölései szerinti iterált ugrások) is felépítettük, és a tételt bizonyítottuk (`Hyper.suslin_kleene : Hyperarithmetic f ↔ HYP f`). A 14(b) és a 15. következmény tehát a cikk hiperaritmetikus fogalmára is érvényes.
+- *14(b) bizonyítása.* A cikk Kreisel bázistételét használja. Ez nem kell: mivel Φ^y = f minden y ∈ H-ra, f(n) = m ⇔ ∃y ∈ H, Φ^y(n) = m, és f(n) ≠ m ⇔ ∃y ∈ H ∃v ≠ m, Φ^y(n) = v. Mindkét oldal Σ¹₁, tehát f gráfja Δ¹₁. A „speciálisan” rész: az eff. biztosan cáfolható H Π⁰₁, az eff. határértékben igazolható H Σ⁰₂, és mindkettő Σ¹₁ normálalakba írható (a tanú a megfelelő lépésszám).
+- *W.* A cikk „a φₑ által kiszámított bináris reláció” kifejezését úgy értelmezzük, hogy φₑ totális és 0–1 értékű, a reláció a ≤ b ⇔ φₑ(⟨a, b⟩) = 1, és ez a mezején reflexív lineáris rendezés, amelynek szigorú része jólfundált.
+- *W és O nem hiperaritmetikus.* A cikk ezt hivatkozással veszi át (Sacks, 1990). Itt bizonyítva van, sőt erősebben: egyik sem Σ¹₁. Út: univerzális Σ¹₁ halmaz → az átlós halmaz D nem Σ¹₁ → kiszámítható visszavezetés D-ről W-re (a Tₙ fák Kleene–Brouwer-rendezésével) és O-ra (a rekurziótétellel: minden fa-csúcshoz egy 3·5^h jelölést építünk, amely pontosan akkor van O-ban, ha a csúcs alatti részfa jólfundált).
+- *Kleene O.* A szokásos definíció: 1 ∈ O; a ∈ O ⇒ 2^a ∈ O; ha φₑ totális, φₑ(n) ∈ O és φₑ(n) <_O φₑ(n+1) minden n-re, akkor 3·5^e ∈ O; <_O a megfelelő élek tranzitív lezártja. A programindexek a Mathlib `Code` kódolása szerintiek (`Denumerable.ofNat Code e`), nem Kleene eredeti indexelése; az O halmaz a választott számozástól függ. A bizonyított állítás (O nem Σ¹₁, sőt Π¹₁-nehéz) erre a számozásra szól; más számozásokra nem mondunk ki semmit.
+
+## Validálás (nyolcadik kör; a tizenegyedik kör végén újrafuttatva)
+
+**Gépi ellenőrzés.** Az `verification/verify.sh` egy paranccsal lefuttatja az alábbiakat (kb. 3 perc):
+
+1. Tiszta újrafordítás (`.lake/build` törlése, majd `lake build`).
+2. Darabszámok: 1044 tétel, 1044 `#print axioms` és 1044 kimenet; fájlonként is egyeznek. Csak a `propext`, `Classical.choice`, `Quot.sound` szerepel.
+3. Tiltott kulcsszavak: `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, `extern`, `ofReduceBool`, `debug.skipKernelTC`. Egyik sincs.
+4. Axióma-audit (`AxiomAudit.lean`): egy Lean-metaprogram a lefordított környezet *minden* `Describability.*` deklarációján (3599 db, köztük a definíciók és az automatikusan generált segédtételek) kiszámítja a felhasznált axiómákat. Tiltott axióma nincs.
+5. Kernel-újrajátszás (`leanchecker`): mind a 43 modul deklarációit újra átfuttatja a Lean kernelén.
+6. Független kernel (`nanoda`, Rustban írt külső típusellenőrző): az összes `Describability.*` deklaráció teljes függőségi lezártját (38 364 deklaráció a core-ból, a Mathlibből és a projektből) exportálja, és csak a három megengedett axiómát engedve újra ellenőrzi. Típusellenőrzési hiba nincs. (A kimenetben szereplő „Unable to print axioms” üzenet a nanoda kiírási lépéséé, nem a típusellenőrzésé; a nyolcadik körben is megjelent.) Negatív próba: ha a `Classical.choice` nincs engedélyezve, az ellenőrzés elbukik, tehát az eszköz valóban ellenőriz.
+
+A `lean4lean` (harmadik független kernel) a toolchainben lévő változatban nem tudja olvasni az .olean fájlokat („incompatible header”), ezért kimaradt.
+
+**Tartalmi átnézés.** A gépi ellenőrzés azt garantálja, hogy a bizonyítások helyesek, azt nem, hogy a Lean-állítások azt mondják, amit a cikk. Ezt három, egymástól és a formalizálás menetétől független átnézés ellenőrizte. Mindegyik a cikk szövegét vetette össze a Lean-állításokkal és az általuk használt definíciókkal (1–3. tétel, 7–10.; 4–6. tétel, 11. lemma, 12. állítás, PA; 13. állítás, 14. tétel, 15. következmény). Szempontok: hű-e az állítás, nem üres vagy triviális-e, és nem maradt-e ki semmi. Eredmény:
+
+- Egyik átnézés sem talált olyan Lean-állítást, amely gyengébb vagy más volna, mint a cikké, vagy amelynek feltételei ellentmondásosak, illetve következménye triviálisan igaz.
+- A definíciókat (biztos/határértékes igazolhatóság és cáfolhatóság, K, Π⁰₁, érmetörvény, orákulumos funkcionál, H1–H5, PA, tanúsítási formátum, Σ¹₁, hiperaritmetikus, W, Kleene O) mind a cikkel egyezőnek, illetve dokumentált, standard egyenértékű alaknak találták. A nemürességet mintapéldákkal ellenőrizték (pl. W ≠ ∅, 2 ∈ O, H4 ≠ ∅, a 9. tétel feltételei együtt teljesíthetők).
+- Talált hiányok: öt számozatlan kijelentés (pótolva, lásd „Nyolcadik kör”), egy elavult fájlfejléc (`Prop12.lean`, javítva), a 3. tétel feltételeinek pontatlan leírása (javítva), és az átnevezés utáni elavult útvonalak (javítva).
+- A PA-ról: az indukciós szabály teljes sémát ad (paraméterekkel), és a helyességet a `prov_sound` formálisan garantálja. Az indukciót a 12. állítás bizonyítása nem használja (a Rosser-érvhez a Σ₁-teljesség és a helyesség elég). Hogy ez „valóban PA”, azt a tizedik kör óta bizonyítás garantálja: a kalkulus a tankönyvi Hilbert-PA-val egyenértékű (`PAEquiv.pa_equivalence`).
+
+## Ami nincs formalizálva
+
+A tizenegyedik kör után a dokumentáció minden matematikai állítása gépileg bizonyított (W és O Π¹₁-teljessége is, `pi11_complete_W`, `pi11_complete_O`); definíciós választásként csak a gépmodell (`Code`, use-elvű funkcionál) szerepel, irodalmi hivatkozásként csak a ZFC-megjegyzés. A Σ¹₁ és a hiperaritmetikus fogalom egyenértékűsége a tankönyvi definícióval (Kleene normálforma-tétele, Suslin–Kleene), valamint a PA-kalkulus egyenértékűsége a tankönyvi PA-val a tizedik körben bizonyítva lett. Ami nincs formalizálva, és miért:
+
+- **Az 5. tétel melletti megjegyzés ZFC-modellekről** (pontonként definiálható modellek, Hamkins–Linetsky–Reitz). A cikk ezt irodalmi hivatkozásként közli, bizonyítás nélkül. Formalizálásához ZFC belső modellelmélete kellene (definiálhatóság egy ZFC-modellben, pontonként definiálható modellek létezése); a Mathlibben erre nincs eszköz, és a feladat szokásos keretein messze túlmutat.
+- **Orákulumos Turing-gépek és a use-elvű funkcionál egyenértékűsége**, illetve a `Nat.Partrec.Code` és a Turing-gépek egyenértékűsége. Mindkettő standard modellválasztás; a Mathlibben nincs orákulumos gépmodell. A cikk 2.2. pontja maga is a Church–Turing-tézisre hivatkozik. (A relativizált ugrás és a H-halmazok is a `Code` programszámozással vannak definiálva.)
+
+Elakadás egyik bizonyításnál sem volt, és egyik állítás sincs gyengítve a kért alakhoz képest. A korábbi két átvett feltétel (a 11. lemma a 12. állítás H3 sorában, és χ_TA kiszámíthatatlansága a 13. állításban) a negyedik körben bizonyítva lett. Az ötödik körben a 12. állítás H2 és H4 sora sem akadt el; az egyetlen módszertani eltérés, hogy H2 negyedik oszlopa és H4 első oszlopa a hivatkozott tételek (Tot Π⁰₂-teljessége, Gödel–Rosser) helyett az állításhoz szükséges részük közvetlen bizonyításával készült. A hatodik körben a 4. tétel (b) része sem akadt el; a hivatkozott tétel helyett Sacks bizonyítása van formalizálva. A hetedik körben a 14(b) és a 15. következmény sem akadt el; a cikk által hivatkozott tételek (Kreisel bázistétele, W és O nem-hiperaritmetikussága) helyett közvetlen érvek szerepelnek. A feltételes alakok (`prop12_H3`, `prop13_excludes_iff`) megmaradtak, mert általánosabbak; a feltétel nélküli alakok `prop12_H3_arith` és `prop13_excludes`. A kilencedik körben sem akadt el bizonyítás. A kilencedik kör végén a nagyobb tételek (Kleene normálforma-tétele, Suslin–Kleene, a PA-kalkulusok egyenértékűsége) nem elakadás miatt hiányoztak, hanem terjedelmük miatt külön döntést igényeltek; a tizedik körben elkészültek. A ZFC-megjegyzés a Mathlib jelenlegi eszközeivel nem formalizálható. A tizedik körben (Kleene normálforma, Suslin–Kleene, PA-ekvivalencia) sem akadt el bizonyítás, és egyik állítás sincs gyengítve: a Suslin–Kleene-tétel a teljes, kétirányú `Hyperarithmetic f ↔ HYP f` alakban, a PA-ekvivalencia minden mondatra (és szekventre) bizonyított.
+
+## Észrevételek a cikk szövegéhez
+
+A formalizálás nem talált hibát az ellenőrzött állításokban. Néhány pontosítást érdemes lehet megfontolni:
+
+1. **2.5. pont és 8. lemma.** A 2.5. pont a Π⁰₁-osztályt relációval (R(ω↾n)) definiálja, a 8. lemma bizonyítása viszont fát használ („Legyen C a B kiszámítható fa ágainak halmaza”). Ez a 2.5. pont „pontosan a kiszámítható fák ágainak halmazai” mondata miatt rendben van. A Kőnig-lépés („mindegyik feletti részfa véges”) azonban csak akkor helyes, ha B valóban kezdőszeletekre zárt. Egy félmondat erről segítené az olvasót.
+2. **8. lemma, topológiai rész.** Az izolált pont kezdőszeletes jellemzéséhez a C zártsága nem kell; az csak a 9. tétel tökéletes-halmaz lépéséhez szükséges.
+3. **13. állítás bizonyítása (első kör).** Az indukció („minden τ(m) kevesebb logikai jelet tartalmaz”) azon múlik, hogy a számjegy behelyettesítése nem változtatja meg a logikai jelek számát. Ez a Lean-ben külön lemma (`Formula.size_inst`), a cikkben hallgatólagos.
+4. **3. tétel.** A bizonyításhoz csak az kell, hogy F helyes, és „KC(x) > m” alakú tételei kiszámíthatóan felsorolhatók. Az „elemi aritmetikát tartalmazza” feltétel csak ahhoz kell, hogy F ki tudja mondani ezeket az állításokat; ezt egy félmondat tisztázhatná.
+5. **12. állítás, H3.** A cikk nₛ-módszerénél érdemes kimondani, hogy ω = χ_T esetén nₛ végtelen sokszor változik. Ennek oka: a mindenkori legkisebb rossznak látszó index egy idő után jónak látszik. Ebből következik, hogy a módszer nem áll be véglegesen „igen”-re. A Lean-bizonyítás pontosan ezt használja (`not_refH3_chiT`).
+6. **13. állítás, „H5 minden gépet kizár”.** Ez az állítás nemcsak következik χ_TA kiszámíthatatlanságából, hanem egyenértékű is vele, mert χ_TA-ból a legkisebb tanúk kereséssel kiszámíthatók (`prop13_excludes_iff`). Egy mondat erről megmutatná, hogy a tanúk nem adnak „többlet-kiszámíthatatlanságot” az igazságértékekhez képest.
+7. **13. állítás, a módszer.** A 4. feltétel t = 1 esetében a „τ(wₙ) válasza 1” példány koordinátája wₙ-től függ. A módszer ezt csak akkor ellenőrizheti, ha τ(wₙ) indexe már a szeleten belül van. A cikk mondata („minden koordinátája a szeleten belül van”) ezt fedi, de érdemes kimondani, hogy a példányok halmaza is a látott válaszoktól függ.
+8. **13. állítás, a Tarski-lépés.** A „Tarski tétele szerint az aritmetikai igazság nem definiálható, ezért χ_TA nem kiszámítható” következtetés kimondatlanul használja, hogy minden kiszámítható halmaz definiálható az aritmetika nyelvén (reprezentálhatóság). A formalizálásban ez a lépés tette ki a munka nagyobb részét. Egy félmondat erről segítené az olvasót, vagy a hivatkozás közvetlenül a megállási problémára is mehetne, ahogy a 11. lemma bizonyítása teszi.
+9. **11. lemma bizonyítása.** Az „e-edik gép nem áll meg” Π₁-mondatként való felírásához a megállás *korlátos* formulával kifejezett Σ₁-alakja kell, nem csak a megállás definiálhatósága. Ez a standard Σ₁-reprezentálhatóság, de a lemma bizonyításának lényegi része.
+10. **12. állítás, H4, (ii) feltétel.** A bizonyításban a (ii) feltétel („PA minden axiómáját állítja”) a másik kettőből következik, ha a (iii) feltételt „PA-ban nem vezethető le ellentmondás véges sok állított mondatból” alakban értjük. Ha ugyanis A axióma, és ω nem állítja, akkor (i) miatt ¬A-t állítja, és PA ⊢ ¬¬A. A (ii) elhagyható, vagy jelezni lehetne, hogy csak a szemléletesség kedvéért szerepel.
+11. **12. állítás, H4, „Gödel–Rosser”.** A „nincs kiszámítható eleme” lépéshez valóban Rosser formája kell (vagy PA lényeges eldönthetetlensége): Gödel eredeti tétele ω-ellentmondás-mentességet tesz fel, az pedig H4 elemeire nem teljesül feltétlenül. Ezt egy félmondat tisztázhatná.
+12. **12. állítás, H2, negyedik oszlop.** A Tot Π⁰₂-teljességére való hivatkozás helyettesíthető egy rövid, közvetlen diagonalizációval (rekurziótétel), ahogy a formalizálás teszi. Ez önállóbbá tenné a bizonyítást.
+13. **4. tétel (b).** A bizonyítás csak azt használja ki a szabályos érméről, hogy a cilinderek valószínűsége kiszámítható (2^−|σ|). A tétel így minden kiszámítható törvényű véletlenforrásra érvényes; ezt egy félmondat jelezhetné, mert a 6. tétel éppen kiszámítható törvényekről szól. (A formalizálás a cikk állítását, a szabályos érmét fedi le.) A tétel megfordítva is igaz (`thm4b_converse`): x pontosan akkor kiszámítható, ha egy véletlent használó gép pozitív valószínűséggel előállítja.
+14. **14. tétel (b).** Kreisel bázistétele elhagyható: mivel a formátumban Φ^y = f minden y ∈ H-ra, f gráfja és a komplementere is közvetlenül Σ¹₁ (`hyperarithmetic_of_format`). Ez rövidebb, és megmutatja, hogy csak a H-n való egyértelműség számít.
+15. **14. tétel (a) és (b) összhangja.** A két rész együtt azt adja, hogy minden aritmetikai függvény hiperaritmetikus (`hyperarithmetic_of_arithmetic`); a formalizálás ezt mint ellenőrzést bizonyítja. A cikkbeli „nyitott rés” tehát pontosan a hiperaritmetikus, de nem aritmetikai függvényekre vonatkozik.
+16. **15. következmény.** A következmény erősebb alakban is igaz: W és O nem is Σ¹₁, sőt Π¹₁-teljes (`pi11_complete_W`, `pi11_complete_O`), így a 14(b) első mondata (Σ¹₁ hipotézis) közvetlenül alkalmazható. A cikk „mert O sem hiperaritmetikus” indoklása helyes; a Lean-bizonyítás a W-re és O-ra egyaránt az átlós halmazból való visszavezetést használja.
