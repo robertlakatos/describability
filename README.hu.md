@@ -235,8 +235,9 @@ szükséges mértékig a projekt építi fel.
   - Sűrűségi lemma a mérték külső regularitásából: pozitív mértékű halmaznak van olyan
     cilindere, amelyben relatív mértéke > 1/2.
   - x(n) ezután kereséssel kiszámítható.
-- **14(b) tétel** (`Hyp1.lean`). A cikk Kreisel bázistételét használja, erre nincs szükség.
-  Mivel Φ^y = f minden y ∈ H-ra, f gráfja és komplementere is közvetlenül Σ¹₁, tehát f
+- **14(b) tétel** (`Hyp1.lean`). A cikk korábbi változata Kreisel bázistételét használta; a
+  jelenlegi változat ugyanazt a közvetlen Σ¹₁-érvet használja, mint a formalizálás
+  (`hyperarithmetic_of_format`), a Suslin–Kleene-tétellel együtt. Mivel Φ^y = f minden y ∈ H-ra, f gráfja és komplementere is közvetlenül Σ¹₁, tehát f
   hiperaritmetikus (Δ¹₁).
 - **14. tétel, teljes jellemzés (a (b) megfordítása)** (`Thm14Converse.lean`). f gráfja Σ¹₁:
   f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A viselkedés minden n-re egy értéket és hozzá egy z tanút
@@ -260,7 +261,7 @@ tételt.
 | Tot Π⁰₂-teljessége (H2, 4. oszlop) | közvetlen diagonalizáció a rekurziótétellel |
 | Gödel–Rosser (H4) | a Rosser-érv közvetlen alakja |
 | de Leeuw–Moore–Shannon–Shapiro / Sacks (4(b)) | Sacks bizonyítása |
-| Kreisel bázistétele (14(b)) | nem kell; közvetlen Σ¹₁-érv |
+| Kreisel bázistétele (14(b), a cikk korábbi változata) | a jelenlegi változat ugyanazt a közvetlen Σ¹₁-érvet használja, mint a formalizálás (`hyperarithmetic_of_format`), a Suslin–Kleene-tétellel együtt |
 | Sacks: W és O nem hiperaritmetikus (15) | teljes bizonyítás, erősebb alakban |
 
 ---
@@ -409,3 +410,6 @@ describability/
   Computability Theory*, North-Holland, 37–85.
 - Hinman, P. G. (1978). *Recursion-Theoretic Hierarchies*. Perspectives in Mathematical Logic.
   Springer.
+- Kreisel, G. (1959). Analysis of the Cantor–Bendixson theorem by means of the analytic
+  hierarchy. *Bulletin de l'Académie Polonaise des Sciences, Série des sciences mathématiques,
+  astronomiques et physiques* 7, 621–626.

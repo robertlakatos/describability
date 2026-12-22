@@ -239,8 +239,9 @@ up to the extent needed.
   - Density lemma from the outer regularity of the measure: a set of positive measure has a
     cylinder in which its relative measure is > 1/2.
   - x(n) is then computable by search.
-- **Theorem 14(b)** (`Hyp1.lean`). The paper uses Kreisel's basis theorem; it is not needed.
-  Since Φ^y = f for every y ∈ H, both the graph of f and its complement are directly Σ¹₁, so f
+- **Theorem 14(b)** (`Hyp1.lean`). The earlier version of the paper used Kreisel's basis
+  theorem; the current version uses the same direct Σ¹₁ argument as the formalization
+  (`hyperarithmetic_of_format`), together with the Suslin–Kleene theorem. Since Φ^y = f for every y ∈ H, both the graph of f and its complement are directly Σ¹₁, so f
   is hyperarithmetic (Δ¹₁).
 - **Theorem 14, full characterization (converse of (b))** (`Thm14Converse.lean`). The graph of f is Σ¹₁:
   f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A behaviour carries a value for every n together with a
@@ -263,7 +264,7 @@ The statements are the same; only some proofs replace a cited theorem by a direc
 | Π⁰₂-completeness of Tot (H2, 4th column) | direct diagonalization with the recursion theorem |
 | Gödel–Rosser (H4) | a direct form of the Rosser argument |
 | de Leeuw–Moore–Shannon–Shapiro / Sacks (4(b)) | Sacks's proof |
-| Kreisel's basis theorem (14(b)) | not needed; a direct Σ¹₁ argument |
+| Kreisel's basis theorem (14(b), earlier version of the paper) | the current version uses the same direct Σ¹₁ argument as the formalization (`hyperarithmetic_of_format`), together with the Suslin–Kleene theorem |
 | Sacks: W and O are not hyperarithmetic (15) | full proof, in a stronger form |
 
 ---
@@ -415,3 +416,6 @@ describability/
   Computability Theory*, North-Holland, 37–85.
 - Hinman, P. G. (1978). *Recursion-Theoretic Hierarchies*. Perspectives in Mathematical Logic.
   Springer.
+- Kreisel, G. (1959). Analysis of the Cantor–Bendixson theorem by means of the analytic
+  hierarchy. *Bulletin de l'Académie Polonaise des Sciences, Série des sciences mathématiques,
+  astronomiques et physiques* 7, 621–626.
