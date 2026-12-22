@@ -440,8 +440,9 @@ theorem thm14b_special {α : Type*} [Primcodable α] {f : ℕ → ℕ} (hf : ¬ 
 
 #print axioms Describability.thm14b_special
 
-/-- Sanity check (for the paper's "open gap" remark): the two parts of Theorem 14 are consistent;
-every arithmetical function is hyperarithmetic (from the format of 14(a) and the theorem above). -/
+/-- Sanity check: the two parts of Theorem 14 are consistent; every arithmetical function is
+hyperarithmetic (from the format of 14(a) and Theorem 14(b)). The full characterization is
+`thm14_iff` in Thm14Converse.lean. -/
 theorem hyperarithmetic_of_arithmetic {f : ℕ → ℕ} (hf : ArithmeticFn f) : Hyperarithmetic f := by
   obtain ⟨Φ, hF, hH⟩ := thm14a hf
   exact hyperarithmetic_of_format hF (sigma11Cl_of_refutable hH)
