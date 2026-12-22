@@ -1,12 +1,12 @@
-# Describability: the observational limits of formal describability, machine-checked
+# Shadows and Objects: Observational Limits of Turing-Machine Generability, machine-checked
 
 *English · [Magyar változat](README.hu.md)*
 
 [![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
 
-This project checks the results of the paper „Árnyékok és tárgyak: a formális leírhatóság
-megfigyelési korlátai” ("Shadows and Objects: the Observational Limits of Formal Describability")
-in the [Lean 4](https://lean-lang.org/) theorem prover, building on the
+This project checks the results of the paper „Árnyékok és tárgyak: a Turing-géppel való
+előállíthatóság megfigyelési határai” ("Shadows and Objects: Observational Limits of
+Turing-Machine Generability") in the [Lean 4](https://lean-lang.org/) theorem prover, building on the
 [Mathlib](https://github.com/leanprover-community/mathlib4) library. Every numbered theorem,
 lemma, proposition and corollary of the paper is formalized, without assumed hypotheses and
 without `sorry`, and so are the unnumbered statements and background claims that come with a
@@ -14,7 +14,8 @@ proof. Besides the Lean kernel, two independent checkers accept the proofs. The 
 the definitional choices with the textbook form is also proved (Kleene's normal form theorem, the
 Suslin–Kleene theorem, the equivalence of the PA calculus with textbook PA). What is not
 formalized (one literature reference of the paper and the choice of machine model) is listed in
-Section 5.
+Section 5. The repository name (`describability`) is historical: it comes from an earlier title
+of the paper.
 
 A detailed round-by-round work log and the justification of every deviation (in Hungarian): [`REPORT.md`](REPORT.md).
 
@@ -64,8 +65,8 @@ finite observations about whether a behaviour can be produced by a formal system
    - A non-hyperarithmetic capability, however, cannot be certified this way in any format
      (14(b), Corollary 15).
    - Conversely, every hyperarithmetic capability can be certified by an effectively surely
-     refutable hypothesis (converse of 14(b), proved here; not stated in the paper). So the
-     boundary is exactly the hyperarithmetic functions.
+     refutable hypothesis (Theorem 14, full characterization; a known result, see "Provenance
+     of the results"). So the boundary is exactly the hyperarithmetic functions.
 
 ---
 
@@ -123,7 +124,7 @@ The table of Proposition 12, as the Lean theorems state it:
 | Proposition 13 | H5, given by Tarski witnesses, is a singleton, eff. surely refutable, and excludes all machines; χ_TA has such a format | `prop13_singleton`, `prop13_refutable`, `prop13_excludes`, `prop13_format`; in the paper's representation (y ∈ ℕ^ℕ, σ-enumeration) `SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP` | `Prop13.lean`, `Arith.lean`, `Tarski.lean`, `Reindexing.lean` |
 | Theorem 14(a) | Every arithmetical f has an eff. surely refutable certification format | `thm14a`; in the paper's representation `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
 | Theorem 14(b) | A non-hyperarithmetic f has no format with a Σ¹₁ (hence eff. surely refutable or verifiable in the limit) hypothesis | `thm14b`, `thm14b_special` | `Hyp1.lean` |
-| Converse of 14(b) (not in the paper) | Every hyperarithmetic f has an eff. surely refutable format; hence f is hyperarithmetic ⇔ it has such a format | `thm14_converse`, `thm14_iff` | `Thm14Converse.lean` |
+| Theorem 14, full characterization (converse of (b)) | Every hyperarithmetic f has an eff. surely refutable format; hence f is hyperarithmetic ⇔ it has such a format | `thm14_converse`, `thm14_iff` | `Thm14Converse.lean` |
 | Corollary 15, W | Recognizing computable well-orderings has no such format | `cor15` | `Hyp2.lean` |
 | Corollary 15, O | Neither does recognizing Kleene's O | `cor15_O` | `Hyp3.lean` |
 
@@ -155,6 +156,26 @@ The table of Proposition 12, as the Lean theorems state it:
 | Suslin–Kleene: the graph of f is Δ¹₁ ⇔ f ≤_T H(a) for some a ∈ O | `Hyper.suslin_kleene` | `Hyperarithmetic5.lean` |
 | Σ¹₁ boundedness theorem | `Hyper.boundedness` | `Hyperarithmetic3.lean` |
 | The project's PA calculus and textbook Hilbert-style PA prove the same sentences | `PAEquiv.pa_equivalence` | `PAEquiv5.lean` |
+
+### Provenance of the results
+
+| The paper's statement | Lean theorem | Provenance |
+| --- | --- | --- |
+| Corollary 10, singleton case | `CantorSpace.cor10`, `CantorSpace.cor10_singleton` | Kelly & Schulte (1995), Lemma 7.B.4 |
+| Proposition 13 (truth + least witnesses, Π⁰₁ singleton) | `prop13_singleton`, `prop13_refutable`, `prop13_excludes` | Kelly & Schulte (1995), Lemmas 7.C.5–7.C.6 (after Hilbert–Bernays); here formulated for the sentences of arithmetic and Tarski's truth conditions |
+| 14(b), singleton arithmetical case | `thm14b` | Kelly & Schulte (1995), Lemma 9.2 |
+| Theorem 14, full characterization | `thm14_converse`, `thm14_iff` | known: Monin & Patey (2019); Kihara, Marcone & Pauly (2020), Corollary 3.3 (the member of a Π⁰₁ singleton is hyperarithmetic) |
+| Remark 4.2 (unbounded answers) | `unbounded_counterexample` | consistent with Kelly & Schulte (1995), Theorem 5.1 (infinite observation alphabet) |
+| Theorem 9 | `CantorSpace.thm9_limit`, `thm9_refutable` | a consequence of Kreisel's (1959) observation (a countable Π⁰₁ class has a computable member; Cenzer 1999); the application to non-singleton mechanism hypotheses is the paper's |
+| Theorems 1–6 | see Appendix A of the paper | applications of known results, or elementary |
+
+Most of the mathematical results are known, or are variants of known results. The paper's own
+contribution (to our knowledge): the classification of the mechanism hypotheses H1–H4
+(Proposition 12), the application of Theorem 9 to non-singleton hypotheses, the notion of a
+certification format, and two interpretive conclusions: the testability dilemma, and that the
+result of reflection can be certified while its source (recognizing Kleene's O) cannot. This
+repository is a machine verification of all numbered statements, not a collection of new
+mathematical theorems.
 
 ### Example: what a stated theorem looks like
 
@@ -221,7 +242,7 @@ up to the extent needed.
 - **Theorem 14(b)** (`Hyp1.lean`). The paper uses Kreisel's basis theorem; it is not needed.
   Since Φ^y = f for every y ∈ H, both the graph of f and its complement are directly Σ¹₁, so f
   is hyperarithmetic (Δ¹₁).
-- **Converse of 14(b)** (`Thm14Converse.lean`). The graph of f is Σ¹₁:
+- **Theorem 14, full characterization (converse of (b))** (`Thm14Converse.lean`). The graph of f is Σ¹₁:
   f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A behaviour carries a value for every n together with a
   witness z; H = "every value has a valid witness" is a Π⁰₁ class, nonempty (true values with
   their witnesses), and each of its elements carries exactly f.
@@ -381,3 +402,14 @@ describability/
 ├── lakefile.toml
 └── lean-toolchain
 ```
+
+## References
+
+- Kelly, K. T., Schulte, O. (1995). The computable testability of theories making uncomputable
+  predictions. *Erkenntnis* 43, 29–66.
+- Kihara, T., Marcone, A., Pauly, A. (2020). Searching for an analogue of ATR₀ in the Weihrauch
+  lattice. *Journal of Symbolic Logic* 85, 1006–1043.
+- Monin, B., Patey, L. (2019). Π⁰₁-encodability and omniscient reductions. *Notre Dame Journal of
+  Formal Logic* 60(1), 1–12.
+- Cenzer, D. (1999). Π⁰₁ classes in computability theory. In: Griffor (ed.), *Handbook of
+  Computability Theory*, North-Holland, 37–85.

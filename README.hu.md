@@ -1,18 +1,19 @@
-# Leírhatóság: a formális leírhatóság megfigyelési korlátai, gépi ellenőrzéssel
+# Árnyékok és tárgyak: a Turing-géppel való előállíthatóság megfigyelési határai, gépi ellenőrzéssel
 
 *[English version](README.md) · Magyar változat*
 
 [![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
 
-Ez a projekt az „Árnyékok és tárgyak: a formális leírhatóság megfigyelési korlátai” című cikk
-eredményeit ellenőrzi a [Lean 4](https://lean-lang.org/) tételbizonyítóban, a
+Ez a projekt az „Árnyékok és tárgyak: a Turing-géppel való előállíthatóság megfigyelési határai”
+című cikk eredményeit ellenőrzi a [Lean 4](https://lean-lang.org/) tételbizonyítóban, a
 [Mathlib](https://github.com/leanprover-community/mathlib4) könyvtárra építve. A cikk minden
 számozott tétele, lemmája, állítása és következménye formalizálva van, átvett feltétel és
 `sorry` nélkül, és ugyanígy a bizonyítással ellátott számozatlan kijelentések és háttérállítások
 is. A bizonyításokat a Lean kernele mellett két független ellenőrző is elfogadja. A definíciós
 választások egyenértékűsége a tankönyvi alakkal is bizonyított (Kleene normálforma-tétele, a
 Suslin–Kleene-tétel, a PA-kalkulus és a tankönyvi PA egyenértékűsége). Ami nincs formalizálva
-(a cikk egy irodalmi hivatkozása és a gépmodell választása), azt az 5. szakasz sorolja fel.
+(a cikk egy irodalmi hivatkozása és a gépmodell választása), azt az 5. szakasz sorolja fel. A tárhely neve (`describability`) történeti: a cikk egy korábbi
+címéből származik.
 
 Részletes, körönkénti munkanapló és minden eltérés indoklása: [`REPORT.md`](REPORT.md).
 
@@ -64,8 +65,8 @@ véges megfigyelésekből arról, hogy egy viselkedés előállítható-e formá
    - Nem hiperaritmetikus képesség viszont semmilyen formátumban nem tanúsítható így
      (14(b), 15. következmény).
    - Megfordítva: minden hiperaritmetikus képesség tanúsítható effektíven biztosan cáfolható
-     hipotézissel (a 14(b) megfordítása, itt bizonyítva; a cikkben nem szerepel). A határ tehát
-     pontosan a hiperaritmetikus függvényeknél húzódik.
+     hipotézissel (14. tétel, teljes jellemzés; ismert eredmény, lásd „Az eredmények eredete”).
+     A határ tehát pontosan a hiperaritmetikus függvényeknél húzódik.
 
 ---
 
@@ -122,7 +123,7 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 | 13. állítás | A Tarski-tanúkkal megadott H5 egyelemű, eff. biztosan cáfolható, és minden gépet kizár; χ_TA-nak van ilyen formátuma | `prop13_singleton`, `prop13_refutable`, `prop13_excludes`, `prop13_format`; a cikk ábrázolásában (y ∈ ℕ^ℕ, σ-felsorolás) `SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP` | `Prop13.lean`, `Arith.lean`, `Tarski.lean`, `Reindexing.lean` |
 | 14. tétel (a) | Minden aritmetikus f-nek van eff. biztosan cáfolható tanúsítási formátuma | `thm14a`; a cikk ábrázolásában `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
 | 14. tétel (b) | Nem hiperaritmetikus f-nek nincs Σ¹₁ (így eff. biztosan cáfolható vagy határértékben igazolható) hipotézisű formátuma | `thm14b`, `thm14b_special` | `Hyp1.lean` |
-| A 14(b) megfordítása (a cikkben nincs) | Minden hiperaritmetikus f-nek van eff. biztosan cáfolható formátuma; így f pontosan akkor hiperaritmetikus, ha van ilyen formátuma | `thm14_converse`, `thm14_iff` | `Thm14Converse.lean` |
+| 14. tétel, teljes jellemzés (a (b) megfordítása) | Minden hiperaritmetikus f-nek van eff. biztosan cáfolható formátuma; így f pontosan akkor hiperaritmetikus, ha van ilyen formátuma | `thm14_converse`, `thm14_iff` | `Thm14Converse.lean` |
 | 15. következmény, W | A kiszámítható jólrendezések felismerésének nincs ilyen formátuma | `cor15` | `Hyp2.lean` |
 | 15. következmény, O | Kleene O felismerésének sincs | `cor15_O` | `Hyp3.lean` |
 
@@ -154,6 +155,25 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 | Suslin–Kleene: f gráfja Δ¹₁ ⇔ f ≤_T H(a) valamely a ∈ O-ra | `Hyper.suslin_kleene` | `Hyperarithmetic5.lean` |
 | Σ¹₁-korlátossági tétel | `Hyper.boundedness` | `Hyperarithmetic3.lean` |
 | A projekt PA-kalkulusa és a tankönyvi Hilbert-PA ugyanazokat a mondatokat bizonyítja | `PAEquiv.pa_equivalence` | `PAEquiv5.lean` |
+
+### Az eredmények eredete
+
+| A cikk állítása | Lean-tétel | Eredet |
+| --- | --- | --- |
+| 10. következmény, egyelemű eset | `CantorSpace.cor10`, `CantorSpace.cor10_singleton` | Kelly & Schulte (1995), Lemma 7.B.4 |
+| 13. állítás (igazság + legkisebb tanúk, Π⁰₁-szingleton) | `prop13_singleton`, `prop13_refutable`, `prop13_excludes` | Kelly & Schulte (1995), Lemma 7.C.5–7.C.6 (Hilbert–Bernays nyomán); itt az aritmetika mondataira és a Tarski-féle igazságfeltételekre fogalmazva |
+| 14(b), egyelemű aritmetikus eset | `thm14b` | Kelly & Schulte (1995), Lemma 9.2 |
+| 14. tétel, teljes jellemzés | `thm14_converse`, `thm14_iff` | ismert: Monin & Patey (2019); Kihara, Marcone & Pauly (2020), Corollary 3.3 (Π⁰₁-szingleton eleme hiperaritmetikus) |
+| 4.2. megjegyzés (korlátlan válaszok) | `unbounded_counterexample` | összhangban Kelly & Schulte (1995), Theorem 5.1 (végtelen megfigyelési ábécé) |
+| 9. tétel | `CantorSpace.thm9_limit`, `thm9_refutable` | Kreisel (1959) megfigyelésének következménye (megszámlálható Π⁰₁-osztálynak van kiszámítható eleme; Cenzer 1999); a nem egyelemű mechanizmus-hipotézisekre való alkalmazás a cikké |
+| 1–6. tétel | lásd a cikk A. függelékét | ismert eredmények alkalmazásai vagy elemiek |
+
+A matematikai eredmények túlnyomó része ismert, vagy ismert eredmények változata. A cikk saját
+hozzájárulása (tudomásunk szerint): a H1–H4 mechanizmus-hipotézisek besorolása (12. állítás),
+a 9. tétel alkalmazása nem egyelemű hipotézisekre, a tanúsítási formátum fogalma, valamint két
+értelmező következtetés: a tesztelhetőségi dilemma és az, hogy a reflexió eredménye tanúsítható,
+a forrása (Kleene O felismerése) nem. Ez a tárhely az összes számozott állítás gépi ellenőrzése,
+nem új matematikai tételek gyűjteménye.
 
 ### Példa: így néz ki egy kimondott tétel
 
@@ -218,7 +238,7 @@ szükséges mértékig a projekt építi fel.
 - **14(b) tétel** (`Hyp1.lean`). A cikk Kreisel bázistételét használja, erre nincs szükség.
   Mivel Φ^y = f minden y ∈ H-ra, f gráfja és komplementere is közvetlenül Σ¹₁, tehát f
   hiperaritmetikus (Δ¹₁).
-- **A 14(b) megfordítása** (`Thm14Converse.lean`). f gráfja Σ¹₁:
+- **14. tétel, teljes jellemzés (a (b) megfordítása)** (`Thm14Converse.lean`). f gráfja Σ¹₁:
   f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A viselkedés minden n-re egy értéket és hozzá egy z tanút
   hordoz; H = „minden értéknek érvényes tanúja van” Π⁰₁-osztály, nem üres (a valódi értékek a
   tanúikkal), és minden eleme pontosan f-et hordozza.
@@ -376,3 +396,14 @@ describability/
 ├── lakefile.toml
 └── lean-toolchain
 ```
+
+## Hivatkozások
+
+- Kelly, K. T., Schulte, O. (1995). The computable testability of theories making uncomputable
+  predictions. *Erkenntnis* 43, 29–66.
+- Kihara, T., Marcone, A., Pauly, A. (2020). Searching for an analogue of ATR₀ in the Weihrauch
+  lattice. *Journal of Symbolic Logic* 85, 1006–1043.
+- Monin, B., Patey, L. (2019). Π⁰₁-encodability and omniscient reductions. *Notre Dame Journal of
+  Formal Logic* 60(1), 1–12.
+- Cenzer, D. (1999). Π⁰₁ classes in computability theory. In: Griffor (szerk.), *Handbook of
+  Computability Theory*, North-Holland, 37–85.
