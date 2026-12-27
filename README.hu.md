@@ -199,6 +199,41 @@ minden kiszámítható tippelő szabály legalább egyszer eltalálja.
 | „Minden fordulót megnyernek”: csak cáfolható, véglegesen sosem igazolható | `wins_refutable` | elemi |
 | Független véletlen bemenet 1 valószínűséggel kitalálhatatlan; egy előre rögzített lokális modell, akár gép, akár nem, 1 valószínűséggel veszít | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | a szokásos Bell-érv |
 
+### A 4.5. és a 4.7. pont: a véletlent használó bíró és a zajtűrő Bell-tanúsítás
+
+A cikk 5.8. pontjában megnevezett két nyitott kérdés. Itt is minden sor gépileg bizonyított, és a
+„nem találtunk előzményt” nem jelenti, hogy az állítás új. (A fenti A. és C. irány a cikk jelenlegi
+változatában a 4.5. és a 4.7. pont.)
+
+**D. A véletlent használó bíró** (`RandomJudge.lean`, `RandomInteractive.lean`). A bíró érmét dob;
+minden ítélete esemény. „Kétoldali p-igazolás”: H-n a bíró legalább p, H-n kívül legfeljebb 1 − p
+valószínűséggel állapodik meg az „igen”-nél. „Egyoldali”: H-n kívül 0 valószínűséggel.
+
+| Tartalom | Lean | Irodalom |
+| --- | --- | --- |
+| Fő lépés: minden véletlent használó bíróra és minden c küszöbre az „a bíró c-nél nagyobb valószínűséggel megállapodik az igennél” hipotézis véletlen *nélkül* is igazolható határértékben; effektíven is | `cutpoint_limitVerifiable`, `cutpoint_eff` | a topologikus rész véges automatákra ismert: Chadha, Sistla & Viswanathan (2011), Lemma 3.2; tetszőleges és kiszámítható bíróra nem találtunk előzményt |
+| p > 1/2 (kétoldali), p > 0 (egyoldali) vagy bármilyen valószínűségi rés mellett a véletlen semmit sem ad hozzá | `twoSided_iff`, `effTwoSided_iff`, `oneSided_iff`, `effOneSided_iff`, `gap_iff`, `effGap_iff` | Pitt (1989) szellemében; ebben az alakban nem találtunk előzményt |
+| A „nem gép” kétoldalúan pontosan p ≤ 1/2-re p-igazolható, tetszőleges és kiszámítható bíróval egyaránt, és p ≤ 1/2-re egyetlen érmedobás *minden* hipotézist igazol; egyoldalúan sosem | `twoSided_notK_iff`, `effTwoSided_notK_iff`, `twoSided_trivial`, `oneSided_notK` | nem találtunk előzményt |
+| Ami mégis lehetségessé válik: egy kiszámítható bíró pontosan a nem-gépeken állapodik meg 1 valószínűséggel az „igen”-nél; általában az 1 valószínűségű igazolás = Π⁰₃ | `almostSure_notK`, `almostSure_iff`, `effAlmostSure_iff` | nem találtunk előzményt |
+| A 9. és a 14. tétel, valamint a 10. következmény p > 1/2-re megmarad; a 9. tétel p ≤ 1/2-re és 1 valószínűségű igazolásra megdől | `random_thm9`, `random_thm14_iff`, `random_cor10_singleton`, `thm9_fails_half`, `thm9_fails_almostSure` | az előző sorok következményei |
+| A 16. tétel megmarad: a kérdező, véletlent használó bíró helyettesíthető passzívval, ugyanazzal a „megállapodik” eseménnyel | `exists_passive`, `intGap_iff`, `intEffGap_iff`, `int_random_notK` | nem találtunk előzményt; elemi |
+| Ha az ítéletek nem események, a valószínűség nem is mindig értelmes | `settles_not_measurable` | elemi |
+
+**E. Zajtűrő, statisztikai Bell-tanúsítás** (`BellStat.lean`, `BellStatRandom.lean`). c(G, ν) a
+klasszikus érték: egy táblázat legnagyobb várható nyerése (egyenletes kérdésekkel a CHSH-nál és a
+GHZ-nél 3/4). A bemenet „ν-sztochasztikus”, ha minden kiszámítható szabály, amely a következő
+fordulóra egy kérdés*halmazt* nevez meg, o(n) hibával legalább a várható számú találatot éri el.
+
+| Tartalom | Lean | Irodalom |
+| --- | --- | --- |
+| ν-sztochasztikus bemeneten az a lokális modell, amelynek nyerési aránya felső határértékben meghaladja c(G, ν)-t, nem kiszámítható; minden egyes futásra igaz | `certify_stat`, `chsh_certify_stat` | Bendersky és mtsai (2016) szellemében; ezt az alakot nem találtuk |
+| Pontos feltétel egyenletes kérdésű CHSH-ra és GHZ-re: z-n pontosan akkor lépi túl valamely kiszámítható lokális modell a 3/4-et, ha z nem sztochasztikus | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_uniform` | nem találtunk előzményt |
+| Az egyenértékűség *csak* az egyenletes eloszlásra igaz; minden ν-re pontos feltétel az egyetlen kérdést megnevező szabály, amelynek találati aránya a legkisebb súly alatt marad | `stat_iff_only_uniform`, `stat_iff_guess` | nem találtunk előzményt |
+| ν szerinti független sorsolás 1 valószínűséggel ν-sztochasztikus, így 1 valószínűséggel egyetlen kiszámítható modell sem lépi túl c(G, ν)-t | `stochastic_ae`, `certifies_stat_ae` | a nagy számok törvénye megszámlálhatóan sok szabályra; szokásos módszer |
+| Előre rögzített lokális modell, akár gép, akár nem, n forduló után legfeljebb exp(−ε²n/4) valószínűséggel haladja meg ε-nal c(G, ν)-t | `fixed_model_tail`, `fixed_model_stat_ae` | ismert típusú becslés: Gill (2003), Bierhorst (2014) |
+| Az ár: a sztochasztikus bemenet nem kiszámítható, és a feltevés határértékben sem igazolható | `stochastic_not_computable`, `stochastic_not_limitVerifiable` | rokon: Ki & Linton (1994); ebben az alakban nem találtunk előzményt |
+| „Az arány tartósan c fölött van” (alsó határérték) határértékben igazolható, de határértékben nem cáfolható, és biztosan sem nem igazolható, sem nem cáfolható; a „minden fordulót megnyernek” biztosan cáfolható, ezért határértékben is igazolható | `rate_effLimitVerifiable`, `rate_not_limitRefutable`, `rate_not_surely`, `wins_effLimitVerifiable` | elemi |
+
 ### Az eredmények eredete
 
 | A cikk állítása | Lean-tétel | Eredet |
@@ -216,6 +251,10 @@ minden kiszámítható tippelő szabály legalább egyszer eltalálja.
 | 5.3., 14. tétel orákulumra relatíve | `thm14_rel_iff` | ismert: Moschovakis (2009), 4A.8 és 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
 | 5.3., Bell-típusú tanúsítás | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016, 2017) eredményeivel, más feltevések mellett |
 | 5.3., a bemenetre tett feltevés pontos alakja | `localMachine_iff`, `chsh_iff`, `ghz_iff` | gépileg bizonyított; az egyik irány Bendersky és mtsai (2016) kiszámíthatósági kiskapuja; az egyenértékűségre nem találtunk előzményt, nem tudjuk, új-e |
+| 4.5./5.8., véletlent használó bíró | `cutpoint_limitVerifiable`, `cutpoint_eff`, `twoSided_iff`, `effTwoSided_iff`, `twoSided_notK_iff` | gépileg bizonyított; véges automatákra a topologikus rész Chadha, Sistla & Viswanathan (2011) 3.2. lemmája; rokon Pitt (1989); az általános és az effektív alakra nem találtunk előzményt, nem tudjuk, új-e |
+| 4.5./5.8., igazolás 1 valószínűséggel | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e |
+| 4.7./5.8., statisztikai Bell-tanúsítás | `certify_stat`, `certifies_stat_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016); az egyetlen rögzített modellre vonatkozó becslés (`fixed_model_tail`) ismert típusú (Gill 2003; Bierhorst 2014) |
+| 4.7./5.8., a bemenetre tett feltevés pontos alakja, statisztikai | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_only_uniform` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e |
 
 A matematikai eredmények túlnyomó része ismert, vagy ismert eredmények változata. A cikk saját
 hozzájárulása (tudomásunk szerint): a H1–H4 mechanizmus-hipotézisek besorolása (12. állítás),
@@ -346,6 +385,12 @@ Ezek modellezési döntések; a jelentés mindegyiket indokolja.
   „x-ben hiperaritmetikus” definíciója: Δ¹₁(x).
 - **Bell-típusú feltevések.** Az elkülönítés, a kitalálhatatlan bemenet és a minden fordulóban
   nyerés a tételek explicit hipotézise, nem axióma.
+- **Véletlent használó bíró.** Érmesorozatokhoz bírót rendelő leképezés, amelynek ítéletei események
+  (`MeasurableJudge`); az effektív változatban egyetlen program számítja ki az ítéletet az átiratból
+  és az érmesorozatból. Az „1 valószínűséggel igazolja” nem ad korlátot a H-n kívüli hibára.
+- **Sztochasztikus bemenet.** A hibát az *összes* forduló számával osztjuk, nem a kiválasztottakéval,
+  mint Church (1940). A nyerési arányra csak ez hat, és a jellemzés erre van bizonyítva. A két
+  fogalom viszonya nincs formalizálva.
 - **Programindexek.** A Mathlib `Code` kódolása szerintiek (W, O, a 15. következményben); az
   állítások erre a számozásra szólnak.
 
@@ -364,8 +409,11 @@ formalizálva:
   (`Hyper.suslin_kleene`).
 - **Kvantummechanika.** Hogy összefonódott eszközök a GHZ-játékot minden fordulóban megnyerik, a
   CHSH-t pedig nem, az irodalmi hivatkozás (Mermin 1990; Brassard, Broadbent & Tapp 2005).
-- **Zajos Bell-kísérlet.** A C. irány tételeihez minden fordulót meg kell nyerni. Az elveszített
-  fordulókat is megengedő, statisztikai változat nincs formalizálva.
+- **A CHSH kvantumos értéke.** Hogy összefonódott eszközök elérik a cos²(π/8) ≈ 0,854 arányt, és
+  többet nem, irodalmi hivatkozás (Tsirelson 1980; Cleve, Høyer, Toner & Watrous 2004). A
+  statisztikai tételekhez csak 3/4 fölötti arány kell.
+- **Emlékező válaszadó véletlent használó bíróval szemben.** A `RandomInteractive.lean` az emlékezet
+  nélküli válaszadót tárgyalja.
 
 ---
 
@@ -378,16 +426,16 @@ formalizálva:
 - minden tétel fölött komment mondja meg a cikkbeli megfelelőt és az eltérést;
 - egyetlen állítás sincs szó nélkül gyengítve.
 
-**Gépi ellenőrzés** (`verification/verify.sh`, egy paranccsal, kb. 3 perc):
+**Gépi ellenőrzés** (`verification/verify.sh`, egy paranccsal, kb. 5 perc):
 
 | Lépés | Eredmény |
 | --- | --- |
 | Tiszta újrafordítás | hibátlan |
-| Tételek / `#print axioms` / kimenetek | 1164 / 1164 / 1164, fájlonként is egyezik |
+| Tételek / `#print axioms` / kimenetek | 1316 / 1316 / 1316, fájlonként is egyezik |
 | Tiltott kulcsszavak (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | nincs |
-| Axióma-audit a lefordított környezet mind a 3915 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
-| Kernel-újrajátszás (`leanchecker`), mind a 49 modul | hibátlan |
-| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 38 909 deklaráció | hibátlan |
+| Axióma-audit a lefordított környezet mind a 4279 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
+| Kernel-újrajátszás (`leanchecker`), mind az 53 modul | hibátlan |
+| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 40 655 deklaráció | hibátlan |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -397,7 +445,8 @@ kommentek) pótoltuk. A kilencedik körben a dokumentáció bizonyítás nélkü
 „csak átnevezés”, „egy kvantorra vonható össze”, „Π¹₁-teljes”) vagy bizonyítottuk, vagy
 átfogalmaztuk. A definíciók nemürességét mintapéldák igazolják: például W ≠ ∅, 2 ∈ O,
 H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők. Ezek az átnézések a 14. tétel megfordítása
-és az 5.3. szakasz három iránya előtt készültek, azokra nem terjednek ki. Nem állítjuk, hogy ember
+az 5.3. szakasz három iránya és az 5.8. pont két nyitott kérdése előtt készültek, azokra nem
+terjednek ki. Nem állítjuk, hogy ember
 ellenőrizte a bizonyításokat vagy a Lean-állítások hűségét.
 
 ---
@@ -449,6 +498,10 @@ describability/
 │   ├── OracleThm14.lean      5.3. B: 14. tétel x-re relatíve; Baire-tér
 │   ├── Bell.lean             5.3. C: Bell-típusú feltevések, CHSH, GHZ
 │   ├── BellRandom.lean       5.3. C: véletlen bemenetek
+│   ├── RandomJudge.lean      4.5., 5.8.: a véletlent használó bíró
+│   ├── RandomInteractive.lean   4.5., 5.8.: ugyanez alkalmazkodó kérdezéssel
+│   ├── BellStat.lean         4.7., 5.8.: statisztikai Bell-tanúsítás, pontos feltétel
+│   ├── BellStatRandom.lean   4.7., 5.8.: ugyanez véletlen bemenettel; a pontosság határa
 │   ├── Hyp2.lean             univerzális Σ¹₁ halmaz, Kleene–Brouwer, W; 15. következmény (W)
 │   ├── Hyp3.lean             Kleene O; 15. következmény (O); W, O Π¹₁-nehéz
 │   ├── Pi11Complete.lean    W, O Π¹₁-beli, tehát Π¹₁-teljes
@@ -497,4 +550,19 @@ describability/
 - Kelly, K. T. (1996). *The Logic of Reliable Inquiry*. Oxford University Press.
 - Mermin, N. D. (1990). Quantum mysteries revisited. *American Journal of Physics* 58, 731–734.
 - Moschovakis, Y. N. (2009). *Descriptive Set Theory*, 2nd ed. American Mathematical Society.
+- Bierhorst, P. (2014). A rigorous analysis of the Clauser–Horne–Shimony–Holt inequality experiment
+  when trials need not be independent. *Foundations of Physics* 44, 736–761.
+- Chadha, R., Sistla, A. P., Viswanathan, M. (2011). Power of randomization in automata on infinite
+  strings. *Logical Methods in Computer Science* 7(3:22).
+- Church, A. (1940). On the concept of a random sequence. *Bulletin of the American Mathematical
+  Society* 46, 130–135.
+- Cirel'son (Tsirelson), B. S. (1980). Quantum generalizations of Bell's inequality. *Letters in
+  Mathematical Physics* 4, 93–100.
+- Cleve, R., Høyer, P., Toner, B., Watrous, J. (2004). Consequences and limits of nonlocal
+  strategies. *Proceedings of the 19th IEEE Conference on Computational Complexity*, 236–249.
+- Gill, R. D. (2003). Time, finite statistics, and Bell's fifth position. In: *Foundations of
+  Probability and Physics – 2*, Växjö University Press, 179–206.
+- Ki, H., Linton, T. (1994). Normal numbers and subsets of ℕ with given densities. *Fundamenta
+  Mathematicae* 144, 163–179.
+- Pitt, L. (1989). Probabilistic inductive inference. *Journal of the ACM* 36(2), 383–433.
 - Turing, A. M. (1950). Computing machinery and intelligence. *Mind* 59, 433–460.

@@ -45,7 +45,7 @@ form of "the inputs are chosen freely, independently of any machine".)
 
 So certification moves the non-machine from the respondent to the judge: the judge must bring
 inputs that are themselves not computable. The statistical version (a fixed excess over 3/4 of the
-rounds, as in real CHSH experiments) is not formalized.
+rounds, as in real CHSH experiments) is in `BellStat.lean` and `BellStatRandom.lean`.
 -/
 
 namespace Describability.Bell

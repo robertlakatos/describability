@@ -200,6 +200,42 @@ rule is right at least once.
 | "Every round is won" is only refutable, never finally confirmed | `wins_refutable` | elementary |
 | Independent random inputs are unguessable with probability 1; a local model fixed in advance, machine or not, loses with probability 1 | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | the usual Bell argument |
 
+### Sections 4.5 and 4.7: the judge who uses randomness, and noisy Bell certification
+
+The two open questions named in Section 5.8 of the paper. As above, every row is machine-proved, and
+"no precedent found" does not mean that the statement is new. (Directions A and C above are Sections
+4.5 and 4.7 of the current version of the paper.)
+
+**D. The judge who uses randomness** (`RandomJudge.lean`, `RandomInteractive.lean`). The judge tosses
+coins; every verdict is an event. "Two-sided p-verification": on H the judge settles on "yes" with
+probability at least p, outside H with probability at most 1 − p. "One-sided": outside H with
+probability 0.
+
+| Content | Lean | Literature |
+| --- | --- | --- |
+| Main step: for every random judge and threshold c, "the judge settles on yes with probability above c" is verifiable in the limit *without* randomness; also effectively | `cutpoint_limitVerifiable`, `cutpoint_eff` | the topological part is known for finite automata: Chadha, Sistla & Viswanathan (2011), Lemma 3.2; no precedent found for arbitrary and for computable judges |
+| With p > 1/2 (two-sided), p > 0 (one-sided), or any probability gap, randomness adds nothing | `twoSided_iff`, `effTwoSided_iff`, `oneSided_iff`, `effOneSided_iff`, `gap_iff`, `effGap_iff` | in the spirit of Pitt (1989); no precedent found in this form |
+| "Not a machine" is two-sidedly p-verifiable ⇔ p ≤ 1/2, for arbitrary and for computable judges, and for p ≤ 1/2 one coin toss verifies *every* hypothesis; one-sidedly never | `twoSided_notK_iff`, `effTwoSided_notK_iff`, `twoSided_trivial`, `oneSided_notK` | no precedent found |
+| What does become possible: a computable judge settles on "yes" with probability 1 exactly on the non-machines; in general, verification with probability 1 = Π⁰₃ | `almostSure_notK`, `almostSure_iff`, `effAlmostSure_iff` | no precedent found |
+| Theorems 9 and 14 and Corollary 10 hold for p > 1/2; Theorem 9 fails for p ≤ 1/2 and for verification with probability 1 | `random_thm9`, `random_thm14_iff`, `random_cor10_singleton`, `thm9_fails_half`, `thm9_fails_almostSure` | corollaries of the rows above |
+| Theorem 16 survives: an interactive random judge can be replaced by a passive one with the same event "settles on yes" | `exists_passive`, `intGap_iff`, `intEffGap_iff`, `int_random_notK` | no precedent found; elementary |
+| Without the assumption that verdicts are events the probability need not exist | `settles_not_measurable` | elementary |
+
+**E. Noisy, statistical Bell certification** (`BellStat.lean`, `BellStatRandom.lean`). c(G, ν) is the
+classical value, the largest expected win of a table (3/4 for CHSH and GHZ with uniform questions).
+Inputs are "ν-stochastic" if every computable rule that names a *set* of questions for the next round
+scores at least its expected number of hits, up to o(n).
+
+| Content | Lean | Literature |
+| --- | --- | --- |
+| On ν-stochastic inputs a local model whose rate of won rounds has an upper limit above c(G, ν) is not computable; holds for every single run | `certify_stat`, `chsh_certify_stat` | in the spirit of Bendersky et al. (2016); this form not found |
+| Exact condition for CHSH and GHZ with uniform questions: some computable local model exceeds 3/4 on z ⇔ z is not stochastic | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_uniform` | no precedent found |
+| The equivalence holds *only* for the uniform distribution; for every ν the exact condition is a single-question guessing rule with a hit rate below the smallest weight | `stat_iff_only_uniform`, `stat_iff_guess` | no precedent found |
+| Independent draws from ν are ν-stochastic with probability 1, so with probability 1 no computable model exceeds c(G, ν) | `stochastic_ae`, `certifies_stat_ae` | law of large numbers for countably many rules; standard method |
+| A local model fixed in advance, machine or not, exceeds c(G, ν) by ε after n rounds with probability at most exp(−ε²n/4) | `fixed_model_tail`, `fixed_model_stat_ae` | known type of bound: Gill (2003), Bierhorst (2014) |
+| The price: stochastic inputs are not computable, and the assumption is not verifiable even in the limit | `stochastic_not_computable`, `stochastic_not_limitVerifiable` | related: Ki & Linton (1994); no precedent found in this form |
+| "The rate stays above c" (lower limit) is verifiable in the limit, but neither refutable in the limit nor surely verifiable or refutable; "every round is won" is surely refutable and therefore also verifiable in the limit | `rate_effLimitVerifiable`, `rate_not_limitRefutable`, `rate_not_surely`, `wins_effLimitVerifiable` | elementary |
+
 ### Provenance of the results
 
 | The paper's statement | Lean theorem | Provenance |
@@ -217,6 +253,10 @@ rule is right at least once.
 | 5.3, Theorem 14 relative to an oracle | `thm14_rel_iff` | known: Moschovakis (2009), 4A.8 with 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
 | 5.3, Bell-type certification | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | machine-proved; related to Bendersky et al. (2016, 2017), under different assumptions |
 | 5.3, exact condition on the inputs | `localMachine_iff`, `chsh_iff`, `ghz_iff` | machine-proved; one direction is the computability loophole of Bendersky et al. (2016); no precedent found for the equivalence, we do not know whether it is new |
+| 4.5/5.8, judge who uses randomness | `cutpoint_limitVerifiable`, `cutpoint_eff`, `twoSided_iff`, `effTwoSided_iff`, `twoSided_notK_iff` | machine-proved; for finite automata the topological part is Lemma 3.2 of Chadha, Sistla & Viswanathan (2011); related to Pitt (1989); no precedent found for the general and the effective form, we do not know whether it is new |
+| 4.5/5.8, verification with probability 1 | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | machine-proved; no precedent found, we do not know whether it is new |
+| 4.7/5.8, statistical Bell certification | `certify_stat`, `certifies_stat_ae` | machine-proved; related to Bendersky et al. (2016); the bound for one fixed model (`fixed_model_tail`) is of a known type (Gill 2003; Bierhorst 2014) |
+| 4.7/5.8, exact condition on the inputs, statistical | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_only_uniform` | machine-proved; no precedent found, we do not know whether it is new |
 
 Most of the mathematical results are known, or are variants of known results. The paper's own
 contribution (to our knowledge): the classification of the mechanism hypotheses H1–H4
@@ -351,6 +391,12 @@ These are modelling decisions; the report justifies each of them.
   (`recFn_iff_recIn`). "Hyperarithmetic in x" is defined as Δ¹₁(x).
 - **Bell-type assumptions.** Separation, unguessable inputs and winning every round are explicit
   hypotheses of the theorems, not axioms.
+- **Judge who uses randomness.** A map from coin sequences to judges whose verdicts are events
+  (`MeasurableJudge`); in the effective version one program computes the verdict from the transcript
+  and the coin sequence. "Verified with probability 1" sets no bound on the error outside H.
+- **Stochastic inputs.** The error is divided by the number of *all* rounds, not of the selected ones
+  as in Church (1940). Only this affects a rate of won rounds, and the characterization is proved
+  for it. How the two notions compare is not formalized.
 - **Program indices.** Those of Mathlib's `Code` coding (W, O, in Corollary 15); the statements
   refer to this numbering.
 
@@ -369,8 +415,11 @@ the definitional choices with the textbook form (without an oracle). Not formali
   (`Hyper.suslin_kleene`).
 - **Quantum mechanics.** That entangled devices win the GHZ game in every round, and CHSH not, is
   cited from the literature (Mermin 1990; Brassard, Broadbent & Tapp 2005).
-- **Noisy Bell experiments.** The theorems of direction C need every round to be won. A
-  statistical version that tolerates lost rounds is not formalized.
+- **The quantum value of CHSH.** That entangled devices reach the rate cos²(π/8) ≈ 0.854, and no more,
+  is cited (Tsirelson 1980; Cleve, Høyer, Toner & Watrous 2004). The statistical theorems only need a
+  rate above 3/4.
+- **Respondents with memory facing a random judge.** `RandomInteractive.lean` treats the memoryless
+  respondent.
 
 ---
 
@@ -383,16 +432,16 @@ the definitional choices with the textbook form (without an oracle). Not formali
 - above every theorem a comment states its counterpart in the paper and the deviation;
 - no statement is weakened silently.
 
-**Machine verification** (`verification/verify.sh`, a single command, about 3 minutes):
+**Machine verification** (`verification/verify.sh`, a single command, about 5 minutes):
 
 | Step | Result |
 | --- | --- |
 | Clean rebuild | no errors |
-| Theorems / `#print axioms` / outputs | 1164 / 1164 / 1164, matching per file as well |
+| Theorems / `#print axioms` / outputs | 1316 / 1316 / 1316, matching per file as well |
 | Forbidden keywords (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | none |
-| Axiom audit on all 3915 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
-| Kernel replay (`leanchecker`), all 49 modules | no errors |
-| Independent external kernel (`nanoda`, Rust): the full dependency closure, 38 909 declarations | no errors |
+| Axiom audit on all 4279 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
+| Kernel replay (`leanchecker`), all 53 modules | no errors |
+| Independent external kernel (`nanoda`, Rust): the full dependency closure, 40 655 declarations | no errors |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -402,7 +451,8 @@ comments) were filled. In Round 9 the claims of the documentation that had no pr
 renaming", "can be contracted to one quantifier", "Π¹₁-complete") were either proved or
 reworded. Sample instances confirm that the definitions are nonempty: for example W ≠ ∅, 2 ∈ O,
 H4 ≠ ∅, and the hypotheses of Theorem 9 can be satisfied together. These reviews predate the
-converse of Theorem 14 and the three directions of Section 5.3, which they do not cover. We do not
+converse of Theorem 14, the three directions of Section 5.3 and the two open questions of Section
+5.8, which they do not cover. We do not
 claim that a human has checked the proofs or the fidelity of the Lean statements.
 
 ---
@@ -454,6 +504,10 @@ describability/
 │   ├── OracleThm14.lean      5.3 B: Theorem 14 relative to x; Baire space
 │   ├── Bell.lean             5.3 C: Bell-type assumptions, CHSH, GHZ
 │   ├── BellRandom.lean       5.3 C: random inputs
+│   ├── RandomJudge.lean      4.5, 5.8: the judge who uses randomness
+│   ├── RandomInteractive.lean   4.5, 5.8: the same with adaptive questions
+│   ├── BellStat.lean         4.7, 5.8: statistical Bell certification, exact condition
+│   ├── BellStatRandom.lean   4.7, 5.8: the same with random inputs; limits of the exactness
 │   ├── Hyp2.lean             universal Σ¹₁ set, Kleene–Brouwer, W; Corollary 15 (W)
 │   ├── Hyp3.lean             Kleene's O; Corollary 15 (O); W, O Π¹₁-hard
 │   ├── Pi11Complete.lean    W, O in Π¹₁, hence Π¹₁-complete
@@ -502,4 +556,19 @@ describability/
 - Kelly, K. T. (1996). *The Logic of Reliable Inquiry*. Oxford University Press.
 - Mermin, N. D. (1990). Quantum mysteries revisited. *American Journal of Physics* 58, 731–734.
 - Moschovakis, Y. N. (2009). *Descriptive Set Theory*, 2nd ed. American Mathematical Society.
+- Bierhorst, P. (2014). A rigorous analysis of the Clauser–Horne–Shimony–Holt inequality experiment
+  when trials need not be independent. *Foundations of Physics* 44, 736–761.
+- Chadha, R., Sistla, A. P., Viswanathan, M. (2011). Power of randomization in automata on infinite
+  strings. *Logical Methods in Computer Science* 7(3:22).
+- Church, A. (1940). On the concept of a random sequence. *Bulletin of the American Mathematical
+  Society* 46, 130–135.
+- Cirel'son (Tsirelson), B. S. (1980). Quantum generalizations of Bell's inequality. *Letters in
+  Mathematical Physics* 4, 93–100.
+- Cleve, R., Høyer, P., Toner, B., Watrous, J. (2004). Consequences and limits of nonlocal
+  strategies. *Proceedings of the 19th IEEE Conference on Computational Complexity*, 236–249.
+- Gill, R. D. (2003). Time, finite statistics, and Bell's fifth position. In: *Foundations of
+  Probability and Physics – 2*, Växjö University Press, 179–206.
+- Ki, H., Linton, T. (1994). Normal numbers and subsets of ℕ with given densities. *Fundamenta
+  Mathematicae* 144, 163–179.
+- Pitt, L. (1989). Probabilistic inductive inference. *Journal of the ACM* 36(2), 383–433.
 - Turing, A. M. (1950). Computing machinery and intelligence. *Mind* 59, 433–460.

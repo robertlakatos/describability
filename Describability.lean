@@ -47,3 +47,7 @@ import Describability.Oracle
 import Describability.OracleThm14
 import Describability.Bell
 import Describability.BellRandom
+import Describability.RandomJudge
+import Describability.RandomInteractive
+import Describability.BellStat
+import Describability.BellStatRandom
