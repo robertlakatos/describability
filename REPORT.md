@@ -4,11 +4,11 @@ Dátum: 2026-12-22
 
 ## Összefoglaló
 
-Mindkét cél teljesült. A feladaton túl formalizálva van a 8. lemma, a 9. tétel, valamint az 1. és a 2. tétel kiszámíthatósági része. A második körben („könnyű és közepes csomag”) elkészült a 3., az 5. és a 6. tétel, a 4. tétel (a) része, valamint a 12. állítás H1 és H3 sora. A harmadik körben elkészült a nyelv Gödel-számozása, és erre építve a 13. állítás teljes egészében, valamint a 14. tétel (a) része. A negyedik körben elkészült az aritmetizálás: a primitív rekurzív függvények reprezentálhatósága az aritmetika nyelvén. Ebből bizonyítva van, hogy χ_TA nem kiszámítható (a cikkben Tarski tételére hivatkozó lépés), valamint a 11. lemma egy konkrét Π₁-felsorolásra. Így a korábbi két átvett feltétel megszűnt: a 13. állítás „H5 minden gépet kizár” része és a 12. állítás H3 sora is feltétel nélkül bizonyított. Az ötödik körben elkészült a 12. állítás H2 és H4 sora. A H4 sorhoz meg kellett építeni a Peano-aritmetika levezetési rendszerét (primitív rekurzív bizonyításellenőrzéssel), bizonyítani a helyességét és Σ₁-teljességét, és erre építve a Rosser-érvet. Ezzel a 12. állítás táblázatának mind a négy sora formalizálva van. A hatodik körben elkészült a 4. tétel (b) része (de Leeuw–Moore–Shannon–Shapiro, Sacks: amit véletlent használó gép pozitív valószínűséggel előállít, az kiszámítható) és a (c) rész második fele, így a 4. tétel teljes. A hetedik körben elkészült a 14. tétel (b) része és a 15. következmény, W-re és Kleene O-ra is. Ezzel a cikk mindegyik számozott tétele, lemmája, állítása és következménye szerepel a formalizálásban, átvett feltétel nélkül. A nyolcadik körben a projekt új nevet kapott (`Describability`), független validáláson ment át (két külső kernel-ellenőrző és három független tartalmi átnézés, lásd „Validálás”), és a cikk öt számozatlan, de bizonyítással ellátott kijelentése is formalizálva lett; az ehhez használt definíciós választásokat (Σ¹₁ normálalakban, hiperaritmetikus := Δ¹₁) lásd az eltéréseknél. A kilencedik körben minden olyan állítás gépi bizonyítást kapott, amelyet korábban csak szövegesen indokoltunk: Tarski definiálhatatlansági tétele, a 2.4–2.5. és a 4.4. pont háttérállításai, a 8. lemma és a 9. tétel tetszőleges véges ábécére, a 3. tétel bithosszal mért bonyolultsággal, a 11. lemma és a 12. állítás H1–H3 sora *tetszőleges* kiszámítható Π₁-felsorolásra, a kvantorblokkok összevonása, valamint a 12. állítás H4 sora, a 13. állítás és a 14(a) tétel a cikk saját ábrázolásában (mondat-felsorolás, egy számba kódolt válaszpár). W-ről és O-ról a Π¹₁-nehézség is bizonyítva van; a tizenegyedik körben a Π¹₁-beliség is, így mindkettő Π¹₁-teljes. Ami ezután sem formalizált, azt az „Ami nincs formalizálva” rész sorolja fel, indoklással; a dokumentációból eltávolítottunk minden olyan matematikai állítást, amelyhez nincs gépi bizonyítás és nem kifejezetten irodalmi hivatkozásként szerepel. A tizedik körben a két, addig csak irodalmi hivatkozással alátámasztott definíciós választás is bizonyítást kapott: Kleene normálforma-tétele (a normálalakos Σ¹₁ = a másodrendű aritmetika Σ¹₁-formuláival definiálható), a Suslin–Kleene-tétel (a hiperaritmetikus hierarchiát felépítve: gráfja Δ¹₁ ⇔ f ≤_T H(a) valamely a ∈ O-ra), valamint a projekt PA-kalkulusának egyenértékűsége a tankönyvi, Hilbert-stílusú PA-val. A tizenegyedik körben bizonyítást kapott, hogy W és Kleene O Π¹₁-beli, így (a korábbi Π¹₁-nehézséggel együtt) Π¹₁-teljes. A tizenkettedik körben bizonyítást kapott a 14(b) tétel megfordítása: minden hiperaritmetikus függvénynek van effektíven biztosan cáfolható tanúsítási formátuma, így a 14. tétel teljes jellemzése (`thm14_iff`) is formalizálva van. Ez ismert eredmény (Monin & Patey 2019; Kihara, Marcone & Pauly 2020, Corollary 3.3); az eredményeink eredetét az „Észrevételek” 17. pontja sorolja fel.
+Mindkét cél teljesült. A feladaton túl formalizálva van a 8. lemma, a 9. tétel, valamint az 1. és a 2. tétel kiszámíthatósági része. A második körben („könnyű és közepes csomag”) elkészült a 3., az 5. és a 6. tétel, a 4. tétel (a) része, valamint a 12. állítás H1 és H3 sora. A harmadik körben elkészült a nyelv Gödel-számozása, és erre építve a 13. állítás teljes egészében, valamint a 14. tétel (a) része. A negyedik körben elkészült az aritmetizálás: a primitív rekurzív függvények reprezentálhatósága az aritmetika nyelvén. Ebből bizonyítva van, hogy χ_TA nem kiszámítható (a cikkben Tarski tételére hivatkozó lépés), valamint a 11. lemma egy konkrét Π₁-felsorolásra. Így a korábbi két átvett feltétel megszűnt: a 13. állítás „H5 minden gépet kizár” része és a 12. állítás H3 sora is feltétel nélkül bizonyított. Az ötödik körben elkészült a 12. állítás H2 és H4 sora. A H4 sorhoz meg kellett építeni a Peano-aritmetika levezetési rendszerét (primitív rekurzív bizonyításellenőrzéssel), bizonyítani a helyességét és Σ₁-teljességét, és erre építve a Rosser-érvet. Ezzel a 12. állítás táblázatának mind a négy sora formalizálva van. A hatodik körben elkészült a 4. tétel (b) része (de Leeuw–Moore–Shannon–Shapiro, Sacks: amit véletlent használó gép pozitív valószínűséggel előállít, az kiszámítható) és a (c) rész második fele, így a 4. tétel teljes. A hetedik körben elkészült a 14. tétel (b) része és a 15. következmény, W-re és Kleene O-ra is. Ezzel a cikk mindegyik számozott tétele, lemmája, állítása és következménye szerepel a formalizálásban, átvett feltétel nélkül. A nyolcadik körben a projekt új nevet kapott (`Describability`), független validáláson ment át (két külső kernel-ellenőrző és három független tartalmi átnézés, lásd „Validálás”), és a cikk öt számozatlan, de bizonyítással ellátott kijelentése is formalizálva lett; az ehhez használt definíciós választásokat (Σ¹₁ normálalakban, hiperaritmetikus := Δ¹₁) lásd az eltéréseknél. A kilencedik körben minden olyan állítás gépi bizonyítást kapott, amelyet korábban csak szövegesen indokoltunk: Tarski definiálhatatlansági tétele, a 2.4–2.5. és a 4.4. pont háttérállításai, a 8. lemma és a 9. tétel tetszőleges véges ábécére, a 3. tétel bithosszal mért bonyolultsággal, a 11. lemma és a 12. állítás H1–H3 sora *tetszőleges* kiszámítható Π₁-felsorolásra, a kvantorblokkok összevonása, valamint a 12. állítás H4 sora, a 13. állítás és a 14(a) tétel a cikk saját ábrázolásában (mondat-felsorolás, egy számba kódolt válaszpár). W-ről és O-ról a Π¹₁-nehézség is bizonyítva van; a tizenegyedik körben a Π¹₁-beliség is, így mindkettő Π¹₁-teljes. Ami ezután sem formalizált, azt az „Ami nincs formalizálva” rész sorolja fel, indoklással; a dokumentációból eltávolítottunk minden olyan matematikai állítást, amelyhez nincs gépi bizonyítás és nem kifejezetten irodalmi hivatkozásként szerepel. A tizedik körben a két, addig csak irodalmi hivatkozással alátámasztott definíciós választás is bizonyítást kapott: Kleene normálforma-tétele (a normálalakos Σ¹₁ = a másodrendű aritmetika Σ¹₁-formuláival definiálható), a Suslin–Kleene-tétel (a hiperaritmetikus hierarchiát felépítve: gráfja Δ¹₁ ⇔ f ≤_T H(a) valamely a ∈ O-ra), valamint a projekt PA-kalkulusának egyenértékűsége a tankönyvi, Hilbert-stílusú PA-val. A tizenegyedik körben bizonyítást kapott, hogy W és Kleene O Π¹₁-beli, így (a korábbi Π¹₁-nehézséggel együtt) Π¹₁-teljes. A tizenkettedik körben bizonyítást kapott a 14(b) tétel megfordítása: minden hiperaritmetikus függvénynek van effektíven biztosan cáfolható tanúsítási formátuma, így a 14. tétel teljes jellemzése (`thm14_iff`) is formalizálva van. Ez ismert eredmény (Monin & Patey 2019; Kihara, Marcone & Pauly 2020, Corollary 3.3); az eredményeink eredetét az „Észrevételek” 17. pontja sorolja fel. A tizenharmadik körben elkészült az 5.3. szakasz három iránya: a negatív eredmények interaktív bíróra is érvényesek; az orákulumos bíróra vonatkozó (ismert) relativizált alakok; valamint az, hogy milyen Bell-típusú feltevések mellett tanúsítható a nem-gépiség.
 
 - A projekt hiba nélkül lefordul (`lake build`), tiszta újrafordítással is.
-- 1055 tétel van benne, és mindegyik után áll egy `#print axioms`.
-- Mind a 1055 csak a `propext`, `Classical.choice` és `Quot.sound` axiómák valamely részhalmazát használja; 48 tétel egyiket sem.
+- 1164 tétel van benne, és mindegyik után áll egy `#print axioms`.
+- Mind az 1164 csak a `propext`, `Classical.choice` és `Quot.sound` axiómák valamely részhalmazát használja; 48 tétel egyiket sem.
 - Nincs `sorry`, `admit`, saját `axiom`, `native_decide` vagy `implemented_by`.
 - A build-figyelmeztetések mind a Mathlib stílus-linterétől jönnek: „module system” megjegyzés (fájlonként ismétlődve), Mathlib copyright-fejléc, `.1`/`.2` projekciók, 100 karakternél hosszabb sorok, „flexible” `simp`, `show` használata, 200 sornál hosszabb parancs, nem használt `Decidable` példány-feltétel. Elavult (deprecated) név és nem használt változó nincs. Egyik sem érinti a helyességet.
 
@@ -70,6 +70,11 @@ Minden Lean-tétel fölött komment áll. A cikk állításainak megfelelő tét
 | `Describability/PAEquiv1.lean` … `PAEquiv5.lean` | Tankönyvi Hilbert-PA (`HProv`) és a projekt szekventkalkulusa (`Prov`) egyenértékűsége; `pa_equivalence` |
 | `Describability/Pi11Complete.lean` | W ∈ Π¹₁, O ∈ Π¹₁ (O mint legkisebb aritmetikusan zárt halmaz); W és O Π¹₁-teljes |
 | `Describability/Thm14Converse.lean` | A 14(b) tétel megfordítása: minden hiperaritmetikus f-nek van eff. biztosan cáfolható formátuma; `thm14_iff` |
+| `Describability/Interactive.lean` | 5.3. A irány: interaktív bíró; emlékezet nélküli és emlékező válaszadó; az 1., 2., 9., 14. tétel és a 10. következmény interaktív alakja |
+| `Describability/Oracle.lean` | 5.3. B irány: orákulumos bíró; topologikus = valamely orákulumra effektív; 2. és 9. tétel relativizálva; {χ} orákulumigénye |
+| `Describability/OracleThm14.lean` | 5.3. B irány: a 14. tétel relativizálva; a Baire-tér esete |
+| `Describability/Bell.lean` | 5.3. C irány: elkülönített eszközök, kitalálhatatlan bemenet; CHSH és GHZ |
+| `Describability/BellRandom.lean` | 5.3. C irány: véletlen bemenetek; a bemeneti feltevés nem tesztelhető |
 | `verification/` | A gépi ellenőrzés szkriptje (`verify.sh`), axióma-audit, névlista a független kernelhez |
 
 ## Mi fordult le
@@ -349,6 +354,123 @@ theorem thm14_iff {f : ℕ → ℕ} :
 
 Megjegyzés: a jellemzés (a tanúsítható képességek pontosan a hiperaritmetikus függvények) ismert eredmény: Monin & Patey (2019); Kihara, Marcone & Pauly (2020), Corollary 3.3 (Π⁰₁-szingleton eleme hiperaritmetikus). A formalizálás ennek gépi ellenőrzése, nem a cikk saját eredménye; lásd az „Észrevételek” 17. pontját.
 
+### Tizenharmadik kör: az 5.3. szakasz három továbblépési iránya
+
+Cél: a cikk záró részében megnevezett három irány kidolgozása: (A) interaktív megfigyelés, (B) a topologikus és az effektív tesztelhetőség közötti rés, (C) Bell-típusú kiegészítő feltevések. Új fájlok: `Interactive.lean`, `Oracle.lean`, `OracleThm14.lean`, `Bell.lean`, `BellRandom.lean`. A meglévő tételek állítása nem változott.
+
+**A címkék jelentése.** „Helyes”: gépileg bizonyított. „Ismert”: forrással. „Nem tudom, új-e”: az alább leírt keresésben nem találtunk előzményt; ez nem jelenti, hogy nincs. A keresés webes kereséssel és az elérhető teljes szövegek átnézésével készült, nem teljes körű szakirodalmi áttekintés.
+
+#### A. irány: interaktív megfigyelés
+
+**Az állítás természetes nyelven.** A bíró kérdez, és minden kérdését az addigi beszélgetéshez (átirathoz) igazítja. Kétféle válaszadót vizsgálunk.
+
+1. *Emlékezet nélküli válaszadó* (ugyanarra a kérdésre mindig ugyanazt feleli). Az alkalmazkodó kérdezés semmivel sem tud többet a passzív megfigyelésnél: egy hipotézis pontosan akkor igazolható vagy cáfolható interaktívan, ha passzívan is. Ez biztosan és határértékben, tetszőleges és kiszámítható bíróra egyaránt igaz. Ezért az 1., a 2., a 9. és a 14. tétel, valamint a 10. következmény változatlanul érvényes az interaktív bíróra.
+2. *Emlékező válaszadó* (a válasz az összes eddigi kérdéstől függ). A bíró pontosan a neki adott válaszsorozat tulajdonságait tesztelheti, mást nem. Az 1(a), a 2., a 9. és a 14. tétel megfelelője megmarad, a démon érvével együtt; a démon a bíró kérdezési szabályát is ismerheti. Két dolog változik:
+   - Ha a „gép” a válaszadó egészét jelenti, a helyzet rosszabb: minden válaszadóhoz van nem kiszámítható, amely ugyanezt az átiratot adja. A teljes végtelen beszélgetés sem dönti el, hogy a válaszadó gép-e. Az ok az, hogy a bíró a beszélgetések fájának egyetlen ágát látja.
+   - Egyetlen válaszadó sem jelölhető ki, kiszámítható sem. (Passzívan a kiszámítható χ-re {χ} biztosan cáfolható.)
+3. A kudarc nem csak a nem látott ágakon múlik: a `memory_thm2` szerint akkor is fennáll, ha a kiszámíthatatlanság magában az átiratban jelenik meg. Ha a bíró a válaszadót újraindíthatja, vagyis minden ágat elérhet, a 2. tétel akkor is igaz (`rewind_thm2`).
+
+**Hol tartalmas a bizonyítás.** Az alkalmazkodó kérdés tetszőlegesen messzire előre ugorhat, a passzív megfigyelő viszont sorban kapja a válaszokat. A passzív módszer lassítva játssza le a beszélgetést: egy újabb válasz láttán legfeljebb egy kérdéssel lép tovább, és addig vár, amíg a következő kérdés válasza megérkezik (`simT`, `stage`). Így minden szakaszt elér és egyet sem ugrik át; ez kell a határértékben való igazoláshoz.
+
+**Lean-nevek** (`Interactive.lean`, névtér: `Describability.Interactive`): `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff`, `int_thm1a`, `int_thm1b`, `int_thm2`, `int_thm9`, `int_cor10`, `int_cor10_singleton`, `int_thm14_iff`; emlékezettel `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff`, `memory_invisible`, `memory_global`, `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_singleton`, `memory_thm14_iff`, `rewind_thm2`.
+
+`#print axioms`: a felsoroltak mindegyikére `[propext, Classical.choice, Quot.sound]`. A fájl 45 tételéből 42 mindhármat használja; három segédtétel kevesebbet (`getElem?_prefN`, `runM_memoryless`: `[propext, Classical.choice]`; `length_runM`: `[propext]`).
+
+**Címke.** Helyes; nem tudom, új-e. A bizonyítások elemiek, ezért valószínű, hogy a szakértők számára nem meglepőek.
+
+**A keresés.** Keresések: Kelly (1996) kísérletről szóló fejezete; Angluin (1988) és a kérdezéses tanulás; Turing-teszt és nem kiszámítható válaszadó; Gasarch és Smith a kérdezéses tanulásról; alkalmazkodó és nem alkalmazkodó igazolás (Genin, Kelly). Amit találtunk:
+
+- Kelly (1996), *The Logic of Reliable Inquiry*: a 3. fejezet („The Demons of Passive Observation”) a passzív esetet, a 14. („Experiment and Causal Inference”) a kísérletező vizsgálót tárgyalja. A fejezetek szövegéhez nem fértünk hozzá, csak a tartalomjegyzékhez. **A 14. fejezetet a cikk véglegesítése előtt érdemes megnézni: ott lehet előzmény.**
+- Angluin (1988), *Machine Learning* 2(4), 319–342: tagsági és egyéb kérdésekkel való pontos tanulás. Gasarch és Smith (1992), *Journal of the ACM* 39(3), 649–674: gazdagabb kérdezési nyelv növeli a tanulóerőt. Ott a tanító az ismeretlen egészéről is válaszol, itt csak egyes értékeket ad; ezért nincs ellentmondás.
+- Block (1981), *Philosophical Review* 90, 5–43: véges beszélgetés táblázatból is lejátszható. Shieber (2007), *Noûs* 41(4), 686–713: a Turing-teszt mint interaktív bizonyítás, statisztikai érvvel. Nem kiszámítható válaszadóról szóló tételt az átnézett szövegben nem találtunk.
+
+**Eltérés a természetes nyelvtől.** A kérdések természetes számok, a válaszok a 2. és a 9. tételnél bitek (az egyenértékűségek tetszőleges kódolható ábécére szólnak). A kérdezési szabály determinisztikus és totális; a bíró minden lépésben kérdez. Véletlent használó bíró nincs a modellben. A „biztosan cáfolható” a komplementer biztos igazolhatósága. A 3–6. tétel interaktív alakja nem készült el (a feladat nem kérte).
+
+**Mit változtat a cikkben.**
+
+- *Turing-teszt.* Kimondható pontos állításként: „A 2. tétel nem a megfigyelés passzivitásán múlik. Nincs olyan bíró, akár gép, akár nem, aki alkalmazkodó kérdésekkel, akár határértékben is, pontosan a nem-gép válaszadókra állapodna meg az igennél.” Érdemes hozzátenni, hogy ez a fordított kérdésről szól (felismerhető-e, hogy a válaszadó *nem* gép), nem arról, hogy a gép emberinek látszik-e.
+- *Dilemma.* Mindkét ága megmarad; az interakció nem kiút. Emlékező válaszadónál ki kell mondani, melyik „gép”-fogalomról van szó.
+- *5.3.* Az első irány nyitott kérdésből tétellé válik. Nyitva marad a véletlent használó bíró.
+
+#### B. irány: a topologikus és az effektív tesztelhetőség közötti rés
+
+**Az állítás természetes nyelven.** Az x „orákulum” egy végtelen adatsor, amelyet a bíró szabadon olvashat; ha x nem kiszámítható, a bíró maga sem gép. A χ ≤_T x jelentése: χ kiszámítható x ismeretében.
+
+1. *Topologikus = valamely orákulumra relatíve effektív.* Ami valamilyen módszerrel tesztelhető, az alkalmas orákulumos bíróval effektíven tesztelhető, és fordítva.
+2. *Ami a megfigyelésből fakad.* A 2. tétel minden orákulumra igaz: a nem-gépiséget semmilyen bíró nem igazolja határértékben (`thm2_every_oracle`). Egy szinttel feljebb is ugyanez a helyzet: az „x-ből nem kiszámítható” hipotézist sem igazolja semmilyen bíró (`thm2_relativized`).
+3. *Ami a bíró gépiségéből fakad.* Igen–nem válaszoknál egyetlen χ viselkedés pontosan akkor ismerhető fel x-bíróval, ha χ ≤_T x. A 9. tétel x-re relatíve is igaz.
+4. *Tanúsítványokkal.* A 14. tétel korlátja a hiperaritmetikusról az „x-ben hiperaritmetikus” függvényekre tolódik. Így minden függvény tanúsítható alkalmas bíró számára, például a Kleene O felismerése is, amelyre gépi bírónak nincs formátuma.
+5. *A Baire-térben* (korlátlan válaszok) a 3. pont egyenértékűsége nem igaz: a 13. állítás y* viselkedését gépi bíró is kijelöli, pedig y* nem kiszámítható. A felső korlát itt „x-ben hiperaritmetikus”.
+
+**Csak varázsló ismerheti fel a varázslót?** Egyetlen, igen–nem válaszokkal megadott varázslónál igen: olyan bíró kell hozzá, aki maga is ki tudja számítani a varázsló válaszait. Két kivétel van. Ha a varázsló tanúsítványt is ad, gépi bíró is ellenőrizheti, egészen a hiperaritmetikus határig. Varázslók egy egész osztálya (például PA teljes, ellentmondásmentes bővítései) pedig gépi bíróval is cáfolható hipotézis. Azt viszont, hogy valaki *egyáltalán* varázsló, semmilyen bíró nem tudja igazolni.
+
+**Lean-nevek.** `Oracle.lean`: `recFn_iff_recIn`, `exists_oracle`, `surely_iff_exists_oracle`, `refutable_iff_exists_oracle`, `limit_iff_exists_oracle`, `isOpen_iff_exists_oracle`, `thm2_every_oracle`, `thm2_relativized`, `singleton_refutable_iff`, `singleton_limit_iff`, `thm9_rel_refutable`, `thm9_rel_limit`. `OracleThm14.lean`: `hyperarithmeticIn_computable`, `hyperarithmeticIn_of_format`, `format_of_hyperarithmeticIn`, `thm14_rel_iff`, `every_function_certifiable`, `oracle_goes_beyond`, `baire_singleton`, `baire_gap`. Névtér: `Describability.Oracle`.
+
+`#print axioms`: mind a 37 tételre (23 + 14) `[propext, Classical.choice, Quot.sound]`.
+
+**Címke.** Helyes; ismert. Források (Moschovakis, *Descriptive Set Theory*, 2. kiadás, AMS 2009, a szövegben ellenőrizve): 3E.4. tétel (az 1. pont), 3I.2 (relativizálási elv), 3E.16 (egyelemű halmaz a Baire-térben), 4A.8 (a 14. tétel jellemzése). A 14. tétel relatív felső korlátja: Kihara, Marcone és Pauly (2020), Corollary 3.4. A 3. pont az izolált elem kiszámíthatóságának relativizált alakja (Cenzer 1999); ebben az egyenértékűségi alakban nem kerestük vissza szó szerint. A 2. és a 9. tétel relativizálása a projekt bizonyításainak rutinszerű átvitele.
+
+**A keresés.** Moschovakis (2009) teljes szövegében a fenti tételek; Kihara, Marcone és Pauly (2020) 3. szakasza. Sacks (1990) könyvét közvetlenül nem néztük meg, csak Kihara és mtsai hivatkozásán keresztül. Kelly (1996) 6. fejezetének („The Demons of Computability”) csak a címét láttuk.
+
+**Eltérés a természetes nyelvtől.** Az „x-ben hiperaritmetikus” definíciója Δ¹₁(x). Az x fölé épített hierarchiával való egyenértékűség (relativizált Suslin–Kleene-tétel) nincs formalizálva; orákulum nélkül igen (`Hyper.suslin_kleene`), és kiszámítható x-re a két fogalom bizonyítottan egybeesik (`hyperarithmeticIn_computable`). A `CertFormatRel`-ben a kiolvasó is használhatja x-et; a fordított irány ennél erősebb, mert ott a kiolvasó kiszámítható.
+
+**Mit változtat a cikkben.**
+
+- *Turing-teszt.* A bíró képességének növelése nem segít a „nem gép” általános igazolásában. Ez erősíti az A. irány állítását.
+- *Dilemma.* A két ág különböző eredetű, és ezt ki lehet mondani: a „nem gép” igazolhatatlansága magából a véges megfigyelésből fakad, az egyetlen viselkedésre szóló hipotézis tesztelhetetlensége a bíró gépiségéből. Aki a másodikból nem gépi bíróval akar kilépni, annak a bíró nem-gépiségét kell feltennie, és ezzel a kérdés egy szinttel feljebb ismétlődik.
+- *5.3.* A második irány ismert eszközökkel lezárható; a cikkben hivatkozásként, ne saját eredményként szerepeljen.
+
+#### C. irány: Bell-típusú kiegészítő feltevések
+
+**Az állítás természetes nyelven.** Két vagy három elkülönített eszköz fordulónként egy-egy kérdést kap, és egymás kérdését nem látja. A „lokális modell” minden fordulóban a múlt alapján előre rögzít egy választáblázatot. A CHSH- és a GHZ-játéknál minden ilyen táblázat veszít legalább egy kérdésen. A bemenet „kitalálhatatlan”, ha minden kiszámítható tippelő szabály, amely a korábbi kérdésekből a következőre tippel, legalább egyszer eltalálja azt. (A név arra utal, hogy a kérdést nem lehet gépi szabállyal végig *elkerülni*; a lokális gépnek éppen azt kellene előre tudnia, melyik kérdés *nem* jön.)
+
+Három, külön kimondott feltevés mellett a nem-gépiség tanúsítható:
+
+1. **Elkülönítés**: az eszközök lokális modell szerint válaszolnak.
+2. **Kitalálhatatlan bemenet.**
+3. **Minden forduló megnyerése** egy olyan játékban, amelyet egyetlen táblázat sem nyer meg minden kérdésen.
+
+Ekkor az eszközök nem lehetnek mind gépek (`certifies_nonmachine`, `ghz_certifies`). A következtetés **determinisztikus**: minden egyes futásra igaz, nem csak 1 valószínűséggel.
+
+- *A 2. feltevés pontos.* A CHSH- és a GHZ-játékban z-n pontosan akkor nyer minden fordulót lokális gép, ha z nem kitalálhatatlan (`chsh_iff`, `ghz_iff`).
+- *Az 1. feltevés szükséges.* Az a gép, amely a teljes kérdést látja, minden fordulót megnyer (`nonlocal_machine_wins`).
+- *A 2. feltevés nem ingyenes.* A kitalálhatatlan bemenet nem kiszámítható, tehát gép nem állíthatja elő. Hogy egy bemenet ilyen, határértékben sem tesztelhető (`unguessable_not_limitVerifiable`).
+- *Mit nem tanúsít.* Nem a nem-lokalitást: minden bemenetsorhoz van (általában nem kiszámítható) lokális modell, amely mindig nyer (`local_nonmachine_wins`).
+- *Mi figyelhető meg.* A „minden fordulót megnyernek” hipotézis effektíven biztosan cáfolható, de véglegesen sosem igazolható (`wins_refutable`). A tanúsítás tehát ugyanolyan fajta, mint a 14. tételé.
+
+**A valószínűségi rész külön.** Ha a kérdéseket függetlenül sorsolják, és mindegyiknek pozitív a valószínűsége, akkor a bemenet 1 valószínűséggel kitalálhatatlan (`unguessable_ae`). Így 1 valószínűséggel *egyetlen* lokális gép sem nyer végig, az sem, amelyet a bemenet ismeretében utólag választanak ki (`certifies_ae`). Tisztán valószínűségi állítás a szokásos Bell-érv: egy *előre rögzített* lokális modell, akár gép, akár nem, 1 valószínűséggel veszít (`fixed_model_loses_ae`). Ez minden lokális modellt kizár, de a bemenettől függetlenül rögzítettet, és csak 1 valószínűséggel. Véges sok fordulóból egyik változat sem ad biztos igazolást, ahogy a 4. tételnél sem.
+
+**Lean-nevek.** `Bell.lean`: `certifies_nonmachine`, `localMachine_iff`, `local_nonmachine_wins`, `nonlocal_machine_wins`, `transcript_model`, `unguessable_not_computable`, `unguessable_bool_iff`, `wins_refutable`, `chsh_noPerfect`, `chsh_critical`, `ghz_noPerfect`, `ghz_critical`, `chsh_certifies`, `ghz_certifies`, `chsh_iff`, `ghz_iff`. `BellRandom.lean`: `unguessable_not_limitVerifiable`, `drawn_avoids_le`, `rule_hits_ae`, `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae`. Névtér: `Describability.Bell`.
+
+`#print axioms`: mind a 27 tételre (17 + 10) `[propext, Classical.choice, Quot.sound]`.
+
+**Mit bizonyítottak mások.**
+
+| Forrás | Tartalom |
+| --- | --- |
+| Bendersky, de la Torre, Senno, Figueira, Acín, *PRL* 116, 230402 (2016) | Ha a bemenetet kiszámítható módon választják, a lokális dobozok előre jelezhetik, és Bell-sértést színlelhetnek („kiszámíthatósági kiskapu”). Valószínűségi megkülönböztetés, exponenciálisan kis hibával |
+| Bendersky, Senno, de la Torre, Figueira, Acín, *PRL* 118, **130401** (2017) | Nem-lokális korrelációk determinisztikus, nem jelző modellje nem lehet kiszámítható. Ha kiszámítható volna, a jelzés tanulással kinyerhető; a tanuláshoz ismert időkorlát kell |
+| Pironio és mtsai, *Nature* 464, 1021–1024 (2010) | Kísérlet: 42 új véletlen bit Bell-sértésből, 99%-os megbízhatósággal |
+| Acín, Masanes, *Nature* 540, 213–219 (2016) | Áttekintés az eszközfüggetlen véletlenségről |
+| Colbeck, Renner, *Nature Communications* 2, 411 (2011) | A szabad választás feltevése mellett a kvantumelméletnek nincs jobban jósló kiterjesztése |
+| Colbeck, Renner, *Nature Physics* 8, 450–453 (2012) | Gyenge véletlenség felerősíthető, ha a korreláció egy küszöb alatt marad |
+| Islam, Wehner, *Physical Review A* 86, 042109 (2012) | A kiszámíthatóság korlátozza a nem-lokális korrelációkat (a folyóiratadat másodlagos forrásból; a szöveget az arXiv:1205.1288 változatban néztük) |
+| Brassard, Broadbent, Tapp, *Foundations of Physics* 35, 1877–1907 (2005); Mermin, *American Journal of Physics* 58, 731–734 (1990) | A GHZ-játékot összefonódott eszközök elvben minden fordulóban megnyerik |
+
+**Mennyiben más ez, mint Bendersky és mtsai (2017).** Ők a megfigyelt nem-jelzésből és a Bell-sértésből indulnak ki, időkorlátot használnak, és a hipotézis nem a lokalitás. Itt a lokalitás feltevés, időkorlát nincs, a játékot minden fordulóban meg kell nyerni, cserébe a bemenetre pontos (szükséges és elégséges) feltétel adódik. Egyik eredmény sem következik közvetlenül a másikból.
+
+**Címke.** Helyes. A kiskapu iránya (kitalálható bemeneten lokális gép nyer) lényegében ismert (Bendersky és mtsai 2016). A pontos egyenértékűség (`localMachine_iff`, `chsh_iff`, `ghz_iff`) és a feltevés tesztelhetetlensége: nem tudom, új-e.
+
+**A keresés.** A feladatban megadott források; ezek hivatkozásai; kiszámítható lokális modell és Bell-játék; emlékezet-kiskapu (Barrett és mtsai 2002); a „kitalálhatatlan” fogalom rokonai a kiszámíthatóság-elméletben (elkerülés és jóslás: Ongay-Valverde, Tveite, *Annals of Pure and Applied Logic* 172(1), 2021). Az utóbbi rokon fogalom; azonosságot nem ellenőriztünk.
+
+**Eltérés a természetes nyelvtől.** A fizikai feltevések a tételek hipotézisei, nem axiómák. A lokális modell csak a korábbi kérdésektől függ; a `transcript_model` mutatja, hogy a korábbi válaszok ismerete sem ad többet. A `chsh_certifies` a két eszköz közös táblázatáról, a `ghz_certifies` három külön eszközről szól. Azt, hogy kvantumeszközök a GHZ-játékot megnyerik, a Lean nem bizonyítja. Zajtűrő, statisztikai változat nincs: egyetlen elveszített forduló után a tétel nem mond semmit. Valós kísérletre ezért közvetlenül nem alkalmazható.
+
+**Mit változtat a cikkben.**
+
+- *Turing-teszt.* Egyetlen válaszadó kérdezése nem elég; két vagy több, bizonyíthatóan elkülönített válaszadó kell, és nem gépi kérdező.
+- *Dilemma.* A pontos ár kimondható: elkülönítés, kitalálhatatlan bemenet, hibátlan nyerés. A nem-gépiség nem tűnik el, hanem a kérdezőhöz kerül: a bemenet sem kiszámítható, és ezt sem lehet megfigyeléssel igazolni. Ez egybecseng a B. irány tanulságával.
+- *5.3.* A harmadik irány a feltevések felsorolásával és a Bendersky-cikkekre való hivatkozással írható le.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).
@@ -453,20 +575,20 @@ Megjegyzés: a jellemzés (a tanúsítható képességek pontosan a hiperaritmet
 - *W és O nem hiperaritmetikus.* A cikk ezt hivatkozással veszi át (Sacks, 1990). Itt bizonyítva van, sőt erősebben: egyik sem Σ¹₁. Út: univerzális Σ¹₁ halmaz → az átlós halmaz D nem Σ¹₁ → kiszámítható visszavezetés D-ről W-re (a Tₙ fák Kleene–Brouwer-rendezésével) és O-ra (a rekurziótétellel: minden fa-csúcshoz egy 3·5^h jelölést építünk, amely pontosan akkor van O-ban, ha a csúcs alatti részfa jólfundált).
 - *Kleene O.* A szokásos definíció: 1 ∈ O; a ∈ O ⇒ 2^a ∈ O; ha φₑ totális, φₑ(n) ∈ O és φₑ(n) <_O φₑ(n+1) minden n-re, akkor 3·5^e ∈ O; <_O a megfelelő élek tranzitív lezártja. A programindexek a Mathlib `Code` kódolása szerintiek (`Denumerable.ofNat Code e`), nem Kleene eredeti indexelése; az O halmaz a választott számozástól függ. A bizonyított állítás (O nem Σ¹₁, sőt Π¹₁-nehéz) erre a számozásra szól; más számozásokra nem mondunk ki semmit.
 
-## Validálás (nyolcadik kör; a tizenkettedik kör végén újrafuttatva)
+## Validálás (nyolcadik kör; a tizenharmadik kör végén újrafuttatva)
 
 **Gépi ellenőrzés.** Az `verification/verify.sh` egy paranccsal lefuttatja az alábbiakat (kb. 3 perc):
 
 1. Tiszta újrafordítás (`.lake/build` törlése, majd `lake build`).
-2. Darabszámok: 1055 tétel, 1055 `#print axioms` és 1055 kimenet; fájlonként is egyeznek. Csak a `propext`, `Classical.choice`, `Quot.sound` szerepel.
+2. Darabszámok: 1164 tétel, 1164 `#print axioms` és 1164 kimenet; fájlonként is egyeznek. Csak a `propext`, `Classical.choice`, `Quot.sound` szerepel.
 3. Tiltott kulcsszavak: `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, `extern`, `ofReduceBool`, `debug.skipKernelTC`. Egyik sincs.
-4. Axióma-audit (`AxiomAudit.lean`): egy Lean-metaprogram a lefordított környezet *minden* `Describability.*` deklarációján (3632 db, köztük a definíciók és az automatikusan generált segédtételek) kiszámítja a felhasznált axiómákat. Tiltott axióma nincs.
-5. Kernel-újrajátszás (`leanchecker`): mind a 44 modul deklarációit újra átfuttatja a Lean kernelén.
-6. Független kernel (`nanoda`, Rustban írt külső típusellenőrző): az összes `Describability.*` deklaráció teljes függőségi lezártját (38 392 deklaráció a core-ból, a Mathlibből és a projektből) exportálja, és csak a három megengedett axiómát engedve újra ellenőrzi. Típusellenőrzési hiba nincs. (A kimenetben szereplő „Unable to print axioms” üzenet a nanoda kiírási lépéséé, nem a típusellenőrzésé; a nyolcadik körben is megjelent.) Negatív próba: ha a `Classical.choice` nincs engedélyezve, az ellenőrzés elbukik, tehát az eszköz valóban ellenőriz.
+4. Axióma-audit (`AxiomAudit.lean`): egy Lean-metaprogram a lefordított környezet *minden* `Describability.*` deklarációján (3915 db, köztük a definíciók és az automatikusan generált segédtételek) kiszámítja a felhasznált axiómákat. Tiltott axióma nincs.
+5. Kernel-újrajátszás (`leanchecker`): mind a 49 modul deklarációit újra átfuttatja a Lean kernelén.
+6. Független kernel (`nanoda`, Rustban írt külső típusellenőrző): az összes `Describability.*` deklaráció teljes függőségi lezártját (38 909 deklaráció a core-ból, a Mathlibből és a projektből) exportálja, és csak a három megengedett axiómát engedve újra ellenőrzi. Típusellenőrzési hiba nincs. (A kimenetben szereplő „Unable to print axioms” üzenet a nanoda kiírási lépéséé, nem a típusellenőrzésé; a nyolcadik körben is megjelent.) Negatív próba: ha a `Classical.choice` nincs engedélyezve, az ellenőrzés elbukik, tehát az eszköz valóban ellenőriz.
 
 A `lean4lean` (harmadik független kernel) a toolchainben lévő változatban nem tudja olvasni az .olean fájlokat („incompatible header”), ezért kimaradt.
 
-**Tartalmi átnézés.** A gépi ellenőrzés azt garantálja, hogy a bizonyítások helyesek, azt nem, hogy a Lean-állítások azt mondják, amit a cikk. Ezt három, egymástól és a formalizálás menetétől független átnézés ellenőrizte. Mindegyik a cikk szövegét vetette össze a Lean-állításokkal és az általuk használt definíciókkal (1–3. tétel, 7–10.; 4–6. tétel, 11. lemma, 12. állítás, PA; 13. állítás, 14. tétel, 15. következmény). Szempontok: hű-e az állítás, nem üres vagy triviális-e, és nem maradt-e ki semmi. Eredmény:
+**Tartalmi átnézés.** (A nyolcadik körben készült; a tizenkettedik és a tizenharmadik kör tételeire nem terjed ki. Nem állítjuk, hogy ember ellenőrizte a bizonyításokat vagy a Lean-állítások hűségét.) A gépi ellenőrzés azt garantálja, hogy a bizonyítások helyesek, azt nem, hogy a Lean-állítások azt mondják, amit a cikk. Ezt három, egymástól és a formalizálás menetétől független átnézés ellenőrizte. Mindegyik a cikk szövegét vetette össze a Lean-állításokkal és az általuk használt definíciókkal (1–3. tétel, 7–10.; 4–6. tétel, 11. lemma, 12. állítás, PA; 13. állítás, 14. tétel, 15. következmény). Szempontok: hű-e az állítás, nem üres vagy triviális-e, és nem maradt-e ki semmi. Eredmény:
 
 - Egyik átnézés sem talált olyan Lean-állítást, amely gyengébb vagy más volna, mint a cikké, vagy amelynek feltételei ellentmondásosak, illetve következménye triviálisan igaz.
 - A definíciókat (biztos/határértékes igazolhatóság és cáfolhatóság, K, Π⁰₁, érmetörvény, orákulumos funkcionál, H1–H5, PA, tanúsítási formátum, Σ¹₁, hiperaritmetikus, W, Kleene O) mind a cikkel egyezőnek, illetve dokumentált, standard egyenértékű alaknak találták. A nemürességet mintapéldákkal ellenőrizték (pl. W ≠ ∅, 2 ∈ O, H4 ≠ ∅, a 9. tétel feltételei együtt teljesíthetők).
@@ -475,10 +597,13 @@ A `lean4lean` (harmadik független kernel) a toolchainben lévő változatban ne
 
 ## Ami nincs formalizálva
 
-A tizenkettedik kör után is a dokumentáció minden matematikai állítása gépileg bizonyított (W és O Π¹₁-teljessége is, `pi11_complete_W`, `pi11_complete_O`); definíciós választásként csak a gépmodell (`Code`, use-elvű funkcionál) szerepel, irodalmi hivatkozásként csak a ZFC-megjegyzés. A Σ¹₁ és a hiperaritmetikus fogalom egyenértékűsége a tankönyvi definícióval (Kleene normálforma-tétele, Suslin–Kleene), valamint a PA-kalkulus egyenértékűsége a tankönyvi PA-val a tizedik körben bizonyítva lett. Ami nincs formalizálva, és miért:
+Az alább felsoroltak kivételével a dokumentáció minden matematikai állítása gépileg bizonyított (W és O Π¹₁-teljessége is, `pi11_complete_W`, `pi11_complete_O`); definíciós választásként csak a gépmodell (`Code`, use-elvű funkcionál) szerepel, irodalmi hivatkozásként csak a ZFC-megjegyzés. A Σ¹₁ és a hiperaritmetikus fogalom egyenértékűsége a tankönyvi definícióval (Kleene normálforma-tétele, Suslin–Kleene), valamint a PA-kalkulus egyenértékűsége a tankönyvi PA-val a tizedik körben bizonyítva lett. Ami nincs formalizálva, és miért:
 
 - **Az 5. tétel melletti megjegyzés ZFC-modellekről** (pontonként definiálható modellek, Hamkins–Linetsky–Reitz). A cikk ezt irodalmi hivatkozásként közli, bizonyítás nélkül. Formalizálásához ZFC belső modellelmélete kellene (definiálhatóság egy ZFC-modellben, pontonként definiálható modellek létezése); a Mathlibben erre nincs eszköz, és a feladat szokásos keretein messze túlmutat.
 - **Orákulumos Turing-gépek és a use-elvű funkcionál egyenértékűsége**, illetve a `Nat.Partrec.Code` és a Turing-gépek egyenértékűsége. Mindkettő standard modellválasztás; a Mathlibben nincs orákulumos gépmodell. A cikk 2.2. pontja maga is a Church–Turing-tézisre hivatkozik. (A relativizált ugrás és a H-halmazok is a `Code` programszámozással vannak definiálva.)
+- **A relativizált Suslin–Kleene-tétel** (tizenharmadik kör). Az „x-ben hiperaritmetikus” a Δ¹₁(x) alakban szerepel. A hierarchia x fölé építése a tizedik kör öt fájljának relativizálását kívánná; a 14. tétel relatív alakjához nem kell.
+- **Kvantummechanikai tények** (tizenharmadik kör). Hogy a GHZ-játékot kvantumeszközök minden fordulóban megnyerik, a CHSH-t nem, irodalmi hivatkozás.
+- **Zajtűrő Bell-tanúsítás** (tizenharmadik kör). A C. irány tételei hibátlan nyerést tesznek fel; a statisztikai változat külön munka volna.
 
 Elakadás egyik bizonyításnál sem volt, és egyik állítás sincs gyengítve a kért alakhoz képest. A korábbi két átvett feltétel (a 11. lemma a 12. állítás H3 sorában, és χ_TA kiszámíthatatlansága a 13. állításban) a negyedik körben bizonyítva lett. Az ötödik körben a 12. állítás H2 és H4 sora sem akadt el; az egyetlen módszertani eltérés, hogy H2 negyedik oszlopa és H4 első oszlopa a hivatkozott tételek (Tot Π⁰₂-teljessége, Gödel–Rosser) helyett az állításhoz szükséges részük közvetlen bizonyításával készült. A hatodik körben a 4. tétel (b) része sem akadt el; a hivatkozott tétel helyett Sacks bizonyítása van formalizálva. A hetedik körben a 14(b) és a 15. következmény sem akadt el; a cikk által hivatkozott tételek (Kreisel bázistétele, W és O nem-hiperaritmetikussága) helyett közvetlen érvek szerepelnek. A feltételes alakok (`prop12_H3`, `prop13_excludes_iff`) megmaradtak, mert általánosabbak; a feltétel nélküli alakok `prop12_H3_arith` és `prop13_excludes`. A kilencedik körben sem akadt el bizonyítás. A kilencedik kör végén a nagyobb tételek (Kleene normálforma-tétele, Suslin–Kleene, a PA-kalkulusok egyenértékűsége) nem elakadás miatt hiányoztak, hanem terjedelmük miatt külön döntést igényeltek; a tizedik körben elkészültek. A ZFC-megjegyzés a Mathlib jelenlegi eszközeivel nem formalizálható. A tizedik körben (Kleene normálforma, Suslin–Kleene, PA-ekvivalencia) sem akadt el bizonyítás, és egyik állítás sincs gyengítve: a Suslin–Kleene-tétel a teljes, kétirányú `Hyperarithmetic f ↔ HYP f` alakban, a PA-ekvivalencia minden mondatra (és szekventre) bizonyított. A tizenkettedik körben (a 14(b) megfordítása) sem akadt el bizonyítás, és az állítás a kért alakban szerepel; a megadott tervtől eltérő, rövidebb utat lásd a „Tizenkettedik kör” résznél.
 
@@ -513,5 +638,14 @@ A formalizálás nem talált hibát az ellenőrzött állításokban. Néhány p
 | 4.2. megjegyzés (korlátlan válaszok) | `unbounded_counterexample` | összhangban Kelly & Schulte (1995), Theorem 5.1 (végtelen megfigyelési ábécé) |
 | 9. tétel | `CantorSpace.thm9_limit`, `thm9_refutable` | Kreisel (1959) megfigyelésének következménye (megszámlálható Π⁰₁-osztálynak van kiszámítható eleme; Cenzer 1999); a nem egyelemű mechanizmus-hipotézisekre való alkalmazás a cikké |
 | 1–6. tétel | lásd a cikk A. függelékét | ismert eredmények alkalmazásai vagy elemiek |
+| 5.3., interaktív megfigyelés | `intSurelyVerifiable_iff` … `int_thm14_iff`, `memory_surely_iff` … `memory_thm14_iff`, `rewind_thm2` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e; a kérdésfelvetés Turing (1950), Block (1981), Kelly (1996) és Angluin (1988) nyomán |
+| 5.3., topologikus = orákulumra relatíve effektív | `surely_iff_exists_oracle`, `limit_iff_exists_oracle` | ismert: Moschovakis (2009), 3E.4. tétel |
+| 5.3., egyetlen viselkedés orákulumigénye | `singleton_refutable_iff`, `singleton_limit_iff`, `baire_singleton`, `baire_gap` | ismert: az izolált elemről szóló eredmény relativizálva (Cenzer 1999); Moschovakis (2009), 3E.16, 4A.8 |
+| 5.3., 14. tétel orákulumra relatíve | `thm14_rel_iff` | ismert: Moschovakis (2009), 4A.8 és 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
+| 5.3., Bell-típusú tanúsítás | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016, 2017) eredményeivel, más feltevések mellett |
+| 5.3., a bemenetre tett feltevés pontos alakja | `localMachine_iff`, `chsh_iff`, `ghz_iff` | gépileg bizonyított; az egyik irány Bendersky és mtsai (2016) kiszámíthatósági kiskapuja; az egyenértékűségre nem találtunk előzményt, nem tudjuk, új-e |
 
 A matematikai eredmények túlnyomó része ismert, vagy ismert eredmények változata. A cikk saját hozzájárulása (tudomásunk szerint): a H1–H4 mechanizmus-hipotézisek besorolása (12. állítás), a 9. tétel alkalmazása nem egyelemű hipotézisekre, a tanúsítási formátum fogalma, valamint két értelmező következtetés: a tesztelhetőségi dilemma és az, hogy a reflexió eredménye tanúsítható, a forrása (Kleene O felismerése) nem. Ez a tárhely az összes számozott állítás gépi ellenőrzése, nem új matematikai tételek gyűjteménye. A teljes hivatkozások a README végén vannak.
+
+18. **Bibliográfiai pontosítás.** Bendersky és mtsai 2017-es cikkének cikkszáma *Physical Review Letters* 118, **130401** (DOI: 10.1103/PhysRevLett.118.130401), nem 130201.
+19. **5.3. szakasz.** A három irány eredményét és a javasolt megfogalmazásokat a „Tizenharmadik kör” rész egyes irányainak „Mit változtat a cikkben” bekezdése tartalmazza.

@@ -157,6 +157,49 @@ The table of Proposition 12, as the Lean theorems state it:
 | Σ¹₁ boundedness theorem | `Hyper.boundedness` | `Hyperarithmetic3.lean` |
 | The project's PA calculus and textbook Hilbert-style PA prove the same sentences | `PAEquiv.pa_equivalence` | `PAEquiv5.lean` |
 
+### Section 5.3: three further directions
+
+The label of every row is "machine-proved"; the last column adds what our literature search found.
+"No precedent found" means only that: we do not know whether the statement is new.
+
+**A. Interactive observation** (`Interactive.lean`). The judge chooses each question from the
+transcript so far. A memoryless respondent is σ : ℕ → α; a respondent with memory answers from the
+list of all questions asked so far.
+
+| Content | Lean | Literature |
+| --- | --- | --- |
+| Memoryless respondent: adaptive questioning verifies or refutes exactly what passive observation does, surely and in the limit, for arbitrary and for computable judges | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff` | no precedent found; elementary |
+| Theorems 1, 2, 9, 14 and Corollary 10 for the interactive judge | `int_thm1a`, `int_thm1b`, `int_thm2`, `int_thm9`, `int_cor10`, `int_cor10_singleton`, `int_thm14_iff` | corollaries of the row above |
+| Respondent with memory: a judge tests exactly the properties of the answer sequence it receives | `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff` | no precedent found; elementary |
+| With memory, computability of the respondent as a whole does not show even in the infinite transcript | `memory_invisible`, `memory_global` | no precedent found; elementary |
+| Theorems 1(a), 2, 9, 14 with memory; no single respondent can be singled out, not even a computable one; Theorem 2 for a judge who may restart the respondent | `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_singleton`, `rewind_thm2` | no precedent found |
+
+**B. The gap between topological and effective testability** (`Oracle.lean`, `OracleThm14.lean`).
+The judge may use an oracle x.
+
+| Content | Lean | Literature |
+| --- | --- | --- |
+| Testable by some method ⇔ effectively testable relative to some oracle | `surely_iff_exists_oracle`, `refutable_iff_exists_oracle`, `limit_iff_exists_oracle`, `isOpen_iff_exists_oracle` | known: Moschovakis (2009), Theorem 3E.4 |
+| Theorem 2 holds for every oracle, and one level higher for "not computable from x" | `thm2_every_oracle`, `thm2_relativized` | relativization of Theorem 2 |
+| For yes/no answers, {χ} is testable by an x-judge ⇔ χ ≤_T x | `singleton_refutable_iff`, `singleton_limit_iff` | known: relativized form of the isolated-member result (Cenzer 1999) |
+| Theorem 9 relative to x | `thm9_rel_refutable`, `thm9_rel_limit` | relativization of Theorem 9 |
+| Theorem 14 relative to x: exactly the functions hyperarithmetic in x can be certified | `thm14_rel_iff`, `hyperarithmeticIn_of_format`, `format_of_hyperarithmeticIn` | known: Moschovakis (2009), 4A.8 with 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
+| Every function can be certified for a suitable judge; Corollary 15 (O) does not survive an oracle | `every_function_certifiable`, `oracle_goes_beyond` | consequence of the row above |
+| In ℕ^ℕ the equivalence with χ ≤_T x fails; the upper bound is "hyperarithmetic in x" | `baire_singleton`, `baire_gap` | known: Moschovakis (2009), 3E.16 |
+
+**C. Bell-type assumptions** (`Bell.lean`, `BellRandom.lean`). Separated devices answer in rounds;
+a local model maps the past to a table of answers. "Unguessable" inputs: every computable guessing
+rule is right at least once.
+
+| Content | Lean | Literature |
+| --- | --- | --- |
+| Separated devices that win every round of a game without a perfect local table, on unguessable inputs, are not machines (deterministic conclusion) | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies` | in the spirit of Bendersky et al. (2016, 2017); this form not found |
+| The assumption on the inputs is exact: a local machine wins every round on z ⇔ z is not unguessable | `localMachine_iff`, `chsh_iff`, `ghz_iff` | the "loophole" direction is known (Bendersky et al. 2016); no precedent found for the equivalence |
+| Separation is needed; what is certified is non-machine, not non-local | `nonlocal_machine_wins`, `local_nonmachine_wins` | elementary |
+| Unguessable inputs are not computable, and the assumption is not testable even in the limit | `unguessable_not_computable`, `unguessable_not_limitVerifiable` | no precedent found |
+| "Every round is won" is only refutable, never finally confirmed | `wins_refutable` | elementary |
+| Independent random inputs are unguessable with probability 1; a local model fixed in advance, machine or not, loses with probability 1 | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | the usual Bell argument |
+
 ### Provenance of the results
 
 | The paper's statement | Lean theorem | Provenance |
@@ -168,6 +211,12 @@ The table of Proposition 12, as the Lean theorems state it:
 | Remark 4.2 (unbounded answers) | `unbounded_counterexample` | consistent with Kelly & Schulte (1995), Theorem 5.1 (infinite observation alphabet) |
 | Theorem 9 | `CantorSpace.thm9_limit`, `thm9_refutable` | a consequence of Kreisel's (1959) observation (a countable Π⁰₁ class has a computable member; Cenzer 1999); the application to non-singleton mechanism hypotheses is the paper's |
 | Theorems 1–6 | see Appendix A of the paper | applications of known results, or elementary |
+| 5.3, interactive observation | `intSurelyVerifiable_iff` … `int_thm14_iff`, `memory_surely_iff` … `memory_thm14_iff`, `rewind_thm2` | machine-proved; no precedent found, we do not know whether it is new; the setting is that of Turing (1950), Block (1981), Kelly (1996) and Angluin (1988) |
+| 5.3, topological = effective relative to an oracle | `surely_iff_exists_oracle`, `limit_iff_exists_oracle` | known: Moschovakis (2009), Theorem 3E.4 |
+| 5.3, oracle needed for a single behaviour | `singleton_refutable_iff`, `singleton_limit_iff`, `baire_singleton`, `baire_gap` | known: relativized isolated-member result (Cenzer 1999); Moschovakis (2009), 3E.16, 4A.8 |
+| 5.3, Theorem 14 relative to an oracle | `thm14_rel_iff` | known: Moschovakis (2009), 4A.8 with 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
+| 5.3, Bell-type certification | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | machine-proved; related to Bendersky et al. (2016, 2017), under different assumptions |
+| 5.3, exact condition on the inputs | `localMachine_iff`, `chsh_iff`, `ghz_iff` | machine-proved; one direction is the computability loophole of Bendersky et al. (2016); no precedent found for the equivalence, we do not know whether it is new |
 
 Most of the mathematical results are known, or are variants of known results. The paper's own
 contribution (to our knowledge): the classification of the mechanism hypotheses H1–H4
@@ -294,19 +343,34 @@ These are modelling decisions; the report justifies each of them.
 - **Turing functional.** A use-principle, initial-segment definition (Mathlib has no oracle
   machine model). Computability: Mathlib's `Computable` notion, on the basis of the
   Church–Turing thesis.
+- **Interactive judge.** A questioning rule `q : List (ℕ × α) → ℕ` and a verdict `M` on
+  transcripts. For a respondent with memory "machine" can mean the respondent as a whole or the
+  answers it gives to this judge; both readings are treated (`memory_global`, `memory_thm2`).
+- **Oracle.** g ≤_T x is defined by a use-principle normal form (`RecFn`); for functions ℕ → ℕ its
+  equivalence with the notion used for the hyperarithmetic hierarchy is proved
+  (`recFn_iff_recIn`). "Hyperarithmetic in x" is defined as Δ¹₁(x).
+- **Bell-type assumptions.** Separation, unguessable inputs and winning every round are explicit
+  hypotheses of the theorems, not axioms.
 - **Program indices.** Those of Mathlib's `Code` coding (W, O, in Corollary 15); the statements
   refer to this numbering.
 
 ## 5. What is not formalized
 
-Every mathematical statement of the documentation is machine-proved, including the equivalence of
-the definitional choices with the textbook form. Not formalized:
+Apart from the items below, every mathematical statement of the documentation is machine-proved, including the equivalence of
+the definitional choices with the textbook form (without an oracle). Not formalized:
 
 - **The remark on models of ZFC next to Theorem 5** (Hamkins–Linetsky–Reitz). The paper only
   cites it as well; formalizing it would require model theory of ZFC, which Mathlib does not
   have.
 - **Oracle Turing machines ↔ use-principle functional, `Code` ↔ Turing machine.** A standard
   choice of model; Section 2.2 of the paper also appeals to the Church–Turing thesis.
+- **The relativized Suslin–Kleene theorem.** "Hyperarithmetic in x" is used in its Δ¹₁(x) form; the
+  equivalence with the hierarchy built over x is proved only without an oracle
+  (`Hyper.suslin_kleene`).
+- **Quantum mechanics.** That entangled devices win the GHZ game in every round, and CHSH not, is
+  cited from the literature (Mermin 1990; Brassard, Broadbent & Tapp 2005).
+- **Noisy Bell experiments.** The theorems of direction C need every round to be won. A
+  statistical version that tolerates lost rounds is not formalized.
 
 ---
 
@@ -324,11 +388,11 @@ the definitional choices with the textbook form. Not formalized:
 | Step | Result |
 | --- | --- |
 | Clean rebuild | no errors |
-| Theorems / `#print axioms` / outputs | 1055 / 1055 / 1055, matching per file as well |
+| Theorems / `#print axioms` / outputs | 1164 / 1164 / 1164, matching per file as well |
 | Forbidden keywords (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | none |
-| Axiom audit on all 3632 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
-| Kernel replay (`leanchecker`), all 44 modules | no errors |
-| Independent external kernel (`nanoda`, Rust): the full dependency closure, 38 392 declarations | no errors |
+| Axiom audit on all 3915 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
+| Kernel replay (`leanchecker`), all 49 modules | no errors |
+| Independent external kernel (`nanoda`, Rust): the full dependency closure, 38 909 declarations | no errors |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -337,7 +401,9 @@ hypothesis, or a trivially true conclusion. The gaps found (five unnumbered stat
 comments) were filled. In Round 9 the claims of the documentation that had no proof (e.g. "only a
 renaming", "can be contracted to one quantifier", "Π¹₁-complete") were either proved or
 reworded. Sample instances confirm that the definitions are nonempty: for example W ≠ ∅, 2 ∈ O,
-H4 ≠ ∅, and the hypotheses of Theorem 9 can be satisfied together.
+H4 ≠ ∅, and the hypotheses of Theorem 9 can be satisfied together. These reviews predate the
+converse of Theorem 14 and the three directions of Section 5.3, which they do not cover. We do not
+claim that a human has checked the proofs or the fidelity of the Lean statements.
 
 ---
 
@@ -383,6 +449,11 @@ describability/
 │   ├── Prop13.lean           Proposition 13, certification format, 14(a)
 │   ├── Hyp1.lean             Σ¹₁, Δ¹₁, hyperarithmetic; 14(b)
 │   ├── Thm14Converse.lean    converse of 14(b): hyperarithmetic ⇔ eff. surely refutable format
+│   ├── Interactive.lean      5.3 A: interactive judge, respondents without and with memory
+│   ├── Oracle.lean           5.3 B: judges with an oracle; Theorems 2 and 9, {χ} relative to x
+│   ├── OracleThm14.lean      5.3 B: Theorem 14 relative to x; Baire space
+│   ├── Bell.lean             5.3 C: Bell-type assumptions, CHSH, GHZ
+│   ├── BellRandom.lean       5.3 C: random inputs
 │   ├── Hyp2.lean             universal Σ¹₁ set, Kleene–Brouwer, W; Corollary 15 (W)
 │   ├── Hyp3.lean             Kleene's O; Corollary 15 (O); W, O Π¹₁-hard
 │   ├── Pi11Complete.lean    W, O in Π¹₁, hence Π¹₁-complete
@@ -419,3 +490,16 @@ describability/
 - Kreisel, G. (1959). Analysis of the Cantor–Bendixson theorem by means of the analytic
   hierarchy. *Bulletin de l'Académie Polonaise des Sciences, Série des sciences mathématiques,
   astronomiques et physiques* 7, 621–626.
+- Angluin, D. (1988). Queries and concept learning. *Machine Learning* 2(4), 319–342.
+- Bendersky, A., de la Torre, G., Senno, G., Figueira, S., Acín, A. (2016). Algorithmic
+  pseudorandomness in quantum setups. *Physical Review Letters* 116, 230402.
+- Bendersky, A., Senno, G., de la Torre, G., Figueira, S., Acín, A. (2017). Nonsignaling
+  deterministic models for nonlocal correlations have to be uncomputable. *Physical Review
+  Letters* 118, 130401.
+- Block, N. (1981). Psychologism and behaviorism. *Philosophical Review* 90, 5–43.
+- Brassard, G., Broadbent, A., Tapp, A. (2005). Quantum pseudo-telepathy. *Foundations of Physics*
+  35, 1877–1907.
+- Kelly, K. T. (1996). *The Logic of Reliable Inquiry*. Oxford University Press.
+- Mermin, N. D. (1990). Quantum mysteries revisited. *American Journal of Physics* 58, 731–734.
+- Moschovakis, Y. N. (2009). *Descriptive Set Theory*, 2nd ed. American Mathematical Society.
+- Turing, A. M. (1950). Computing machinery and intelligence. *Mind* 59, 433–460.

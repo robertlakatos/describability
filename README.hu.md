@@ -156,6 +156,49 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 | Σ¹₁-korlátossági tétel | `Hyper.boundedness` | `Hyperarithmetic3.lean` |
 | A projekt PA-kalkulusa és a tankönyvi Hilbert-PA ugyanazokat a mondatokat bizonyítja | `PAEquiv.pa_equivalence` | `PAEquiv5.lean` |
 
+### 5.3. szakasz: három továbblépési irány
+
+Minden sor címkéje „helyes” (gépileg bizonyított); az utolsó oszlop azt adja hozzá, amit az
+irodalomkeresés talált. A „nem találtunk előzményt” csak ennyit jelent: nem tudjuk, új-e.
+
+**A. Interaktív megfigyelés** (`Interactive.lean`). A bíró minden kérdést az eddigi átirat alapján
+választ. Az emlékezet nélküli válaszadó σ : ℕ → α; az emlékező az összes eddigi kérdés listájára
+válaszol.
+
+| Tartalom | Lean | Irodalom |
+| --- | --- | --- |
+| Emlékezet nélküli válaszadó: az alkalmazkodó kérdezés pontosan azt igazolja vagy cáfolja, amit a passzív megfigyelés, biztosan és határértékben, tetszőleges és kiszámítható bíróra is | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff` | nem találtunk előzményt; elemi |
+| Az 1., 2., 9., 14. tétel és a 10. következmény interaktív bíróra | `int_thm1a`, `int_thm1b`, `int_thm2`, `int_thm9`, `int_cor10`, `int_cor10_singleton`, `int_thm14_iff` | az előző sor következményei |
+| Emlékező válaszadó: a bíró pontosan a hozzá érkező válaszsorozat tulajdonságait tesztelheti | `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff` | nem találtunk előzményt; elemi |
+| Emlékezettel a válaszadó egészének kiszámíthatósága a végtelen átiratból sem látszik | `memory_invisible`, `memory_global` | nem találtunk előzményt; elemi |
+| Az 1(a), 2., 9., 14. tétel emlékezettel; egyetlen válaszadó sem jelölhető ki, kiszámítható sem; a 2. tétel olyan bíróra, aki a válaszadót újraindíthatja | `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_singleton`, `rewind_thm2` | nem találtunk előzményt |
+
+**B. A topologikus és az effektív tesztelhetőség közötti rés** (`Oracle.lean`, `OracleThm14.lean`).
+A bíró egy x orákulumot használhat.
+
+| Tartalom | Lean | Irodalom |
+| --- | --- | --- |
+| Valamely módszerrel tesztelhető ⇔ valamely orákulumra relatíve effektíven tesztelhető | `surely_iff_exists_oracle`, `refutable_iff_exists_oracle`, `limit_iff_exists_oracle`, `isOpen_iff_exists_oracle` | ismert: Moschovakis (2009), 3E.4. tétel |
+| A 2. tétel minden orákulumra igaz, és egy szinttel feljebb az „x-ből nem kiszámítható” hipotézisre is | `thm2_every_oracle`, `thm2_relativized` | a 2. tétel relativizálása |
+| Igen–nem válaszokra {χ} pontosan akkor tesztelhető x-bíróval, ha χ ≤_T x | `singleton_refutable_iff`, `singleton_limit_iff` | ismert: az izolált elemről szóló eredmény relativizált alakja (Cenzer 1999) |
+| A 9. tétel x-re relatíve | `thm9_rel_refutable`, `thm9_rel_limit` | a 9. tétel relativizálása |
+| A 14. tétel x-re relatíve: pontosan az x-ben hiperaritmetikus függvények tanúsíthatók | `thm14_rel_iff`, `hyperarithmeticIn_of_format`, `format_of_hyperarithmeticIn` | ismert: Moschovakis (2009), 4A.8 és 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
+| Alkalmas bíró számára minden függvény tanúsítható; a 15. következmény (O) orákulummal nem marad meg | `every_function_certifiable`, `oracle_goes_beyond` | az előző sor következménye |
+| ℕ^ℕ-ben a χ ≤_T x egyenértékűség nem igaz; a felső korlát: „x-ben hiperaritmetikus” | `baire_singleton`, `baire_gap` | ismert: Moschovakis (2009), 3E.16 |
+
+**C. Bell-típusú feltevések** (`Bell.lean`, `BellRandom.lean`). Elkülönített eszközök fordulónként
+válaszolnak; a lokális modell a múlthoz egy választáblázatot rendel. „Kitalálhatatlan” bemenet:
+minden kiszámítható tippelő szabály legalább egyszer eltalálja.
+
+| Tartalom | Lean | Irodalom |
+| --- | --- | --- |
+| Ha elkülönített eszközök egy tökéletes lokális táblázat nélküli játék minden fordulóját megnyerik kitalálhatatlan bemeneteken, akkor nem gépek (determinisztikus következtetés) | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies` | Bendersky és mtsai (2016, 2017) szellemében; ezt az alakot nem találtuk |
+| A bemenetre tett feltevés pontos: z-n pontosan akkor nyer minden fordulót lokális gép, ha z nem kitalálhatatlan | `localMachine_iff`, `chsh_iff`, `ghz_iff` | a „kiskapu” iránya ismert (Bendersky és mtsai 2016); az egyenértékűségre nem találtunk előzményt |
+| Az elkülönítés szükséges; amit tanúsítunk, az a nem-gépiség, nem a nem-lokalitás | `nonlocal_machine_wins`, `local_nonmachine_wins` | elemi |
+| A kitalálhatatlan bemenet nem kiszámítható, és a feltevés határértékben sem tesztelhető | `unguessable_not_computable`, `unguessable_not_limitVerifiable` | nem találtunk előzményt |
+| „Minden fordulót megnyernek”: csak cáfolható, véglegesen sosem igazolható | `wins_refutable` | elemi |
+| Független véletlen bemenet 1 valószínűséggel kitalálhatatlan; egy előre rögzített lokális modell, akár gép, akár nem, 1 valószínűséggel veszít | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | a szokásos Bell-érv |
+
 ### Az eredmények eredete
 
 | A cikk állítása | Lean-tétel | Eredet |
@@ -167,6 +210,12 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 | 4.2. megjegyzés (korlátlan válaszok) | `unbounded_counterexample` | összhangban Kelly & Schulte (1995), Theorem 5.1 (végtelen megfigyelési ábécé) |
 | 9. tétel | `CantorSpace.thm9_limit`, `thm9_refutable` | Kreisel (1959) megfigyelésének következménye (megszámlálható Π⁰₁-osztálynak van kiszámítható eleme; Cenzer 1999); a nem egyelemű mechanizmus-hipotézisekre való alkalmazás a cikké |
 | 1–6. tétel | lásd a cikk A. függelékét | ismert eredmények alkalmazásai vagy elemiek |
+| 5.3., interaktív megfigyelés | `intSurelyVerifiable_iff` … `int_thm14_iff`, `memory_surely_iff` … `memory_thm14_iff`, `rewind_thm2` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e; a kérdésfelvetés Turing (1950), Block (1981), Kelly (1996) és Angluin (1988) nyomán |
+| 5.3., topologikus = orákulumra relatíve effektív | `surely_iff_exists_oracle`, `limit_iff_exists_oracle` | ismert: Moschovakis (2009), 3E.4. tétel |
+| 5.3., egyetlen viselkedés orákulumigénye | `singleton_refutable_iff`, `singleton_limit_iff`, `baire_singleton`, `baire_gap` | ismert: az izolált elemről szóló eredmény relativizálva (Cenzer 1999); Moschovakis (2009), 3E.16, 4A.8 |
+| 5.3., 14. tétel orákulumra relatíve | `thm14_rel_iff` | ismert: Moschovakis (2009), 4A.8 és 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
+| 5.3., Bell-típusú tanúsítás | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016, 2017) eredményeivel, más feltevések mellett |
+| 5.3., a bemenetre tett feltevés pontos alakja | `localMachine_iff`, `chsh_iff`, `ghz_iff` | gépileg bizonyított; az egyik irány Bendersky és mtsai (2016) kiszámíthatósági kiskapuja; az egyenértékűségre nem találtunk előzményt, nem tudjuk, új-e |
 
 A matematikai eredmények túlnyomó része ismert, vagy ismert eredmények változata. A cikk saját
 hozzájárulása (tudomásunk szerint): a H1–H4 mechanizmus-hipotézisek besorolása (12. állítás),
@@ -289,18 +338,34 @@ Ezek modellezési döntések; a jelentés mindegyiket indokolja.
   (`Reindexing.lean`).
 - **Turing-funkcionál.** Use-elvű, kezdőszeletes definíció (a Mathlibben nincs orákulumos
   gépmodell). Kiszámíthatóság: a Mathlib `Computable` fogalma, a Church–Turing-tézis alapján.
+- **Interaktív bíró.** Egy `q : List (ℕ × α) → ℕ` kérdezési szabály és egy `M` ítélet az
+  átiratokon. Emlékező válaszadónál a „gép” jelentheti a válaszadó egészét vagy az ennek a bírónak
+  adott válaszait; mindkét olvasat szerepel (`memory_global`, `memory_thm2`).
+- **Orákulum.** A g ≤_T x definíciója use-elvű normálalak (`RecFn`); ℕ → ℕ függvényekre bizonyított,
+  hogy egyenértékű a hiperaritmetikus hierarchiánál használt fogalommal (`recFn_iff_recIn`). Az
+  „x-ben hiperaritmetikus” definíciója: Δ¹₁(x).
+- **Bell-típusú feltevések.** Az elkülönítés, a kitalálhatatlan bemenet és a minden fordulóban
+  nyerés a tételek explicit hipotézise, nem axióma.
 - **Programindexek.** A Mathlib `Code` kódolása szerintiek (W, O, a 15. következményben); az
   állítások erre a számozásra szólnak.
 
 ## 5. Ami nincs formalizálva
 
-A dokumentáció minden matematikai állítása gépileg bizonyított, a definíciós választások
-tankönyvi alakkal való egyenértékűsége is. Nincs formalizálva:
+Az alábbiak kivételével a dokumentáció minden matematikai állítása gépileg bizonyított, a
+definíciós választások tankönyvi alakkal való egyenértékűsége is (orákulum nélkül). Nincs
+formalizálva:
 
 - **Az 5. tétel melletti megjegyzés ZFC-modellekről** (Hamkins–Linetsky–Reitz). A cikk is csak
   hivatkozik rá; formalizálásához ZFC-modellelmélet kellene, ami a Mathlibben nincs meg.
 - **Orákulumos Turing-gépek ↔ use-elvű funkcionál, `Code` ↔ Turing-gép.** Standard
   modellválasztás, a cikk 2.2. pontja is a Church–Turing-tézisre hivatkozik.
+- **A relativizált Suslin–Kleene-tétel.** Az „x-ben hiperaritmetikus” a Δ¹₁(x) alakban szerepel; az
+  x fölé épített hierarchiával való egyenértékűség csak orákulum nélkül bizonyított
+  (`Hyper.suslin_kleene`).
+- **Kvantummechanika.** Hogy összefonódott eszközök a GHZ-játékot minden fordulóban megnyerik, a
+  CHSH-t pedig nem, az irodalmi hivatkozás (Mermin 1990; Brassard, Broadbent & Tapp 2005).
+- **Zajos Bell-kísérlet.** A C. irány tételeihez minden fordulót meg kell nyerni. Az elveszített
+  fordulókat is megengedő, statisztikai változat nincs formalizálva.
 
 ---
 
@@ -318,11 +383,11 @@ tankönyvi alakkal való egyenértékűsége is. Nincs formalizálva:
 | Lépés | Eredmény |
 | --- | --- |
 | Tiszta újrafordítás | hibátlan |
-| Tételek / `#print axioms` / kimenetek | 1055 / 1055 / 1055, fájlonként is egyezik |
+| Tételek / `#print axioms` / kimenetek | 1164 / 1164 / 1164, fájlonként is egyezik |
 | Tiltott kulcsszavak (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | nincs |
-| Axióma-audit a lefordított környezet mind a 3632 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
-| Kernel-újrajátszás (`leanchecker`), mind a 44 modul | hibátlan |
-| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 38 392 deklaráció | hibátlan |
+| Axióma-audit a lefordított környezet mind a 3915 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
+| Kernel-újrajátszás (`leanchecker`), mind a 49 modul | hibátlan |
+| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 38 909 deklaráció | hibátlan |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -331,7 +396,9 @@ triviálisan igaz következtetést. A talált hiányokat (öt számozatlan kijel
 kommentek) pótoltuk. A kilencedik körben a dokumentáció bizonyítás nélküli állításait (pl.
 „csak átnevezés”, „egy kvantorra vonható össze”, „Π¹₁-teljes”) vagy bizonyítottuk, vagy
 átfogalmaztuk. A definíciók nemürességét mintapéldák igazolják: például W ≠ ∅, 2 ∈ O,
-H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők.
+H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők. Ezek az átnézések a 14. tétel megfordítása
+és az 5.3. szakasz három iránya előtt készültek, azokra nem terjednek ki. Nem állítjuk, hogy ember
+ellenőrizte a bizonyításokat vagy a Lean-állítások hűségét.
 
 ---
 
@@ -377,6 +444,11 @@ describability/
 │   ├── Prop13.lean           13. állítás, tanúsítási formátum, 14(a)
 │   ├── Hyp1.lean             Σ¹₁, Δ¹₁, hiperaritmetikus; 14(b)
 │   ├── Thm14Converse.lean    a 14(b) megfordítása: hiperaritmetikus ⇔ eff. biztosan cáfolható formátum
+│   ├── Interactive.lean      5.3. A: interaktív bíró, emlékezet nélküli és emlékező válaszadó
+│   ├── Oracle.lean           5.3. B: orákulumos bíró; 2. és 9. tétel, {χ} x-re relatíve
+│   ├── OracleThm14.lean      5.3. B: 14. tétel x-re relatíve; Baire-tér
+│   ├── Bell.lean             5.3. C: Bell-típusú feltevések, CHSH, GHZ
+│   ├── BellRandom.lean       5.3. C: véletlen bemenetek
 │   ├── Hyp2.lean             univerzális Σ¹₁ halmaz, Kleene–Brouwer, W; 15. következmény (W)
 │   ├── Hyp3.lean             Kleene O; 15. következmény (O); W, O Π¹₁-nehéz
 │   ├── Pi11Complete.lean    W, O Π¹₁-beli, tehát Π¹₁-teljes
@@ -413,3 +485,16 @@ describability/
 - Kreisel, G. (1959). Analysis of the Cantor–Bendixson theorem by means of the analytic
   hierarchy. *Bulletin de l'Académie Polonaise des Sciences, Série des sciences mathématiques,
   astronomiques et physiques* 7, 621–626.
+- Angluin, D. (1988). Queries and concept learning. *Machine Learning* 2(4), 319–342.
+- Bendersky, A., de la Torre, G., Senno, G., Figueira, S., Acín, A. (2016). Algorithmic
+  pseudorandomness in quantum setups. *Physical Review Letters* 116, 230402.
+- Bendersky, A., Senno, G., de la Torre, G., Figueira, S., Acín, A. (2017). Nonsignaling
+  deterministic models for nonlocal correlations have to be uncomputable. *Physical Review
+  Letters* 118, 130401.
+- Block, N. (1981). Psychologism and behaviorism. *Philosophical Review* 90, 5–43.
+- Brassard, G., Broadbent, A., Tapp, A. (2005). Quantum pseudo-telepathy. *Foundations of Physics*
+  35, 1877–1907.
+- Kelly, K. T. (1996). *The Logic of Reliable Inquiry*. Oxford University Press.
+- Mermin, N. D. (1990). Quantum mysteries revisited. *American Journal of Physics* 58, 731–734.
+- Moschovakis, Y. N. (2009). *Descriptive Set Theory*, 2nd ed. American Mathematical Society.
+- Turing, A. M. (1950). Computing machinery and intelligence. *Mind* 59, 433–460.

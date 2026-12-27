@@ -42,3 +42,8 @@ import Describability.PAEquiv4
 import Describability.PAEquiv5
 import Describability.Pi11Complete
 import Describability.Thm14Converse
+import Describability.Interactive
+import Describability.Oracle
+import Describability.OracleThm14
+import Describability.Bell
+import Describability.BellRandom
