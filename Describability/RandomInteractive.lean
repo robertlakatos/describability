@@ -7,7 +7,7 @@ In the paper: Section 4.5, Theorem 16 for the judge that uses randomness, memory
 Both the questioning rule and the verdict may depend on the coin tosses r: a judge is a pair (q, M)
 with q^r : transcripts → questions and M^r : transcripts → {yes, no}.
 
-**Results.**
+**Results.** (For arbitrary judges: countable answer set, measurable question rule.)
 * For every interactive random judge there is a passive random judge that, for every outcome r of
   the coin tosses, settles on "yes" on exactly the same respondents
   (`exists_passive`, `effJudge_sim`), and conversely (`exists_interactive`,
@@ -94,8 +94,8 @@ theorem measurableSet_simT [Countable α] {q : Cantor → List (ℕ × α) → �
 
 #print axioms Describability.RandomJudge.measurableSet_simT
 
-/-- In the paper: Theorem 16 for the judge that uses randomness, arbitrary judges: for every
-interactive random judge there is a passive one with, for every respondent σ, exactly the same
+/-- In the paper: Theorem 16 for the judge that uses randomness, arbitrary judges, countable
+answer set, measurable question rule: for every interactive random judge there is a passive one with, for every respondent σ, exactly the same
 event "settles on yes" (hence the same probability). -/
 theorem exists_passive [Countable α] {q : Cantor → List (ℕ × α) → ℕ}
     {M : Cantor → List (ℕ × α) → Bool} (hq : MeasurableRule q) (hM : MeasurableJudge M) :

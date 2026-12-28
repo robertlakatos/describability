@@ -13,7 +13,7 @@ For a computable x the notion is the earlier one (`hyperarithmeticIn_computable`
 **Results.** With an x-judge exactly the functions hyperarithmetic in x have a certification format
 (`thm14_rel_iff`). Known: Moschovakis (2009), 4A.8 with the relativization principle 3I.2. Hence
 every f is certifiable by some judge (`every_function_certifiable`). In Baire space a single
-behaviour that an x-judge recognizes is hyperarithmetic in x (`baire_singleton`), but it need not
+behaviour y whose {y} an x-judge surely refutes is hyperarithmetic in x (`baire_singleton`), but it need not
 be computable from x (`baire_gap`).
 -/
 
@@ -382,8 +382,9 @@ theorem every_function_certifiable (f : ℕ → ℕ) :
 
 #print axioms Describability.Oracle.every_function_certifiable
 
-/-- In the paper: Corollary 15 does not survive an oracle: truth about Kleene's O has no format for
-a computable judge, but it has one for a suitable oracle judge. -/
+/-- In the paper: Corollary 15 does not survive an oracle: some function (in the proof: the
+characteristic function of Kleene's O) has no format for a computable judge, but it has one for a
+suitable oracle judge. The version that names O is `oracle_goes_beyond_chiO`. -/
 theorem oracle_goes_beyond : ∃ f : ℕ → ℕ,
     (¬ ∃ (Φ : List ℕ → ℕ → Option ℕ) (H : Set (ℕ → ℕ)),
       CertFormat f Φ H ∧ (EffSurelyRefutableN H ∨ EffLimitVerifiableN H)) ∧
@@ -415,7 +416,7 @@ theorem baire_singleton {x y : ℕ → ℕ} (h : EffSurelyRefutableRel x ({y} : 
 /-- In the paper: Section 5.3, Baire space, the gap: the equivalence of `singleton_refutable_iff`
 fails there. The behaviour y* of Proposition 13 (truth in arithmetic with least witnesses) is
 singled out by a computable judge, so {y*} is testable relative to a computable oracle, yet y* is
-not computable. -/
+not computable. The answers here are pairs in Bool × ℕ; for ℕ^ℕ see `baire_gap_nat`. -/
 theorem baire_gap : ∃ y : ℕ → Bool × ℕ,
     (∀ x, EffSurelyRefutableRel x ({y} : Set (ℕ → Bool × ℕ))) ∧ ¬ Computable y :=
   ⟨yNStar, fun x => refutableRel_of_eff x (prop13_singleton ▸ prop13_refutable),

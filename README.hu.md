@@ -169,9 +169,9 @@ válaszol.
 | --- | --- | --- |
 | Emlékezet nélküli válaszadó: az alkalmazkodó kérdezés pontosan azt igazolja vagy cáfolja, amit a passzív megfigyelés, biztosan és határértékben, tetszőleges és kiszámítható bíróra is | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff` | nem találtunk előzményt; elemi |
 | Az 1., 2., 9., 14. tétel és a 10. következmény interaktív bíróra | `int_thm1a`, `int_thm1b`, `int_thm2`, `int_thm9`, `int_cor10`, `int_cor10_singleton`, `int_thm14_iff` | az előző sor következményei |
-| Emlékező válaszadó: a bíró pontosan a hozzá érkező válaszsorozat tulajdonságait tesztelheti | `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff` | nem találtunk előzményt; elemi |
+| Emlékező válaszadó: a bíró a válaszadóról pontosan azt tesztelheti, ami a hozzá érkező válaszsorozatról passzívan tesztelhető | `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff` | nem találtunk előzményt; elemi |
 | Emlékezettel a válaszadó egészének kiszámíthatósága a végtelen átiratból sem látszik | `memory_invisible`, `memory_global` | nem találtunk előzményt; elemi |
-| Az 1(a), 2., 9., 14. tétel emlékezettel; egyetlen válaszadó sem jelölhető ki, kiszámítható sem; a 2. tétel olyan bíróra, aki a válaszadót újraindíthatja | `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_singleton`, `rewind_thm2` | nem találtunk előzményt |
+| Igen–nem válaszokra az 1(a), a 2. és a 9. tétel emlékezettel; a 14. tétel emlékezettel, biztos cáfolásra; ha a bíró nem indíthatja újra a válaszadót, egyetlen válaszadót sem tud kijelölni, kiszámíthatót sem; a 2. tétel olyan bíróra, aki a válaszadót újraindíthatja | `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_singleton`, `rewind_thm2` | nem találtunk előzményt |
 
 **B. A topologikus és az effektív tesztelhetőség közötti rés** (`Oracle.lean`, `OracleThm14.lean`).
 A bíró egy x orákulumot használhat.
@@ -180,11 +180,11 @@ A bíró egy x orákulumot használhat.
 | --- | --- | --- |
 | Valamely módszerrel tesztelhető ⇔ valamely orákulumra relatíve effektíven tesztelhető | `surely_iff_exists_oracle`, `refutable_iff_exists_oracle`, `limit_iff_exists_oracle`, `isOpen_iff_exists_oracle` | ismert: Moschovakis (2009), 3E.4. tétel |
 | A 2. tétel minden orákulumra igaz, és egy szinttel feljebb az „x-ből nem kiszámítható” hipotézisre is | `thm2_every_oracle`, `thm2_relativized` | a 2. tétel relativizálása |
-| Igen–nem válaszokra {χ} pontosan akkor tesztelhető x-bíróval, ha χ ≤_T x | `singleton_refutable_iff`, `singleton_limit_iff` | ismert: az izolált elemről szóló eredmény relativizált alakja (Cenzer 1999) |
+| Igen–nem válaszokra {χ} pontosan akkor cáfolható biztosan (és ugyanígy: igazolható határértékben) x-bíróval, ha χ ≤_T x | `singleton_refutable_iff`, `singleton_limit_iff` | ismert: az izolált elemről szóló eredmény relativizált alakja (Cenzer 1999) |
 | A 9. tétel x-re relatíve | `thm9_rel_refutable`, `thm9_rel_limit` | a 9. tétel relativizálása |
 | A 14. tétel x-re relatíve: pontosan az x-ben hiperaritmetikus függvények tanúsíthatók | `thm14_rel_iff`, `hyperarithmeticIn_of_format`, `format_of_hyperarithmeticIn` | ismert: Moschovakis (2009), 4A.8 és 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
-| Alkalmas bíró számára minden függvény tanúsítható; a 15. következmény (O) orákulummal nem marad meg | `every_function_certifiable`, `oracle_goes_beyond` | az előző sor következménye |
-| ℕ^ℕ-ben a χ ≤_T x egyenértékűség nem igaz; a felső korlát: „x-ben hiperaritmetikus” | `baire_singleton`, `baire_gap` | ismert: Moschovakis (2009), 3E.16 |
+| Alkalmas bíró számára minden függvény tanúsítható; a 15. következmény (O) orákulummal nem marad meg | `every_function_certifiable`, `oracle_goes_beyond`, `oracle_goes_beyond_chiO` | az előző sor következménye |
+| ℕ^ℕ-ben a χ ≤_T x egyenértékűség kiszámítható x-re nem igaz; a biztos cáfolás felső korlátja: „x-ben hiperaritmetikus” | `baire_singleton`, `baire_gap`, `baire_gap_nat` | ismert: Moschovakis (2009), 3E.16 |
 
 **C. Bell-típusú feltevések** (`Bell.lean`, `BellRandom.lean`). Elkülönített eszközök fordulónként
 válaszolnak; a lokális modell a múlthoz egy választáblázatot rendel. „Kitalálhatatlan” bemenet:
@@ -193,11 +193,11 @@ minden kiszámítható tippelő szabály legalább egyszer eltalálja.
 | Tartalom | Lean | Irodalom |
 | --- | --- | --- |
 | Ha elkülönített eszközök egy tökéletes lokális táblázat nélküli játék minden fordulóját megnyerik kitalálhatatlan bemeneteken, akkor nem gépek (determinisztikus következtetés) | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies` | Bendersky és mtsai (2016, 2017) szellemében; ezt az alakot nem találtuk |
-| A bemenetre tett feltevés pontos: z-n pontosan akkor nyer minden fordulót lokális gép, ha z nem kitalálhatatlan | `localMachine_iff`, `chsh_iff`, `ghz_iff` | a „kiskapu” iránya ismert (Bendersky és mtsai 2016); az egyenértékűségre nem találtunk előzményt |
+| Olyan játékokra, ahol a vesztő kérdés szabadon választható (CHSH, GHZ), a bemenetre tett feltevés pontos: z-n pontosan akkor nyer minden fordulót lokális gép, ha z nem kitalálhatatlan | `localMachine_iff`, `chsh_iff`, `ghz_iff` | a „kiskapu” iránya ismert (Bendersky és mtsai 2016); az egyenértékűségre nem találtunk előzményt |
 | Az elkülönítés szükséges; amit tanúsítunk, az a nem-gépiség, nem a nem-lokalitás | `nonlocal_machine_wins`, `local_nonmachine_wins` | elemi |
-| A kitalálhatatlan bemenet nem kiszámítható, és a feltevés határértékben sem tesztelhető | `unguessable_not_computable`, `unguessable_not_limitVerifiable` | nem találtunk előzményt |
-| „Minden fordulót megnyernek”: csak cáfolható, véglegesen sosem igazolható | `wins_refutable` | elemi |
-| Független véletlen bemenet 1 valószínűséggel kitalálhatatlan; egy előre rögzített lokális modell, akár gép, akár nem, 1 valószínűséggel veszít | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | a szokásos Bell-érv |
+| Legalább két kérdés esetén a kitalálhatatlan bemenet nem kiszámítható, és a feltevés határértékben sem tesztelhető | `unguessable_not_computable`, `unguessable_not_limitVerifiable` | nem találtunk előzményt |
+| „Minden fordulót megnyernek”: csak cáfolható, véglegesen sosem igazolható | `wins_refutable`, `wins_not_surelyVerifiable` | elemi |
+| Ha minden kérdés valószínűsége pozitív, a független véletlen bemenet 1 valószínűséggel kitalálhatatlan; egy előre rögzített lokális modell, akár gép, akár nem, 1 valószínűséggel veszít | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | a szokásos Bell-érv |
 
 ### A 4.5. és a 4.7. pont: a véletlent használó bíró és a zajtűrő Bell-tanúsítás
 
@@ -211,13 +211,13 @@ valószínűséggel állapodik meg az „igen”-nél. „Egyoldali”: H-n kív
 
 | Tartalom | Lean | Irodalom |
 | --- | --- | --- |
-| Fő lépés: minden véletlent használó bíróra és minden c küszöbre az „a bíró c-nél nagyobb valószínűséggel megállapodik az igennél” hipotézis véletlen *nélkül* is igazolható határértékben; effektíven is | `cutpoint_limitVerifiable`, `cutpoint_eff` | a topologikus rész véges automatákra ismert: Chadha, Sistla & Viswanathan (2011), Lemma 3.2; tetszőleges és kiszámítható bíróra nem találtunk előzményt |
+| Fő lépés: minden véletlent használó bíróra és minden c küszöbre az „a bíró c-nél nagyobb valószínűséggel megállapodik az igennél” hipotézis véletlen *nélkül* is igazolható határértékben; racionális c-re effektíven is | `cutpoint_limitVerifiable`, `cutpoint_eff` | a topologikus rész véges automatákra ismert: Chadha, Sistla & Viswanathan (2011), Lemma 3.2; tetszőleges és kiszámítható bíróra nem találtunk előzményt |
 | p > 1/2 (kétoldali), p > 0 (egyoldali) vagy bármilyen valószínűségi rés mellett a véletlen semmit sem ad hozzá | `twoSided_iff`, `effTwoSided_iff`, `oneSided_iff`, `effOneSided_iff`, `gap_iff`, `effGap_iff` | Pitt (1989) szellemében; ebben az alakban nem találtunk előzményt |
 | A „nem gép” kétoldalúan pontosan p ≤ 1/2-re p-igazolható, tetszőleges és kiszámítható bíróval egyaránt, és p ≤ 1/2-re egyetlen érmedobás *minden* hipotézist igazol; egyoldalúan sosem | `twoSided_notK_iff`, `effTwoSided_notK_iff`, `twoSided_trivial`, `oneSided_notK` | nem találtunk előzményt |
-| Ami mégis lehetségessé válik: egy kiszámítható bíró pontosan a nem-gépeken állapodik meg 1 valószínűséggel az „igen”-nél; általában az 1 valószínűségű igazolás = Π⁰₃ | `almostSure_notK`, `almostSure_iff`, `effAlmostSure_iff` | nem találtunk előzményt |
-| A 9. és a 14. tétel, valamint a 10. következmény p > 1/2-re megmarad; a 9. tétel p ≤ 1/2-re és 1 valószínűségű igazolásra megdől | `random_thm9`, `random_thm14_iff`, `random_cor10_singleton`, `thm9_fails_half`, `thm9_fails_almostSure` | az előző sorok következményei |
-| A 16. tétel megmarad: a kérdező, véletlent használó bíró helyettesíthető passzívval, ugyanazzal a „megállapodik” eseménnyel | `exists_passive`, `intGap_iff`, `intEffGap_iff`, `int_random_notK` | nem találtunk előzményt; elemi |
-| Ha az ítéletek nem események, a valószínűség nem is mindig értelmes | `settles_not_measurable` | elemi |
+| Ami mégis lehetségessé válik: egy kiszámítható bíró pontosan a nem-gépeken állapodik meg 1 valószínűséggel az „igen”-nél; általában az 1 valószínűségű igazolás = Π⁰₃ | `almostSure_notK`, `almostSure_iff`, `effAlmostSure_iff` | Π⁰₃ Kelly (1996) fokozatos igazolásának is az osztálya; az érmét dobó bíróra nem találtunk előzményt |
+| A 9. és a 14. tétel, valamint a 10. következmény ({χ} nem igazolható) p > 1/2-re megmarad; a 9. tétel p ≤ 1/2-re és 1 valószínűségű igazolásra megdől | `random_thm9`, `random_thm14_iff`, `random_cor10_singleton`, `thm9_fails_half`, `thm9_fails_almostSure` | az előző sorok következményei |
+| A 16. tétel megmarad (megszámlálható válaszhalmaz, mérhető kérdezési szabály): a kérdező, véletlent használó bíró helyettesíthető passzívval, ugyanazzal a „megállapodik” eseménnyel | `exists_passive`, `intGap_iff`, `intEffGap_iff`, `int_random_notK` | nem találtunk előzményt; elemi |
+| Ha az ítéletek nem események, a „megállapodik az igennél” nem feltétlenül Borel-esemény | `settles_not_measurable` | elemi |
 
 **E. Zajtűrő, statisztikai Bell-tanúsítás** (`BellStat.lean`, `BellStatRandom.lean`). c(G, ν) a
 klasszikus érték: egy táblázat legnagyobb várható nyerése (egyenletes kérdésekkel a CHSH-nál és a
@@ -228,11 +228,29 @@ fordulóra egy kérdés*halmazt* nevez meg, o(n) hibával legalább a várható 
 | --- | --- | --- |
 | ν-sztochasztikus bemeneten az a lokális modell, amelynek nyerési aránya felső határértékben meghaladja c(G, ν)-t, nem kiszámítható; minden egyes futásra igaz | `certify_stat`, `chsh_certify_stat` | Bendersky és mtsai (2016) szellemében; ezt az alakot nem találtuk |
 | Pontos feltétel egyenletes kérdésű CHSH-ra és GHZ-re: z-n pontosan akkor lépi túl valamely kiszámítható lokális modell a 3/4-et, ha z nem sztochasztikus | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_uniform` | nem találtunk előzményt |
-| Az egyenértékűség *csak* az egyenletes eloszlásra igaz; minden ν-re pontos feltétel az egyetlen kérdést megnevező szabály, amelynek találati aránya a legkisebb súly alatt marad | `stat_iff_only_uniform`, `stat_iff_guess` | nem találtunk előzményt |
+| Az egyenértékűség *csak* az egyenletes eloszlásra igaz; minden ν-re, a fenti játékokban, pontos feltétel az egyetlen kérdést megnevező szabály, amelynél a találati arány alsó határértéke a legkisebb súly alatt van | `stat_iff_only_uniform`, `stat_iff_guess`, `value_critical` | nem találtunk előzményt |
 | ν szerinti független sorsolás 1 valószínűséggel ν-sztochasztikus, így 1 valószínűséggel egyetlen kiszámítható modell sem lépi túl c(G, ν)-t | `stochastic_ae`, `certifies_stat_ae` | a nagy számok törvénye megszámlálhatóan sok szabályra; szokásos módszer |
 | Előre rögzített lokális modell, akár gép, akár nem, n forduló után legfeljebb exp(−ε²n/4) valószínűséggel haladja meg ε-nal c(G, ν)-t | `fixed_model_tail`, `fixed_model_stat_ae` | ismert típusú becslés: Gill (2003), Bierhorst (2014) |
-| Az ár: a sztochasztikus bemenet nem kiszámítható, és a feltevés határértékben sem igazolható | `stochastic_not_computable`, `stochastic_not_limitVerifiable` | rokon: Ki & Linton (1994); ebben az alakban nem találtunk előzményt |
-| „Az arány tartósan c fölött van” (alsó határérték) határértékben igazolható, de határértékben nem cáfolható, és biztosan sem nem igazolható, sem nem cáfolható; a „minden fordulót megnyernek” biztosan cáfolható, ezért határértékben is igazolható | `rate_effLimitVerifiable`, `rate_not_limitRefutable`, `rate_not_surely`, `wins_effLimitVerifiable` | elemi |
+| Az ár: ha egyik kérdés súlya sem 1, a sztochasztikus bemenet nem kiszámítható, és a feltevés határértékben sem igazolható | `stochastic_not_computable`, `stochastic_not_limitVerifiable` | rokon: Ki & Linton (1994); ebben az alakban nem találtunk előzményt |
+| „Az arány tartósan c fölött van” (alsó határérték, c racionális) határértékben igazolható, de 0 ≤ c < 1-re határértékben nem cáfolható, és biztosan sem nem igazolható, sem nem cáfolható; a „minden fordulót megnyernek” biztosan cáfolható, ezért határértékben is igazolható | `rate_effLimitVerifiable`, `rate_not_limitRefutable`, `rate_not_surely`, `wins_refutable`, `wins_effLimitVerifiable` | elemi |
+
+### A másik oldal: „a válaszadó gép”
+
+A 2. tétel a ¬K hipotézisről szól: „a válaszadó nem gép”. Ez a rész magáról K-ról szól, és arról,
+hogyan viszonyulnak az eredmények Kellyhez (1996); a fejezetszámok a könyv saját számai (a bevezetés
+az 1. fejezet). Minden sor gépileg bizonyított, és a „nem találtunk előzményt” nem jelenti, hogy az
+állítás új. Fájlok: `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lean`.
+
+| Tartalom | Lean | Irodalom |
+| --- | --- | --- |
+| K-t valamely módszer igazolja határértékben | `K_limitVerifiable` | ismert: Kelly (1996), 3.5. példa, 55–57. o. |
+| Az a kiszámítható módszer, amely minden gépen megállapodik az „igen”-nél, egy véges sorozat minden folytatásán „igen”-t mond; így az effektíven határértékben igazolható, minden gépet tartalmazó hipotézis egy teljes kúpot tartalmaz | `exists_cone`, `cone_of_effLimitVerifiable` | ismert eredmény változata: effektív Baire-féle kategóriatétel (használja pl. Brendle és mtsai 2014, 9. o.) |
+| Kiszámítható módszer K-t határértékben sem igazolja | `K_not_effLimitVerifiable` | ismert: következik Kelly (1996) 7.12. állításából, 175. o.; itt közvetlen bizonyítással |
+| Az a bíró, aki az x orákulumot használhatja, határértékben sem azt nem tudja igazolni, hogy a válaszadó x-ből kiszámítható, sem azt, hogy nem | `same_kind` | a fentiek és a 2. tétel relativizálása |
+| Kiszámítható, érmét dobó bíró K-t csak p ≤ 1/2-re p-igazolja, és 1 valószínűséggel sem igazolja; ¬K-t viszont 1 valószínűséggel igazolja | `effTwoSided_K_iff`, `K_not_effAlmostSure`, `almostSure_asymmetry` | K ∈ Σ⁰₃ ∖ Π⁰₃ ismert: Kelly (1996), 7.12. állítás; az érmedobásos olvasat a miénk |
+| Fokozatos igazolás ([0, 1]-beli bizonyossági fokok, amelyek pontosan akkor tartanak 1-hez, ha a hipotézis igaz) = 1 valószínűségű igazolás érmét dobó bíróval, tetszőleges és kiszámítható bíróra egyaránt | `gradual_iff_almostSure`, `effGradual_iff_almostSure` | a fokozatos = Π⁰₃ ismert: Kelly (1996), 4.22. (113. o.) és 7.9(c) állítás (170. o.); a kapcsolatra nem találtunk előzményt |
+| Lucas hipotézise igen–nem válaszokkal, {χ_TA}: effektíven cáfolható határértékben, effektíven biztosan nem cáfolható, effektíven határértékben nem igazolható | `lucas` | ismert: Kelly (1996), 7.13., 7.15., 7.18. állítás, 177–180. o. |
+| Az x orákulumú bíró pontosan akkor igazolja K-t határértékben, ha x magas fokú (x′ ≥_T ∅″); a megállási probléma elég | `K_effLimitVerifiableRel_iff`, `K_verifiable_from_halting` | nem találtunk előzményt; rokon: Jockusch (1972), ahogy Kjos-Hanssen, Stephan & Terwijn (2017) 13. tétele idézi |
 
 ### Az eredmények eredete
 
@@ -252,7 +270,8 @@ fordulóra egy kérdés*halmazt* nevez meg, o(n) hibával legalább a várható 
 | 5.3., Bell-típusú tanúsítás | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016, 2017) eredményeivel, más feltevések mellett |
 | 5.3., a bemenetre tett feltevés pontos alakja | `localMachine_iff`, `chsh_iff`, `ghz_iff` | gépileg bizonyított; az egyik irány Bendersky és mtsai (2016) kiszámíthatósági kiskapuja; az egyenértékűségre nem találtunk előzményt, nem tudjuk, új-e |
 | 4.5./5.8., véletlent használó bíró | `cutpoint_limitVerifiable`, `cutpoint_eff`, `twoSided_iff`, `effTwoSided_iff`, `twoSided_notK_iff` | gépileg bizonyított; véges automatákra a topologikus rész Chadha, Sistla & Viswanathan (2011) 3.2. lemmája; rokon Pitt (1989); az általános és az effektív alakra nem találtunk előzményt, nem tudjuk, új-e |
-| 4.5./5.8., igazolás 1 valószínűséggel | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e |
+| 4.5./5.8., igazolás 1 valószínűséggel | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | gépileg bizonyított; a Π⁰₃ osztály és K ∈ Σ⁰₃ megvan Kellynél (1996, 4.22., 7.9(c), 7.12. állítás); az érmét dobó bíróra nem találtunk előzményt, nem tudjuk, új-e |
+| K, fokozatos igazolás, {χ_TA}, magas orákulumok | `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lean` | lásd az előző szakasz táblázatát |
 | 4.7./5.8., statisztikai Bell-tanúsítás | `certify_stat`, `certifies_stat_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016); az egyetlen rögzített modellre vonatkozó becslés (`fixed_model_tail`) ismert típusú (Gill 2003; Bierhorst 2014) |
 | 4.7./5.8., a bemenetre tett feltevés pontos alakja, statisztikai | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_only_uniform` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e |
 
@@ -375,13 +394,13 @@ Ezek modellezési döntések; a jelentés mindegyiket indokolja.
 - **Indexelés.** A fő fájlokban H4 és H5 a formulakódokon indexelt (nem-mondat kódra a válasz
   rögzített); a cikk σ-felsorolásos, számba kódolt páros ábrázolására való átvitel bizonyítva van
   (`Reindexing.lean`).
-- **Turing-funkcionál.** Use-elvű, kezdőszeletes definíció (a Mathlibben nincs orákulumos
-  gépmodell). Kiszámíthatóság: a Mathlib `Computable` fogalma, a Church–Turing-tézis alapján.
+- **Turing-funkcionál.** Use-elvű, kezdőszeletes definíció (a Mathlib
+  `RecursiveIn` fogalmát nem használjuk). Kiszámíthatóság: a Mathlib `Computable` fogalma, a Church–Turing-tézis alapján.
 - **Interaktív bíró.** Egy `q : List (ℕ × α) → ℕ` kérdezési szabály és egy `M` ítélet az
   átiratokon. Emlékező válaszadónál a „gép” jelentheti a válaszadó egészét vagy az ennek a bírónak
   adott válaszait; mindkét olvasat szerepel (`memory_global`, `memory_thm2`).
-- **Orákulum.** A g ≤_T x definíciója use-elvű normálalak (`RecFn`); ℕ → ℕ függvényekre bizonyított,
-  hogy egyenértékű a hiperaritmetikus hierarchiánál használt fogalommal (`recFn_iff_recIn`). Az
+- **Orákulum.** A g ≤_T x definíciója use-elvű normálalak (`RecFn`); ℕ → ℕ függvényekre
+  definíció szerint a hiperaritmetikus hierarchiánál használt fogalom (`recFn_iff_recIn`). Az
   „x-ben hiperaritmetikus” definíciója: Δ¹₁(x).
 - **Bell-típusú feltevések.** Az elkülönítés, a kitalálhatatlan bemenet és a minden fordulóban
   nyerés a tételek explicit hipotézise, nem axióma.
@@ -402,7 +421,7 @@ formalizálva:
 
 - **Az 5. tétel melletti megjegyzés ZFC-modellekről** (Hamkins–Linetsky–Reitz). A cikk is csak
   hivatkozik rá; formalizálásához ZFC-modellelmélet kellene, ami a Mathlibben nincs meg.
-- **Orákulumos Turing-gépek ↔ use-elvű funkcionál, `Code` ↔ Turing-gép.** Standard
+- **Orákulumos Turing-gépek (és a Mathlib `RecursiveIn` fogalma) ↔ use-elvű funkcionál, `Code` ↔ Turing-gép.** Standard
   modellválasztás, a cikk 2.2. pontja is a Church–Turing-tézisre hivatkozik.
 - **A relativizált Suslin–Kleene-tétel.** Az „x-ben hiperaritmetikus” a Δ¹₁(x) alakban szerepel; az
   x fölé épített hierarchiával való egyenértékűség csak orákulum nélkül bizonyított
@@ -431,11 +450,11 @@ formalizálva:
 | Lépés | Eredmény |
 | --- | --- |
 | Tiszta újrafordítás | hibátlan |
-| Tételek / `#print axioms` / kimenetek | 1316 / 1316 / 1316, fájlonként is egyezik |
+| Tételek / `#print axioms` / kimenetek | 1400 / 1400 / 1400, fájlonként is egyezik |
 | Tiltott kulcsszavak (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | nincs |
-| Axióma-audit a lefordított környezet mind a 4279 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
-| Kernel-újrajátszás (`leanchecker`), mind az 53 modul | hibátlan |
-| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 40 655 deklaráció | hibátlan |
+| Axióma-audit a lefordított környezet mind a 4485 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
+| Kernel-újrajátszás (`leanchecker`), mind az 59 modul | hibátlan |
+| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 41 146 deklaráció | hibátlan |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -444,9 +463,15 @@ triviálisan igaz következtetést. A talált hiányokat (öt számozatlan kijel
 kommentek) pótoltuk. A kilencedik körben a dokumentáció bizonyítás nélküli állításait (pl.
 „csak átnevezés”, „egy kvantorra vonható össze”, „Π¹₁-teljes”) vagy bizonyítottuk, vagy
 átfogalmaztuk. A definíciók nemürességét mintapéldák igazolják: például W ≠ ∅, 2 ∈ O,
-H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők. Ezek az átnézések a 14. tétel megfordítása
-az 5.3. szakasz három iránya és az 5.8. pont két nyitott kérdése előtt készültek, azokra nem
-terjednek ki. Nem állítjuk, hogy ember
+H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők. Ezek az átnézések a 14. tétel megfordítása,
+az 5.3. szakasz három iránya és az 5.8. pont két nyitott kérdése előtt készültek. Az utóbbi kettőt és
+a K-ról szóló eredményeket a tizenötödik körben három külön MI-munkamenet nézte át: mindegyik a
+kommentek nélküli Lean-állításokat fordította vissza hétköznapi matematikára, és csak utána vetette
+össze a dokumentációval. Hamis vagy üresen teljesülő tételt nem találtak, de két tétel kevesebbet
+mondott a kommentjénél (az erősebb alak most az `OracleSupplement.lean`-ben van), és ebben a
+README-ben több feltétel hiányzott (javítva). A cikk szövege ehhez az átnézéshez nem állt
+rendelkezésre, így a cikkel való összevetés még hátravan. Ezeket az átnézéseket mind MI végezte. Nem
+állítjuk, hogy ember
 ellenőrizte a bizonyításokat vagy a Lean-állítások hűségét.
 
 ---
@@ -502,6 +527,12 @@ describability/
 │   ├── RandomInteractive.lean   4.5., 5.8.: ugyanez alkalmazkodó kérdezéssel
 │   ├── BellStat.lean         4.7., 5.8.: statisztikai Bell-tanúsítás, pontos feltétel
 │   ├── BellStatRandom.lean   4.7., 5.8.: ugyanez véletlen bemenettel; a pontosság határa
+│   ├── RelTools.lean        eszközök az orákulumra relatív kiszámíthatósághoz
+│   ├── MachineSide.lean      a K hipotézis: „a válaszadó gép”
+│   ├── Gradual.lean          fokozatos igazolás = 1 valószínűségű igazolás
+│   ├── Lucas.lean            {χ_TA} igen–nem válaszokkal
+│   ├── HighOracle.lean       mely orákulumok igazolják K-t határértékben: a magas fokúak
+│   ├── OracleSupplement.lean   két orákulumos tétel Kleene O-ra és ℕ^ℕ-re kimondva
 │   ├── Hyp2.lean             univerzális Σ¹₁ halmaz, Kleene–Brouwer, W; 15. következmény (W)
 │   ├── Hyp3.lean             Kleene O; 15. következmény (O); W, O Π¹₁-nehéz
 │   ├── Pi11Complete.lean    W, O Π¹₁-beli, tehát Π¹₁-teljes
@@ -526,7 +557,7 @@ describability/
 ## Hivatkozások
 
 - Kelly, K. T., Schulte, O. (1995). The computable testability of theories making uncomputable
-  predictions. *Erkenntnis* 43, 29–66.
+  predictions. *Erkenntnis* 43, 29–66. DOI: 10.1007/BF01131839.
 - Kihara, T., Marcone, A., Pauly, A. (2020). Searching for an analogue of ATR₀ in the Weihrauch
   lattice. *Journal of Symbolic Logic* 85, 1006–1043.
 - Monin, B., Patey, L. (2019). Π⁰₁-encodability and omniscient reductions. *Notre Dame Journal of
@@ -547,9 +578,17 @@ describability/
 - Block, N. (1981). Psychologism and behaviorism. *Philosophical Review* 90, 5–43.
 - Brassard, G., Broadbent, A., Tapp, A. (2005). Quantum pseudo-telepathy. *Foundations of Physics*
   35, 1877–1907.
-- Kelly, K. T. (1996). *The Logic of Reliable Inquiry*. Oxford University Press.
+- Kelly, K. T. (1996). *The Logic of Reliable Inquiry*. Oxford University Press. DOI:
+  10.1093/oso/9780195091953.001.0001.
 - Mermin, N. D. (1990). Quantum mysteries revisited. *American Journal of Physics* 58, 731–734.
 - Moschovakis, Y. N. (2009). *Descriptive Set Theory*, 2nd ed. American Mathematical Society.
+- Brendle, J., Brooke-Taylor, A., Ng, K. M., Nies, A. (2014). An analogy between cardinal
+  characteristics and highness properties of oracles. arXiv:1404.2839.
+- Jockusch, C. G. (1972). Degrees in which the recursive sets are uniformly recursive. *Canadian
+  Journal of Mathematics* 24(6), 1092–1099. DOI: 10.4153/CJM-1972-113-9. (A következő
+  tétel idézi, onnan vettük.)
+- Kjos-Hanssen, B., Stephan, F., Terwijn, S. A. (2017). Covering the recursive sets.
+  arXiv:1712.05875.
 - Bierhorst, P. (2014). A rigorous analysis of the Clauser–Horne–Shimony–Holt inequality experiment
   when trials need not be independent. *Foundations of Physics* 44, 736–761.
 - Chadha, R., Sistla, A. P., Viswanathan, M. (2011). Power of randomization in automata on infinite
@@ -565,4 +604,5 @@ describability/
 - Ki, H., Linton, T. (1994). Normal numbers and subsets of ℕ with given densities. *Fundamenta
   Mathematicae* 144, 163–179.
 - Pitt, L. (1989). Probabilistic inductive inference. *Journal of the ACM* 36(2), 383–433.
+  DOI: 10.1145/62044.62053.
 - Turing, A. M. (1950). Computing machinery and intelligence. *Mind* 59, 433–460.

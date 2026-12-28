@@ -26,7 +26,7 @@ yes/no. In the effective versions both are computable.
    test is exactly what can be tested passively about the *answer sequence* along that branch
    (`memory_…_iff`). "σ is computable" (as a whole) and "the answers along the branch are
    computable" are different hypotheses: every transcript is also produced by a non-computable
-   σ (`memory_invisible`). Theorems 1, 2 and 9 hold (`memory_thm1a`, `memory_thm2`,
+   σ (`memory_invisible`). For yes/no answers Theorems 1(a), 2 and 9 hold (`memory_thm1a`, `memory_thm2`,
    `memory_thm9_limit`), the first two even for a rule q known to the demon.
 
 **The simulation.** The passive observer sees σ(0), σ(1), … one by one and follows the
@@ -752,7 +752,7 @@ theorem memory_thm2 (q : List (ℕ × Bool) → ℕ) (M : List (ℕ × Bool) →
 
 #print axioms Describability.Interactive.memory_thm2
 
-/-! ### Theorems 9 and 14, Corollary 10 -/
+/-! ### Theorems 9 and 14, Corollary 10 (singleton case) -/
 
 /-- In the paper: Theorem 9 for respondents with memory: if a nonempty hypothesis H contains no
 machine and a computable judge verifies it in the limit, then the judge receives continuum many
@@ -792,8 +792,9 @@ theorem memory_thm9_refutable {q : List (ℕ × Bool) → ℕ} (hq : Computable 
 
 #print axioms Describability.Interactive.memory_thm9_refutable
 
-/-- In the paper: Corollary 10 (KK_f) for respondents with memory, in a stronger form: no
-hypothesis naming a single respondent σ is testable by any judge in any sense, not even for a
+/-- In the paper: Corollary 10 (KK_f) for respondents with memory, in a stronger form: with yes/no
+answers and without restarting the respondent no hypothesis naming a single respondent σ is testable
+by any judge in any sense, not even for a
 computable σ, because other respondents have the same transcript. -/
 theorem memory_singleton (q : List (ℕ × Bool) → ℕ) (σ : List ℕ → Bool)
     (J : (ℕ → List (ℕ × Bool)) → Prop) : ¬ ∀ τ : List ℕ → Bool, J (runM q τ) ↔ τ = σ := by

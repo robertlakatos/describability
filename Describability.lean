@@ -51,3 +51,9 @@ import Describability.RandomJudge
 import Describability.RandomInteractive
 import Describability.BellStat
 import Describability.BellStatRandom
+import Describability.RelTools
+import Describability.MachineSide
+import Describability.Gradual
+import Describability.Lucas
+import Describability.HighOracle
+import Describability.OracleSupplement

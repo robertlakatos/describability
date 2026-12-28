@@ -30,8 +30,8 @@ formalized.
    non-uniform ν this fails (`BellStatRandom.lean`); what holds for every ν is `stat_iff_guess`: a
    computable model exceeds the classical value iff some computable rule that names *one* question
    has a hit rate with lower limit below the smallest weight.
-3. The assumption is stronger than "unguessable" and its price is the same: the inputs are not
-   computable (`stochastic_unguessable`, `stochastic_not_computable`).
+3. If every weight is positive, the assumption is stronger than "unguessable"; if no weight is 1,
+   its price is the same: the inputs are not computable (`stochastic_unguessable`, `stochastic_not_computable`).
 4. Observability: "the lower limit of the rate exceeds c" is effectively verifiable in the limit
    (`rate_effLimitVerifiable`), not refutable in the limit (`rate_not_limitRefutable`), so neither
    surely verifiable nor surely refutable (`rate_not_surely`). With the upper limit it is not

@@ -170,9 +170,9 @@ list of all questions asked so far.
 | --- | --- | --- |
 | Memoryless respondent: adaptive questioning verifies or refutes exactly what passive observation does, surely and in the limit, for arbitrary and for computable judges | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff` | no precedent found; elementary |
 | Theorems 1, 2, 9, 14 and Corollary 10 for the interactive judge | `int_thm1a`, `int_thm1b`, `int_thm2`, `int_thm9`, `int_cor10`, `int_cor10_singleton`, `int_thm14_iff` | corollaries of the row above |
-| Respondent with memory: a judge tests exactly the properties of the answer sequence it receives | `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff` | no precedent found; elementary |
+| Respondent with memory: a judge can test about the respondent exactly what can be tested passively about the answer sequence it receives | `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff` | no precedent found; elementary |
 | With memory, computability of the respondent as a whole does not show even in the infinite transcript | `memory_invisible`, `memory_global` | no precedent found; elementary |
-| Theorems 1(a), 2, 9, 14 with memory; no single respondent can be singled out, not even a computable one; Theorem 2 for a judge who may restart the respondent | `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_singleton`, `rewind_thm2` | no precedent found |
+| Yes/no answers: Theorems 1(a), 2, 9 with memory; Theorem 14 with memory, for sure refutation; a judge who cannot restart the respondent can single out no respondent, not even a computable one; Theorem 2 for a judge who may restart the respondent | `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_singleton`, `rewind_thm2` | no precedent found |
 
 **B. The gap between topological and effective testability** (`Oracle.lean`, `OracleThm14.lean`).
 The judge may use an oracle x.
@@ -181,11 +181,11 @@ The judge may use an oracle x.
 | --- | --- | --- |
 | Testable by some method ⇔ effectively testable relative to some oracle | `surely_iff_exists_oracle`, `refutable_iff_exists_oracle`, `limit_iff_exists_oracle`, `isOpen_iff_exists_oracle` | known: Moschovakis (2009), Theorem 3E.4 |
 | Theorem 2 holds for every oracle, and one level higher for "not computable from x" | `thm2_every_oracle`, `thm2_relativized` | relativization of Theorem 2 |
-| For yes/no answers, {χ} is testable by an x-judge ⇔ χ ≤_T x | `singleton_refutable_iff`, `singleton_limit_iff` | known: relativized form of the isolated-member result (Cenzer 1999) |
+| For yes/no answers, {χ} is surely refutable (equivalently: verifiable in the limit) by an x-judge ⇔ χ ≤_T x | `singleton_refutable_iff`, `singleton_limit_iff` | known: relativized form of the isolated-member result (Cenzer 1999) |
 | Theorem 9 relative to x | `thm9_rel_refutable`, `thm9_rel_limit` | relativization of Theorem 9 |
 | Theorem 14 relative to x: exactly the functions hyperarithmetic in x can be certified | `thm14_rel_iff`, `hyperarithmeticIn_of_format`, `format_of_hyperarithmeticIn` | known: Moschovakis (2009), 4A.8 with 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
-| Every function can be certified for a suitable judge; Corollary 15 (O) does not survive an oracle | `every_function_certifiable`, `oracle_goes_beyond` | consequence of the row above |
-| In ℕ^ℕ the equivalence with χ ≤_T x fails; the upper bound is "hyperarithmetic in x" | `baire_singleton`, `baire_gap` | known: Moschovakis (2009), 3E.16 |
+| Every function can be certified for a suitable judge; Corollary 15 (O) does not survive an oracle | `every_function_certifiable`, `oracle_goes_beyond`, `oracle_goes_beyond_chiO` | consequence of the row above |
+| In ℕ^ℕ the equivalence with χ ≤_T x fails for computable x; the upper bound for sure refutation is "hyperarithmetic in x" | `baire_singleton`, `baire_gap`, `baire_gap_nat` | known: Moschovakis (2009), 3E.16 |
 
 **C. Bell-type assumptions** (`Bell.lean`, `BellRandom.lean`). Separated devices answer in rounds;
 a local model maps the past to a table of answers. "Unguessable" inputs: every computable guessing
@@ -194,11 +194,11 @@ rule is right at least once.
 | Content | Lean | Literature |
 | --- | --- | --- |
 | Separated devices that win every round of a game without a perfect local table, on unguessable inputs, are not machines (deterministic conclusion) | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies` | in the spirit of Bendersky et al. (2016, 2017); this form not found |
-| The assumption on the inputs is exact: a local machine wins every round on z ⇔ z is not unguessable | `localMachine_iff`, `chsh_iff`, `ghz_iff` | the "loophole" direction is known (Bendersky et al. 2016); no precedent found for the equivalence |
+| For games where the losing question can be chosen freely (CHSH, GHZ) the assumption on the inputs is exact: a local machine wins every round on z ⇔ z is not unguessable | `localMachine_iff`, `chsh_iff`, `ghz_iff` | the "loophole" direction is known (Bendersky et al. 2016); no precedent found for the equivalence |
 | Separation is needed; what is certified is non-machine, not non-local | `nonlocal_machine_wins`, `local_nonmachine_wins` | elementary |
-| Unguessable inputs are not computable, and the assumption is not testable even in the limit | `unguessable_not_computable`, `unguessable_not_limitVerifiable` | no precedent found |
-| "Every round is won" is only refutable, never finally confirmed | `wins_refutable` | elementary |
-| Independent random inputs are unguessable with probability 1; a local model fixed in advance, machine or not, loses with probability 1 | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | the usual Bell argument |
+| With at least two questions, unguessable inputs are not computable, and the assumption is not testable even in the limit | `unguessable_not_computable`, `unguessable_not_limitVerifiable` | no precedent found |
+| "Every round is won" is only refutable, never finally confirmed | `wins_refutable`, `wins_not_surelyVerifiable` | elementary |
+| If every question has positive probability, independent random inputs are unguessable with probability 1; a local model fixed in advance, machine or not, loses with probability 1 | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | the usual Bell argument |
 
 ### Sections 4.5 and 4.7: the judge who uses randomness, and noisy Bell certification
 
@@ -213,13 +213,13 @@ probability 0.
 
 | Content | Lean | Literature |
 | --- | --- | --- |
-| Main step: for every random judge and threshold c, "the judge settles on yes with probability above c" is verifiable in the limit *without* randomness; also effectively | `cutpoint_limitVerifiable`, `cutpoint_eff` | the topological part is known for finite automata: Chadha, Sistla & Viswanathan (2011), Lemma 3.2; no precedent found for arbitrary and for computable judges |
+| Main step: for every random judge and threshold c, "the judge settles on yes with probability above c" is verifiable in the limit *without* randomness; for rational c also effectively | `cutpoint_limitVerifiable`, `cutpoint_eff` | the topological part is known for finite automata: Chadha, Sistla & Viswanathan (2011), Lemma 3.2; no precedent found for arbitrary and for computable judges |
 | With p > 1/2 (two-sided), p > 0 (one-sided), or any probability gap, randomness adds nothing | `twoSided_iff`, `effTwoSided_iff`, `oneSided_iff`, `effOneSided_iff`, `gap_iff`, `effGap_iff` | in the spirit of Pitt (1989); no precedent found in this form |
 | "Not a machine" is two-sidedly p-verifiable ⇔ p ≤ 1/2, for arbitrary and for computable judges, and for p ≤ 1/2 one coin toss verifies *every* hypothesis; one-sidedly never | `twoSided_notK_iff`, `effTwoSided_notK_iff`, `twoSided_trivial`, `oneSided_notK` | no precedent found |
-| What does become possible: a computable judge settles on "yes" with probability 1 exactly on the non-machines; in general, verification with probability 1 = Π⁰₃ | `almostSure_notK`, `almostSure_iff`, `effAlmostSure_iff` | no precedent found |
-| Theorems 9 and 14 and Corollary 10 hold for p > 1/2; Theorem 9 fails for p ≤ 1/2 and for verification with probability 1 | `random_thm9`, `random_thm14_iff`, `random_cor10_singleton`, `thm9_fails_half`, `thm9_fails_almostSure` | corollaries of the rows above |
-| Theorem 16 survives: an interactive random judge can be replaced by a passive one with the same event "settles on yes" | `exists_passive`, `intGap_iff`, `intEffGap_iff`, `int_random_notK` | no precedent found; elementary |
-| Without the assumption that verdicts are events the probability need not exist | `settles_not_measurable` | elementary |
+| What does become possible: a computable judge settles on "yes" with probability 1 exactly on the non-machines; in general, verification with probability 1 = Π⁰₃ | `almostSure_notK`, `almostSure_iff`, `effAlmostSure_iff` | Π⁰₃ is also the class of Kelly's (1996) gradual verification; no precedent found for the judge with coin tosses |
+| Theorems 9 and 14 and Corollary 10 (for {χ}: not verifiable) hold for p > 1/2; Theorem 9 fails for p ≤ 1/2 and for verification with probability 1 | `random_thm9`, `random_thm14_iff`, `random_cor10_singleton`, `thm9_fails_half`, `thm9_fails_almostSure` | corollaries of the rows above |
+| Theorem 16 survives (countable answer set, measurable question rule): an interactive random judge can be replaced by a passive one with the same event "settles on yes" | `exists_passive`, `intGap_iff`, `intEffGap_iff`, `int_random_notK` | no precedent found; elementary |
+| Without the assumption that verdicts are events, "settles on yes" need not be a Borel event | `settles_not_measurable` | elementary |
 
 **E. Noisy, statistical Bell certification** (`BellStat.lean`, `BellStatRandom.lean`). c(G, ν) is the
 classical value, the largest expected win of a table (3/4 for CHSH and GHZ with uniform questions).
@@ -230,11 +230,29 @@ scores at least its expected number of hits, up to o(n).
 | --- | --- | --- |
 | On ν-stochastic inputs a local model whose rate of won rounds has an upper limit above c(G, ν) is not computable; holds for every single run | `certify_stat`, `chsh_certify_stat` | in the spirit of Bendersky et al. (2016); this form not found |
 | Exact condition for CHSH and GHZ with uniform questions: some computable local model exceeds 3/4 on z ⇔ z is not stochastic | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_uniform` | no precedent found |
-| The equivalence holds *only* for the uniform distribution; for every ν the exact condition is a single-question guessing rule with a hit rate below the smallest weight | `stat_iff_only_uniform`, `stat_iff_guess` | no precedent found |
+| The equivalence holds *only* for the uniform distribution; for every ν, in games as above, the exact condition is a single-question guessing rule whose hit rate has a lower limit below the smallest weight | `stat_iff_only_uniform`, `stat_iff_guess`, `value_critical` | no precedent found |
 | Independent draws from ν are ν-stochastic with probability 1, so with probability 1 no computable model exceeds c(G, ν) | `stochastic_ae`, `certifies_stat_ae` | law of large numbers for countably many rules; standard method |
 | A local model fixed in advance, machine or not, exceeds c(G, ν) by ε after n rounds with probability at most exp(−ε²n/4) | `fixed_model_tail`, `fixed_model_stat_ae` | known type of bound: Gill (2003), Bierhorst (2014) |
-| The price: stochastic inputs are not computable, and the assumption is not verifiable even in the limit | `stochastic_not_computable`, `stochastic_not_limitVerifiable` | related: Ki & Linton (1994); no precedent found in this form |
-| "The rate stays above c" (lower limit) is verifiable in the limit, but neither refutable in the limit nor surely verifiable or refutable; "every round is won" is surely refutable and therefore also verifiable in the limit | `rate_effLimitVerifiable`, `rate_not_limitRefutable`, `rate_not_surely`, `wins_effLimitVerifiable` | elementary |
+| The price: if no question has weight 1, stochastic inputs are not computable, and the assumption is not verifiable even in the limit | `stochastic_not_computable`, `stochastic_not_limitVerifiable` | related: Ki & Linton (1994); no precedent found in this form |
+| "The rate stays above c" (lower limit, c rational) is verifiable in the limit, but for 0 ≤ c < 1 neither refutable in the limit nor surely verifiable or refutable; "every round is won" is surely refutable and therefore also verifiable in the limit | `rate_effLimitVerifiable`, `rate_not_limitRefutable`, `rate_not_surely`, `wins_refutable`, `wins_effLimitVerifiable` | elementary |
+
+### The other side: "the respondent is a machine"
+
+Theorem 2 is about ¬K, "the respondent is not a machine". This part is about K itself and about how
+the results relate to Kelly (1996); chapter numbers are those of the book (the introduction is
+Chapter 1). Every row is machine-proved, and "no precedent found" does not mean that the statement
+is new. Files: `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lean`.
+
+| Content | Lean | Literature |
+| --- | --- | --- |
+| Some method verifies K in the limit | `K_limitVerifiable` | known: Kelly (1996), Example 3.5, pp. 55–57 |
+| A computable method that settles on "yes" on every machine says "yes" on all extensions of some finite sequence; so an effectively limit-verifiable hypothesis that contains every machine contains a whole cone | `exists_cone`, `cone_of_effLimitVerifiable` | variant of a known result: effective Baire category theorem (used e.g. in Brendle et al. 2014, p. 9) |
+| No computable method verifies K in the limit | `K_not_effLimitVerifiable` | known: follows from Kelly (1996), Proposition 7.12, p. 175; direct proof here |
+| A judge with the power of an oracle x can verify in the limit neither that the respondent is computable from x, nor that it is not | `same_kind` | relativization of the above and of Theorem 2 |
+| A computable judge with coin tosses p-verifies K only for p ≤ 1/2, and does not verify K with probability 1 either; ¬K it does verify with probability 1 | `effTwoSided_K_iff`, `K_not_effAlmostSure`, `almostSure_asymmetry` | K ∈ Σ⁰₃ ∖ Π⁰₃ is known: Kelly (1996), Proposition 7.12; the reading with coin tosses is ours |
+| Gradual verification (degrees of confidence in [0, 1] that tend to 1 exactly if the hypothesis is true) = verification with probability 1 by a judge with coin tosses, for arbitrary and for computable judges | `gradual_iff_almostSure`, `effGradual_iff_almostSure` | gradual = Π⁰₃ is known: Kelly (1996), Propositions 4.22 (p. 113) and 7.9(c) (p. 170); no precedent found for the connection |
+| Lucas's hypothesis with yes/no answers, {χ_TA}: effectively refutable in the limit, not effectively surely refutable, not effectively verifiable in the limit | `lucas` | known: Kelly (1996), Propositions 7.13, 7.15, 7.18, pp. 177–180 |
+| A judge with oracle x verifies K in the limit ⇔ x is high (x′ ≥_T ∅″); the halting problem suffices | `K_effLimitVerifiableRel_iff`, `K_verifiable_from_halting` | no precedent found; related: Jockusch (1972), as quoted in Kjos-Hanssen, Stephan & Terwijn (2017), Theorem 13 |
 
 ### Provenance of the results
 
@@ -254,7 +272,8 @@ scores at least its expected number of hits, up to o(n).
 | 5.3, Bell-type certification | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | machine-proved; related to Bendersky et al. (2016, 2017), under different assumptions |
 | 5.3, exact condition on the inputs | `localMachine_iff`, `chsh_iff`, `ghz_iff` | machine-proved; one direction is the computability loophole of Bendersky et al. (2016); no precedent found for the equivalence, we do not know whether it is new |
 | 4.5/5.8, judge who uses randomness | `cutpoint_limitVerifiable`, `cutpoint_eff`, `twoSided_iff`, `effTwoSided_iff`, `twoSided_notK_iff` | machine-proved; for finite automata the topological part is Lemma 3.2 of Chadha, Sistla & Viswanathan (2011); related to Pitt (1989); no precedent found for the general and the effective form, we do not know whether it is new |
-| 4.5/5.8, verification with probability 1 | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | machine-proved; no precedent found, we do not know whether it is new |
+| 4.5/5.8, verification with probability 1 | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | machine-proved; the class Π⁰₃ and K ∈ Σ⁰₃ are in Kelly (1996), Propositions 4.22, 7.9(c), 7.12; no precedent found for the judge with coin tosses, we do not know whether it is new |
+| K, gradual verification, {χ_TA}, high oracles | `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lean` | see the table of the previous section |
 | 4.7/5.8, statistical Bell certification | `certify_stat`, `certifies_stat_ae` | machine-proved; related to Bendersky et al. (2016); the bound for one fixed model (`fixed_model_tail`) is of a known type (Gill 2003; Bierhorst 2014) |
 | 4.7/5.8, exact condition on the inputs, statistical | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_only_uniform` | machine-proved; no precedent found, we do not know whether it is new |
 
@@ -380,15 +399,14 @@ These are modelling decisions; the report justifies each of them.
 - **Indexing.** In the main files H4 and H5 are indexed by formula codes (for a non-sentence code
   the answer is fixed); the transfer to the paper's representation with the σ-enumeration and
   pairs coded as numbers is proved (`Reindexing.lean`).
-- **Turing functional.** A use-principle, initial-segment definition (Mathlib has no oracle
-  machine model). Computability: Mathlib's `Computable` notion, on the basis of the
+- **Turing functional.** A use-principle, initial-segment definition (Mathlib's
+  `RecursiveIn` is not used). Computability: Mathlib's `Computable` notion, on the basis of the
   Church–Turing thesis.
 - **Interactive judge.** A questioning rule `q : List (ℕ × α) → ℕ` and a verdict `M` on
   transcripts. For a respondent with memory "machine" can mean the respondent as a whole or the
   answers it gives to this judge; both readings are treated (`memory_global`, `memory_thm2`).
-- **Oracle.** g ≤_T x is defined by a use-principle normal form (`RecFn`); for functions ℕ → ℕ its
-  equivalence with the notion used for the hyperarithmetic hierarchy is proved
-  (`recFn_iff_recIn`). "Hyperarithmetic in x" is defined as Δ¹₁(x).
+- **Oracle.** g ≤_T x is defined by a use-principle normal form (`RecFn`); for functions ℕ → ℕ it is by
+  definition the notion used for the hyperarithmetic hierarchy (`recFn_iff_recIn`). "Hyperarithmetic in x" is defined as Δ¹₁(x).
 - **Bell-type assumptions.** Separation, unguessable inputs and winning every round are explicit
   hypotheses of the theorems, not axioms.
 - **Judge who uses randomness.** A map from coin sequences to judges whose verdicts are events
@@ -408,7 +426,8 @@ the definitional choices with the textbook form (without an oracle). Not formali
 - **The remark on models of ZFC next to Theorem 5** (Hamkins–Linetsky–Reitz). The paper only
   cites it as well; formalizing it would require model theory of ZFC, which Mathlib does not
   have.
-- **Oracle Turing machines ↔ use-principle functional, `Code` ↔ Turing machine.** A standard
+- **Oracle Turing machines (and Mathlib's `RecursiveIn`) ↔ use-principle functional, `Code` ↔ Turing
+  machine.** A standard
   choice of model; Section 2.2 of the paper also appeals to the Church–Turing thesis.
 - **The relativized Suslin–Kleene theorem.** "Hyperarithmetic in x" is used in its Δ¹₁(x) form; the
   equivalence with the hierarchy built over x is proved only without an oracle
@@ -437,11 +456,11 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Step | Result |
 | --- | --- |
 | Clean rebuild | no errors |
-| Theorems / `#print axioms` / outputs | 1316 / 1316 / 1316, matching per file as well |
+| Theorems / `#print axioms` / outputs | 1400 / 1400 / 1400, matching per file as well |
 | Forbidden keywords (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | none |
-| Axiom audit on all 4279 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
-| Kernel replay (`leanchecker`), all 53 modules | no errors |
-| Independent external kernel (`nanoda`, Rust): the full dependency closure, 40 655 declarations | no errors |
+| Axiom audit on all 4485 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
+| Kernel replay (`leanchecker`), all 59 modules | no errors |
+| Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 146 declarations | no errors |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -452,8 +471,13 @@ renaming", "can be contracted to one quantifier", "Π¹₁-complete") were eithe
 reworded. Sample instances confirm that the definitions are nonempty: for example W ≠ ∅, 2 ∈ O,
 H4 ≠ ∅, and the hypotheses of Theorem 9 can be satisfied together. These reviews predate the
 converse of Theorem 14, the three directions of Section 5.3 and the two open questions of Section
-5.8, which they do not cover. We do not
-claim that a human has checked the proofs or the fidelity of the Lean statements.
+5.8. The latter, and the results about K, were reviewed in Round 15 by three separate AI sessions:
+each translated the Lean statements, without comments, back into ordinary mathematics, and only then
+compared them with the documentation. They found no false or vacuous theorem, but two theorems that
+said less than their comments (stronger versions are now in `OracleSupplement.lean`) and several
+missing hypotheses in this README (corrected). The text of the paper was not available for this last
+review, so its comparison with the paper is still to be done. All these reviews were done by AI. We do
+not claim that a human has checked the proofs or the fidelity of the Lean statements.
 
 ---
 
@@ -508,6 +532,12 @@ describability/
 │   ├── RandomInteractive.lean   4.5, 5.8: the same with adaptive questions
 │   ├── BellStat.lean         4.7, 5.8: statistical Bell certification, exact condition
 │   ├── BellStatRandom.lean   4.7, 5.8: the same with random inputs; limits of the exactness
+│   ├── RelTools.lean        tools for computability relative to an oracle
+│   ├── MachineSide.lean      the hypothesis K, "the respondent is a machine"
+│   ├── Gradual.lean          gradual verification = verification with probability 1
+│   ├── Lucas.lean            {χ_TA} with yes/no answers
+│   ├── HighOracle.lean       which oracles verify K in the limit: the high ones
+│   ├── OracleSupplement.lean   Kleene's O and ℕ^ℕ versions of two oracle theorems
 │   ├── Hyp2.lean             universal Σ¹₁ set, Kleene–Brouwer, W; Corollary 15 (W)
 │   ├── Hyp3.lean             Kleene's O; Corollary 15 (O); W, O Π¹₁-hard
 │   ├── Pi11Complete.lean    W, O in Π¹₁, hence Π¹₁-complete
@@ -532,7 +562,7 @@ describability/
 ## References
 
 - Kelly, K. T., Schulte, O. (1995). The computable testability of theories making uncomputable
-  predictions. *Erkenntnis* 43, 29–66.
+  predictions. *Erkenntnis* 43, 29–66. DOI: 10.1007/BF01131839.
 - Kihara, T., Marcone, A., Pauly, A. (2020). Searching for an analogue of ATR₀ in the Weihrauch
   lattice. *Journal of Symbolic Logic* 85, 1006–1043.
 - Monin, B., Patey, L. (2019). Π⁰₁-encodability and omniscient reductions. *Notre Dame Journal of
@@ -553,9 +583,17 @@ describability/
 - Block, N. (1981). Psychologism and behaviorism. *Philosophical Review* 90, 5–43.
 - Brassard, G., Broadbent, A., Tapp, A. (2005). Quantum pseudo-telepathy. *Foundations of Physics*
   35, 1877–1907.
-- Kelly, K. T. (1996). *The Logic of Reliable Inquiry*. Oxford University Press.
+- Kelly, K. T. (1996). *The Logic of Reliable Inquiry*. Oxford University Press. DOI:
+  10.1093/oso/9780195091953.001.0001.
 - Mermin, N. D. (1990). Quantum mysteries revisited. *American Journal of Physics* 58, 731–734.
 - Moschovakis, Y. N. (2009). *Descriptive Set Theory*, 2nd ed. American Mathematical Society.
+- Brendle, J., Brooke-Taylor, A., Ng, K. M., Nies, A. (2014). An analogy between cardinal
+  characteristics and highness properties of oracles. arXiv:1404.2839.
+- Jockusch, C. G. (1972). Degrees in which the recursive sets are uniformly recursive. *Canadian
+  Journal of Mathematics* 24(6), 1092–1099. DOI: 10.4153/CJM-1972-113-9. (Cited through the next
+  item.)
+- Kjos-Hanssen, B., Stephan, F., Terwijn, S. A. (2017). Covering the recursive sets.
+  arXiv:1712.05875.
 - Bierhorst, P. (2014). A rigorous analysis of the Clauser–Horne–Shimony–Holt inequality experiment
   when trials need not be independent. *Foundations of Physics* 44, 736–761.
 - Chadha, R., Sistla, A. P., Viswanathan, M. (2011). Power of randomization in automata on infinite
@@ -571,4 +609,5 @@ describability/
 - Ki, H., Linton, T. (1994). Normal numbers and subsets of ℕ with given densities. *Fundamenta
   Mathematicae* 144, 163–179.
 - Pitt, L. (1989). Probabilistic inductive inference. *Journal of the ACM* 36(2), 383–433.
+  DOI: 10.1145/62044.62053.
 - Turing, A. M. (1950). Computing machinery and intelligence. *Mind* 59, 433–460.

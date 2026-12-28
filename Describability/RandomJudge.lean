@@ -36,7 +36,7 @@ on "yes" with probability 1 exactly on H.
    ¬K (`almostSure_notK`). In general the hypotheses verifiable almost surely are the countable
    intersections of hypotheses verifiable in the limit, Π⁰₃ (`almostSure_iff`,
    `effAlmostSure_iff`).
-5. Theorem 9, Corollary 10 and Theorem 14 hold for effective random judges with p > 1/2
+5. Theorem 9, Corollary 10 (singleton, verification) and Theorem 14 hold for effective random judges with p > 1/2
    (`random_thm9`, `random_cor10_singleton`, `random_thm14_iff`); Theorem 9 fails for p ≤ 1/2 and
    for almost sure verification (`thm9_fails_half`, `thm9_fails_almostSure`).
 6. Interactive random judges: `RandomInteractive.lean`.
@@ -1291,7 +1291,8 @@ theorem random_thm9_oneSided {p : ℝ} (hp : 0 < p) (hp1 : p ≤ 1) {H : Set Can
 
 #print axioms Describability.RandomJudge.random_thm9_oneSided
 
-/-- In the paper: Corollary 10 (KK_f) for the judge that uses randomness. -/
+/-- In the paper: Corollary 10 (KK_f), singleton case, for the judge that uses randomness: {χ} with
+χ not computable is not p-verifiable. -/
 theorem random_cor10_singleton {p : ℝ} (hp : 1 / 2 < p) (hp1 : p ≤ 1) (χ : Cantor)
     (hχ : ¬ Computable χ) : ¬ EffTwoSided p ({χ} : Set Cantor) := fun h =>
   (cor10_singleton χ hχ).1 ((effTwoSided_iff hp hp1 _).1 h)

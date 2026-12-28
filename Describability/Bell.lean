@@ -122,8 +122,9 @@ theorem localMachine_iff {G : Game S Q} (hG : G.NoPerfect) (hc : G.Critical) (z 
 
 omit [Primcodable S] [Primcodable Q] [Finite S] [Finite Q] in
 /-- In the paper: Section 5.3, Bell-type assumption: what is certified is that the devices are not
-machines, not that they communicate. For every input sequence some local model (in general not
-computable) wins every round. -/
+machines, not that they communicate. In a game where the losing question can be chosen freely
+(`Critical`, e.g. CHSH and GHZ) and with at least two questions, for every input sequence some local
+model (in general not computable) wins every round. -/
 theorem local_nonmachine_wins {G : Game S Q} (hc : G.Critical) (hQ : ∃ a b : Q, a ≠ b)
     (z : ℕ → Q) : ∃ A : List Q → S, WinsAll G A z := by
   choose tab htab using hc
@@ -267,7 +268,8 @@ theorem unguessable_bool_iff (z : ℕ → Bool) : Unguessable z ↔ ¬ Computabl
 /-- In the paper: Section 5.3, Bell-type assumption, what the judge can observe: if a computable
 criterion w decides each round (from the question and the answers), then "every round is won" is an
 effectively surely refutable hypothesis about the transcript. So the certificate is of the same
-kind as in Theorem 14: refutable, never finally confirmed. -/
+kind as in Theorem 14: refutable. That it is never finally confirmed is
+`wins_not_surelyVerifiable` (`BellStat.lean`). -/
 theorem wins_refutable {T : Type} [Primcodable T] [Inhabited T] {w : T → Bool}
     (hw : Computable w) : EffSurelyRefutableN {y : ℕ → T | ∀ n, w (y n) = true} := by
   refine ⟨fun l => l.any fun t => !w t, ?_, fun y => ?_⟩

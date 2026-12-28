@@ -11,8 +11,9 @@ from the judge being a machine.
 
 **Definitions.**
 * `RecFn x g`: g is computable from x (g ≤_T x), use-style: g(b) = c ⇔ ∃L D(b, c, x↾L) with D
-  computable. For g : ℕ → ℕ this is the relation `Hyper.RecIn` of the Suslin–Kleene files
-  (`recFn_iff_recIn`).
+  computable. For g : ℕ → ℕ this is by definition the relation `Hyper.RecIn` of the
+  Suslin–Kleene files (`recFn_iff_recIn`). Mathlib's `RecursiveIn` is not used, and equivalence
+  with it is not proved.
 * `EffSurelyVerifiableRel x`, `EffSurelyRefutableRel x`, `EffLimitVerifiableRel x`: the testing
   notions of Section 2.4 with a judge computable from x.
 
@@ -20,9 +21,10 @@ from the judge being a machine.
 1. Topologically testable = effectively testable relative to some oracle (`…_iff_exists_oracle`).
    Known: Moschovakis (2009), Theorem 3E.4.
 2. ¬K has no oracle at all (`thm2_every_oracle`), and an x-judge cannot certify "not computable
-   from x" either (`thm2_relativized`). In Cantor space {χ} is testable by an x-judge exactly
-   when χ ≤_T x (`singleton_refutable_iff`, `singleton_limit_iff`): only a judge at least as
-   strong as χ recognizes χ. In Baire space this fails (`baire_gap` in `OracleThm14.lean`).
+   from x" either (`thm2_relativized`). In Cantor space {χ} is surely refutable, and also
+   verifiable in the limit, by an x-judge exactly when χ ≤_T x (`singleton_refutable_iff`, `singleton_limit_iff`): only a judge at least as
+   strong as χ recognizes χ. In Baire space this fails (`baire_gap` in `OracleThm14.lean`,
+   `baire_gap_nat` in `OracleSupplement.lean`).
 3. Theorem 9 relativizes (`thm9_rel_refutable`, `thm9_rel_limit`). Theorem 14 relativizes too, see
    `OracleThm14.lean`.
 -/
