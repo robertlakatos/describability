@@ -283,6 +283,15 @@ az 1. fejezet). Minden sor gépileg bizonyított, és a „nem találtunk előzm
 | Lucas hipotézise igen–nem válaszokkal, {χ_TA}: effektíven cáfolható határértékben, effektíven biztosan nem cáfolható, effektíven határértékben nem igazolható | `lucas` | ismert: Kelly (1996), 7.13., 7.15., 7.18. állítás, 177–180. o. |
 | Az x orákulumú bíró pontosan akkor igazolja K-t határértékben, ha x magas fokú (x′ ≥_T ∅″); a megállási probléma elég | `K_effLimitVerifiableRel_iff`, `K_verifiable_from_halting` | nem találtunk előzményt; rokon: Jockusch (1972), ahogy Kjos-Hanssen, Stephan & Terwijn (2017) 13. tétele idézi |
 
+### A játék véges magja
+
+A cikkhez tartozó „Ember vagy gép?” játék 14 éjszakán az állítások véges eseteit mutatja. A véges
+számítások a `GameDefs.lean`-ben vannak definiálva; a `GameCore.lean` bizonyítja, mit jelentenek, és
+összeköti őket a cikkel (például `coin_dTV`: a 4. éjszaka egész számos számítása a 6. tétel `dTV`
+távolsága). A `lake exe gamecore` ugyanezeknek a definícióknak az értékeit írja ki; ezt tárolja a
+`game/game-core.json`, és a CI összeveti a kettőt. A tételeket a kernel ellenőrzi, a JSON helyessége
+a Lean fordítóján is múlik. Az éjszakák táblázata a `REPORT.md`-ben van (tizenhetedik kör).
+
 ### Az eredmények eredete
 
 | A cikk állítása | Lean-tétel | Eredet |
@@ -483,11 +492,11 @@ formalizálva:
 | Lépés | Eredmény |
 | --- | --- |
 | Tiszta újrafordítás | hibátlan |
-| Tételek / `#print axioms` / kimenetek | 1419 / 1419 / 1419, fájlonként is egyezik |
+| Tételek / `#print axioms` / kimenetek | 1506 / 1506 / 1506, fájlonként is egyezik |
 | Tiltott kulcsszavak (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | nincs |
-| Axióma-audit a lefordított környezet mind a 4546 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
-| Kernel-újrajátszás (`leanchecker`), mind a 61 modul | hibátlan |
-| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 41 221 deklaráció | hibátlan |
+| Axióma-audit a lefordított környezet mind a 4909 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
+| Kernel-újrajátszás (`leanchecker`), mind a 63 modul | hibátlan |
+| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 41 859 deklaráció | hibátlan |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -573,6 +582,7 @@ describability/
 │   ├── OracleSupplement.lean   két orákulumos tétel Kleene O-ra és ℕ^ℕ-re kimondva
 │   ├── PaperSupplement.lean   a cikk mondatainak saját tétel nélküli részei
 │   ├── ChaitinOptimal.lean   3. tétel minden additívan optimális gépre
+│   ├── GameDefs.lean, GameCore.lean   a játék véges magja: definíciók és tételek
 │   ├── Hyp2.lean             univerzális Σ¹₁ halmaz, Kleene–Brouwer, W; 15. következmény (W)
 │   ├── Hyp3.lean             Kleene O; 15. következmény (O); W, O Π¹₁-nehéz
 │   ├── Pi11Complete.lean    W, O Π¹₁-beli, tehát Π¹₁-teljes
@@ -587,9 +597,12 @@ describability/
 │   └── PAEquiv1–5.lean         a PA-kalkulus egyenértékűsége a tankönyvi Hilbert-PA-val
 ├── verification/
 │   ├── verify.sh          a teljes gépi ellenőrzés
+│   ├── game-core.sh       a game/game-core.json összevetése a program kimenetével
 │   ├── AxiomAudit.lean       axióma-audit minden deklarációra
 │   └── Names.lean            névlista a független kernel exportjához
 ├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
+├── game/game-core.json     a játék véges adatai, a `lake exe gamecore` kimenete
+├── GameCoreMain.lean         a kiíró program
 ├── lakefile.toml
 └── lean-toolchain
 ```

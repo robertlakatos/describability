@@ -20,3 +20,6 @@ jobs:
       # keywords, axiom audit, kernel replay (steps not available in the toolchain are skipped).
       - name: Machine verification
         run: ./verification/verify.sh
+      # The stored data of the game must be what the Lean definitions print (all but the commit field).
+      - name: Game data
+        run: ./verification/game-core.sh

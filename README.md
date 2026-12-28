@@ -284,6 +284,15 @@ is new. Files: `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lea
 | Lucas's hypothesis with yes/no answers, {χ_TA}: effectively refutable in the limit, not effectively surely refutable, not effectively verifiable in the limit | `lucas` | known: Kelly (1996), Propositions 7.13, 7.15, 7.18, pp. 177–180 |
 | A judge with oracle x verifies K in the limit ⇔ x is high (x′ ≥_T ∅″); the halting problem suffices | `K_effLimitVerifiableRel_iff`, `K_verifiable_from_halting` | no precedent found; related: Jockusch (1972), as quoted in Kjos-Hanssen, Stephan & Terwijn (2017), Theorem 13 |
 
+### The finite core of the game
+
+The game "Human or machine?" that accompanies the paper shows finite cases of the statements on 14
+nights. Its finite computations are defined in `GameDefs.lean`; `GameCore.lean` proves what they mean
+and connects them to the paper (for example `coin_dTV`: the integer computation of night 4 is the
+distance `dTV` of Theorem 6). `lake exe gamecore` prints the values of the same definitions, stored in
+`game/game-core.json`, and CI compares the two. The theorems are checked by the kernel; the JSON file
+also depends on the Lean compiler. The table of the nights is in `REPORT.md` (Round 17, in Hungarian).
+
 ### Provenance of the results
 
 | The paper's statement | Lean theorem | Provenance |
@@ -488,11 +497,11 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Step | Result |
 | --- | --- |
 | Clean rebuild | no errors |
-| Theorems / `#print axioms` / outputs | 1419 / 1419 / 1419, matching per file as well |
+| Theorems / `#print axioms` / outputs | 1506 / 1506 / 1506, matching per file as well |
 | Forbidden keywords (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | none |
-| Axiom audit on all 4546 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
-| Kernel replay (`leanchecker`), all 61 modules | no errors |
-| Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 221 declarations | no errors |
+| Axiom audit on all 4909 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
+| Kernel replay (`leanchecker`), all 63 modules | no errors |
+| Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 859 declarations | no errors |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -577,6 +586,7 @@ describability/
 │   ├── OracleSupplement.lean   Kleene's O and ℕ^ℕ versions of two oracle theorems
 │   ├── PaperSupplement.lean   parts of the paper's sentences that had no theorem of their own
 │   ├── ChaitinOptimal.lean   Theorem 3 for every additively optimal machine
+│   ├── GameDefs.lean, GameCore.lean   finite core of the game: definitions and theorems
 │   ├── Hyp2.lean             universal Σ¹₁ set, Kleene–Brouwer, W; Corollary 15 (W)
 │   ├── Hyp3.lean             Kleene's O; Corollary 15 (O); W, O Π¹₁-hard
 │   ├── Pi11Complete.lean    W, O in Π¹₁, hence Π¹₁-complete
@@ -591,9 +601,12 @@ describability/
 │   └── PAEquiv1–5.lean         equivalence of the PA calculus with textbook Hilbert-style PA
 ├── verification/
 │   ├── verify.sh          the full machine verification
+│   ├── game-core.sh       compares game/game-core.json with the program's output
 │   ├── AxiomAudit.lean       axiom audit for every declaration
 │   └── Names.lean            name list for the independent kernel's export
 ├── .github/workflows/        CI: build and full machine verification on every push
+├── game/game-core.json     the finite data of the game, printed by `lake exe gamecore`
+├── GameCoreMain.lean         the printing program
 ├── lakefile.toml
 └── lean-toolchain
 ```
