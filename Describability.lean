@@ -57,3 +57,5 @@ import Describability.Gradual
 import Describability.Lucas
 import Describability.HighOracle
 import Describability.OracleSupplement
+import Describability.PaperSupplement
+import Describability.ChaitinOptimal

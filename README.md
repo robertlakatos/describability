@@ -1,12 +1,12 @@
-# Shadows and Objects: Observational Limits of Turing-Machine Generability, machine-checked
+# Shadows and Objects: Observational Limits on Producibility by Turing Machines, machine-checked
 
 *English · [Magyar változat](README.hu.md)*
 
 [![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
 
-This project checks the results of the paper „Árnyékok és tárgyak: a Turing-géppel való
-előállíthatóság megfigyelési határai” ("Shadows and Objects: Observational Limits of
-Turing-Machine Generability") in the [Lean 4](https://lean-lang.org/) theorem prover, building on the
+This project checks the results of the paper "Shadows and Objects: Observational Limits on
+Producibility by Turing Machines" (Hungarian title: „Árnyékok és tárgyak: a Turing-géppel való
+előállíthatóság megfigyelési határai”) in the [Lean 4](https://lean-lang.org/) theorem prover, building on the
 [Mathlib](https://github.com/leanprover-community/mathlib4) library. Every numbered theorem,
 lemma, proposition and corollary of the paper is formalized, without assumed hypotheses and
 without `sorry`, and so are the unnumbered statements and background claims that come with a
@@ -83,7 +83,7 @@ are in the `Describability` namespace; the Cantor space part is in the
 | Theorem 1(a) | Every nonempty, surely verifiable hypothesis has a computable element | `thm1a_computable` | `Thm2.lean` |
 | Theorem 1(b) | K is neither surely verifiable nor surely refutable (with arbitrary methods) | `thm1b` | `Thm2.lean` |
 | Theorem 2 | ¬K (non-computable) is not verifiable even in the limit | `thm2` | `Thm2.lean` |
-| Theorem 3 | Chaitin: there is c_F above which F proves KC(x) > c_F for no x | `thm3`, `thm3_data`; with bit length: `thm3_bits`, `thm3_bits_data` | `Chaitin.lean` |
+| Theorem 3 | Chaitin: there is c_F above which F proves KC(x) > c_F for no x | `thm3`, `thm3_data`; with bit length: `thm3_bits`, `thm3_bits_data`; for every additively optimal machine (the usual KC): `thm3_optimal`, `thm3_optimal_data`, `optimal_univ` | `Chaitin.lean`, `ChaitinOptimal.lean` |
 | Theorem 4(a) | The fair coin yields a non-computable sequence with probability 1 | `thm4a`, `thm4a_ae` | `Coin.lean` |
 | Theorem 4(b) | Whatever a machine using randomness produces with positive probability is computable | `thm4b` | `Thm4bc.lean` |
 | Theorem 4(c) | For non-computable f, KK_f is not surely verifiable, and a machine using randomness realizes it with probability 0 | `thm4c` | `Thm4bc.lean` |
@@ -98,7 +98,7 @@ are in the `Describability` namespace; the Cantor space part is in the
 | Lemma 8 | An isolated point of a computable Π⁰₁-class is computable | `lemma8`; for a finite alphabet `Alphabet.lemma8_fin` | `Lemma8.lean`, `FiniteAlphabet.lean` |
 | Theorem 9 | A nonempty H that excludes machines and is eff. verifiable in the limit or surely refutable has the cardinality of the continuum | `thm9_limit`, `thm9_refutable`; for a finite alphabet `Alphabet.thm9_limit_fin`, `Alphabet.thm9_refutable_fin` | `Thm9.lean`, `FiniteAlphabet.lean` |
 | Corollary 10 | An H of cardinality less than the continuum that excludes machines is neither effectively verifiable nor effectively refutable | `cor10`, `cor10_singleton` | `Thm9.lean` |
-| Lemma 11 | The set T of true Π₁-sentences is not decidable; the false ones are enumerable | `lemma11a`, `lemma11b`; for an arbitrary enumeration `Pi1Enum.lemma11a`, `Pi1Enum.lemma11b` | `Lemma11.lean`, `Enumerations.lean` |
+| Lemma 11 | The set T of true Π₁-sentences is not decidable; the false ones are enumerable | `lemma11a`, `lemma11b`; the complement of T is computably enumerable: `lemma11_compl_re`; for an arbitrary enumeration `Pi1Enum.lemma11a`, `Pi1Enum.lemma11b` | `Lemma11.lean`, `Enumerations.lean` |
 | Proposition 12, H1 | Π₁-soundness | `prop12_H1_arith`, `Pi1Enum.prop12_H1` | `Prop12.lean`, `Lemma11.lean`, `Enumerations.lean` |
 | Proposition 12, H2 | Π₁-completeness | `prop12_H2_arith`, `Pi1Enum.prop12_H2` | `Prop12H2.lean`, `Enumerations.lean` |
 | Proposition 12, H3 | Π₁-truth, H3 = {χ_T} | `prop12_H3_arith`, `Pi1Enum.prop12_H3` | `Prop12.lean`, `Lemma11.lean`, `Enumerations.lean` |
@@ -124,7 +124,7 @@ The table of Proposition 12, as the Lean theorems state it:
 | Proposition 13 | H5, given by Tarski witnesses, is a singleton, eff. surely refutable, and excludes all machines; χ_TA has such a format | `prop13_singleton`, `prop13_refutable`, `prop13_excludes`, `prop13_format`; in the paper's representation (y ∈ ℕ^ℕ, σ-enumeration) `SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP` | `Prop13.lean`, `Arith.lean`, `Tarski.lean`, `Reindexing.lean` |
 | Theorem 14(a) | Every arithmetical f has an eff. surely refutable certification format | `thm14a`; in the paper's representation `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
 | Theorem 14(b) | A non-hyperarithmetic f has no format with a Σ¹₁ (hence eff. surely refutable or verifiable in the limit) hypothesis | `thm14b`, `thm14b_special` | `Hyp1.lean` |
-| Theorem 14, full characterization (converse of (b)) | Every hyperarithmetic f has an eff. surely refutable format; hence f is hyperarithmetic ⇔ it has such a format | `thm14_converse`, `thm14_iff` | `Thm14Converse.lean` |
+| Theorem 14, full characterization (converse of (b)) | Every hyperarithmetic f has an eff. surely refutable format; hence f is hyperarithmetic ⇔ it has such a format; the same for formats verifiable in the limit and for Σ¹₁ formats | `thm14_converse`, `thm14_iff`, `thm14_iff_limit`, `thm14_iff_sigma11` | `Thm14Converse.lean`, `PaperSupplement.lean` |
 | Corollary 15, W | Recognizing computable well-orderings has no such format | `cor15` | `Hyp2.lean` |
 | Corollary 15, O | Neither does recognizing Kleene's O | `cor15_O` | `Hyp3.lean` |
 
@@ -156,6 +156,36 @@ The table of Proposition 12, as the Lean theorems state it:
 | Suslin–Kleene: the graph of f is Δ¹₁ ⇔ f ≤_T H(a) for some a ∈ O | `Hyper.suslin_kleene` | `Hyperarithmetic5.lean` |
 | Σ¹₁ boundedness theorem | `Hyper.boundedness` | `Hyperarithmetic3.lean` |
 | The project's PA calculus and textbook Hilbert-style PA prove the same sentences | `PAEquiv.pa_equivalence` | `PAEquiv5.lean` |
+
+### Theorems 16–21 in the numbering of the paper
+
+The comments in the Lean files and the tables below use the section numbers of an earlier version of
+the paper. In version 1.0 (December 2026) Section "5.3 A" is Section 4.5, "5.3 B" is 4.6, "5.3 C" is
+4.7, the judge who uses randomness is 4.8, and statistical Bell certification is in 4.7.
+
+| In the paper | Content | Lean |
+| --- | --- | --- |
+| Theorem 16 | A questioning judge can test about a memoryless respondent exactly what a passive observer can | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff`, `int_thm1a` … `int_thm14_iff` |
+| Theorem 17 | Respondents with memory; judges who may restart the respondent | `memory_invisible`, `memory_global`, `memory_singleton`, `memory_thm2`, `rewind_thm2`; after the theorem `memory_thm1a`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_thm14_iff_limit` |
+| Proposition 18 | A judge with an oracle; (d) for Kleene's O: `oracle_goes_beyond_chiO`; (e) for the behaviour y* of Proposition 13: `baire_gap_yStar` | `surely_iff_exists_oracle` … `baire_gap_nat` (table B) |
+| Theorem 19 | Bell-type certification with perfect play | table C; exact form of (c): `local_wins_iff` |
+| Theorem 20 | The same with a rate of won rounds | table E |
+| Theorem 21 | A judge who uses randomness; Corollary 10 in full: `random_cor10` | table D |
+| Table 3 | The cells not covered by Theorems 19–20 | `wins_not_surelyVerifiable`, `wins_effLimitVerifiable`, `rateSup_not_surely`, `unguessable_not_surely`, `stochastic_not_surely` |
+
+**Where the Lean theorem has a hypothesis that version 1.0 of the paper leaves out.** The Lean
+statements are the exact ones; without the hypothesis the sentence is false in a degenerate case.
+
+| In the paper | Missing hypothesis | Why it is needed |
+| --- | --- | --- |
+| Theorem 4(c), Corollary 10, KK_f | f takes only the values 0 and 1 | otherwise KK_f is empty |
+| Proposition 12, H4 | the enumeration of the sentences has no repetitions | with repetitions, no finite segment shows that a sentence is never asserted |
+| Proposition 18(c), last sentence | H contains nothing computable from x | "excludes every machine" alone is not enough: H = {x} for a non-computable 0–1 sequence x |
+| Theorems 19 and 20 | finitely many questions and answers | the conclusion of 19(a) can fail for infinitely many |
+| Theorem 19(c) | every question is won by some table | `local_wins_iff` (exact), `local_wins_fails` (counterexample) |
+| Theorem 19(d) | at least two questions | `unguessable_one_question` (counterexample) |
+| Theorem 20(e), negative parts | a round can be won and can be lost | otherwise the rate is constant |
+| Theorem 21(e) | the choice of each question is an event, too | `MeasurableRule` in `exists_passive` |
 
 ### Section 5.3: three further directions
 
@@ -386,8 +416,10 @@ These are modelling decisions; the report justifies each of them.
   equivalence with the textbook form is proved: Kleene's normal form theorem
   (`NormalForm2.lean`) and the Suslin–Kleene theorem with the constructed hyperarithmetic
   hierarchy (`Hyperarithmetic5.lean`).
-- **Kolmogorov complexity.** Proved with two measures: the code number of the program and the
-  bit length of the code. The formal system is modelled abstractly: a sound, computable
+- **Kolmogorov complexity.** Proved with three measures: the code number of the program, the
+  bit length of the code, and program length on an arbitrary additively optimal machine
+  (`ChaitinOptimal.lean`). The last one is the usual notion; for the first two we do not claim that
+  they agree with it up to a constant. The formal system is modelled abstractly: a sound, computable
   enumeration of the theorems "KC(x) > m".
 - **Π₁-sentences.** Of the form ∀x δ (δ bounded). Quantifier blocks can be contracted to this
   form (`pi1_block`), and the results hold for an arbitrary computable enumeration
@@ -456,11 +488,11 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Step | Result |
 | --- | --- |
 | Clean rebuild | no errors |
-| Theorems / `#print axioms` / outputs | 1400 / 1400 / 1400, matching per file as well |
+| Theorems / `#print axioms` / outputs | 1419 / 1419 / 1419, matching per file as well |
 | Forbidden keywords (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | none |
-| Axiom audit on all 4485 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
-| Kernel replay (`leanchecker`), all 59 modules | no errors |
-| Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 146 declarations | no errors |
+| Axiom audit on all 4546 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
+| Kernel replay (`leanchecker`), all 61 modules | no errors |
+| Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 221 declarations | no errors |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -475,8 +507,13 @@ converse of Theorem 14, the three directions of Section 5.3 and the two open que
 each translated the Lean statements, without comments, back into ordinary mathematics, and only then
 compared them with the documentation. They found no false or vacuous theorem, but two theorems that
 said less than their comments (stronger versions are now in `OracleSupplement.lean`) and several
-missing hypotheses in this README (corrected). The text of the paper was not available for this last
-review, so its comparison with the paper is still to be done. All these reviews were done by AI. We do
+missing hypotheses in this README (corrected). In Round 16 all numbered statements, Tables 2–4 and
+Table A1 were compared with the text of the paper (English version 1.0), by the AI that wrote the
+formalization and by two separate AI sessions. All 122 Lean names of Table A1 exist. One
+difference of substance was found: Theorem 3 was proved for another measure of program length than the
+paper's (it is now proved for the usual one as well). Some sentences of the paper lack a hypothesis (listed
+under "Theorems 16–21" above), and what had no theorem of its own is now in `PaperSupplement.lean` and
+`ChaitinOptimal.lean`. All these reviews were done by AI. We do
 not claim that a human has checked the proofs or the fidelity of the Lean statements.
 
 ---
@@ -538,6 +575,8 @@ describability/
 │   ├── Lucas.lean            {χ_TA} with yes/no answers
 │   ├── HighOracle.lean       which oracles verify K in the limit: the high ones
 │   ├── OracleSupplement.lean   Kleene's O and ℕ^ℕ versions of two oracle theorems
+│   ├── PaperSupplement.lean   parts of the paper's sentences that had no theorem of their own
+│   ├── ChaitinOptimal.lean   Theorem 3 for every additively optimal machine
 │   ├── Hyp2.lean             universal Σ¹₁ set, Kleene–Brouwer, W; Corollary 15 (W)
 │   ├── Hyp3.lean             Kleene's O; Corollary 15 (O); W, O Π¹₁-hard
 │   ├── Pi11Complete.lean    W, O in Π¹₁, hence Π¹₁-complete
