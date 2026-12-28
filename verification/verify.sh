@@ -40,7 +40,7 @@ others=$(grep -oE 'depends on axioms: \[[^]]*\]' "$TMP/build.log" | sed 's/.*\[/
 
 echo "[3] Forbidden keywords"
 hits=$(grep -nE '\bsorry\b|\badmit\b|^axiom |native_decide|implemented_by|\bunsafe\b|^opaque|@\[extern|debug\.skipKernelTC|ofReduceBool' \
-  Describability/*.lean Describability.lean)
+  Describability/*.lean Describability.lean GameCoreMain.lean)
 [ -z "$hits" ] && ok "no sorry/admit/axiom/native_decide/implemented_by/unsafe/opaque" || bad "$hits"
 
 echo "[4] Axiom audit of every declaration"

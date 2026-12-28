@@ -19,3 +19,9 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "Describability"
+
+# `lake exe gamecore > game/game-core.json`: the finite data of the game. The program imports only
+# `Describability.GameDefs`, so Mathlib is not compiled to machine code.
+[[lean_exe]]
+name = "gamecore"
+root = "GameCoreMain"

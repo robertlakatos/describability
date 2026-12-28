@@ -59,3 +59,5 @@ import Describability.HighOracle
 import Describability.OracleSupplement
 import Describability.PaperSupplement
 import Describability.ChaitinOptimal
+import Describability.GameDefs
+import Describability.GameCore
