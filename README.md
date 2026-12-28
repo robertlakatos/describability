@@ -2,6 +2,12 @@
 
 *English · [Magyar változat](README.hu.md)*
 
+<p align="center">
+  <a href="https://describability.netlify.app/?lang=en"><img src="assets/cover-en.png" width="820" alt="Human or machine? A girl with a lantern stands before a yellow veil with two shadows on it. Play the game in your browser."></a>
+</p>
+
+> **[Play the game: Human or machine?](https://describability.netlify.app/?lang=en)** Fourteen short trials in a tale turn the results of the paper into something you can try. At the end of each night you find the theorems behind it and their Lean names. The game illustrates the results; it is not part of the proofs.
+
 [![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
 
 This project checks the results of the paper "Shadows and Objects: Observational Limits on
@@ -286,7 +292,7 @@ is new. Files: `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lea
 
 ### The finite core of the game
 
-The game "Human or machine?" that accompanies the paper shows finite cases of the statements on 14
+The game ["Human or machine?"](https://describability.netlify.app/?lang=en) that accompanies the paper shows finite cases of the statements on 14
 nights. Its finite computations are defined in `GameDefs.lean`; `GameCore.lean` proves what they mean
 and connects them to the paper (for example `coin_dTV`: the integer computation of night 4 is the
 distance `dTV` of Theorem 6). `lake exe gamecore` prints the values of the same definitions, stored in
@@ -607,6 +613,7 @@ describability/
 ├── .github/workflows/        CI: build and full machine verification on every push
 ├── game/game-core.json     the finite data of the game, printed by `lake exe gamecore`
 ├── GameCoreMain.lean         the printing program
+├── assets/                   cover images of the game for the two READMEs
 ├── lakefile.toml
 └── lean-toolchain
 ```

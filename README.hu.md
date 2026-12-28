@@ -2,6 +2,12 @@
 
 *[English version](README.md) · Magyar változat*
 
+<p align="center">
+  <a href="https://describability.netlify.app/?lang=hu"><img src="assets/cover-hu.png" width="820" alt="Ember vagy gép? Egy lámpást tartó leány áll a sárga fátyol előtt, amelyen két árnyék látszik. Játszd végig a böngészőben."></a>
+</p>
+
+> **[Játszd végig: Ember vagy gép?](https://describability.netlify.app/?lang=hu)** Tizennégy rövid próba egy mesében, amelyekben a cikk eredményeit magad is kipróbálhatod. Minden éjszaka végén ott vannak a hozzá tartozó tételek és a Lean-nevük. A játék szemlélteti az eredményeket, nem része a bizonyításoknak.
+
 [![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
 
 Ez a projekt az „Árnyékok és tárgyak: a Turing-géppel való előállíthatóság megfigyelési határai”
@@ -285,7 +291,7 @@ az 1. fejezet). Minden sor gépileg bizonyított, és a „nem találtunk előzm
 
 ### A játék véges magja
 
-A cikkhez tartozó „Ember vagy gép?” játék 14 éjszakán az állítások véges eseteit mutatja. A véges
+A cikkhez tartozó [„Ember vagy gép?”](https://describability.netlify.app/?lang=hu) játék 14 éjszakán az állítások véges eseteit mutatja. A véges
 számítások a `GameDefs.lean`-ben vannak definiálva; a `GameCore.lean` bizonyítja, mit jelentenek, és
 összeköti őket a cikkel (például `coin_dTV`: a 4. éjszaka egész számos számítása a 6. tétel `dTV`
 távolsága). A `lake exe gamecore` ugyanezeknek a definícióknak az értékeit írja ki; ezt tárolja a
@@ -603,6 +609,7 @@ describability/
 ├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
 ├── game/game-core.json     a játék véges adatai, a `lake exe gamecore` kimenete
 ├── GameCoreMain.lean         a kiíró program
+├── assets/                   a játék borítóképei a két README-hez
 ├── lakefile.toml
 └── lean-toolchain
 ```
