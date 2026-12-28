@@ -74,7 +74,10 @@ if [ -x "$TC/leanexport" ] && [ -x "$TC/nanoda_bin" ]; then
 JSON
   out=$("$TC/nanoda_bin" "$TMP/nanoda.json" 2>&1)
   echo "$out" | head -3 | sed 's/^/      /'
-  echo "$out" | grep -q 'with no typechecker errors' && ok "nanoda ($(wc -l < "$TMP/names.txt") exported names + dependencies)" || bad "nanoda"
+  nnames=$(wc -l < "$TMP/names.txt")
+  if [ "$nnames" -gt 0 ] && echo "$out" | grep -q 'with no typechecker errors'; then
+    ok "nanoda ($nnames exported names + dependencies)"
+  else bad "nanoda ($nnames exported names)"; fi
 else
   echo "      (skipped: leanexport/nanoda_bin not found in the toolchain)"
 fi

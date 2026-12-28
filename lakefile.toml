@@ -2,6 +2,9 @@ name = "Describability"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["Describability"]
+# These files import Mathlib without a `module` header, on purpose. Without this line Lake warns
+# about it once per path of the import graph (over 10^8 lines), which no CI runner survives.
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
