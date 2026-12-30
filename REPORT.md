@@ -793,6 +793,37 @@ Az érintett állítások: 19(a), 19(b) (a CHSH- és a GHZ-változattal együtt)
 
 **Előkészítés.** A `lake comparator` homokozóval (bubblewrap) és a nanodával fut a fejlesztői gépen: egy játékpéldát elfogadott, az elrontott változatát elutasította.
 
+### Huszonegyedik kör: a specifikáció 3. változata lefordul, de üres
+
+**A bemenet.** A szerző 2026. december 30-án új `Challenge.lean` és `ambiguities.md` fájlt tett a `verification` mappába, a specifikáció írójának adott szöveggel együtt (`blind-spec-input.md`). Az érvényes 3. változat mindkét fájlja a szerző közlése szerint a Gemini 3.1 Próval készült Google Colabban, a 2. változat leírása pedig még más modellt nevezett meg. Az új `ambiguities.md` nem ír modellről. A specifikáció írója két visszajelzést kapott: a fordító hibaüzeneteit, és a cikk újraolvasandó mondatait. Megoldást nem kapott. A fájlok az `f3a1ef5` commitban kerültek a tárhelyre, a fordítás és minden bizonyítás előtt.
+
+| Fájl | SHA-256 (3. változat) |
+| --- | --- |
+| `Challenge.lean` | `b7dfe5dfc44eb854909d0cd34cd003d43e636835f81524f8cc4ac84e2388ccea` |
+| `ambiguities.md` | `d096e512c38f3703bc6dd9180f7b4eada6ca4c93b1a1a7b3e48ec3780f70490b` |
+| `blind-spec-input.md` | `761b0c9700f5ac417a01a0ed7068f12e7814e640bb9ab2afb4315737c40ffec5` |
+
+**Eredmény.** A fájl a tárhely verzióival (Lean 4.37.1, Mathlib v4.37.1) hiba nélkül lefordul, de a cikk állításait nem mondja ki. A tesztelhetőség négy fogalmának definíciója `True`, és a 25 állításból 18 maga is `True`. A `V3Refuted.lean` 13 tétele bizonyítja, hogy
+
+- a négy helyőrző nem egyenértékű a tárhely fogalmaival, tehát híd nem építhető;
+- hat állítás ebben az alakban hamis: 1(a), 1(b), 2., 9., 10., 22(b);
+- a másik tizenkilenc üresen igaz, közte a 14., a 19(a), a 19(b), a 21(a) és a 22(a).
+
+A cikk állításait ez nem érinti: azok a `Describability` könyvtárban bizonyítva vannak. Az összevetés részletei: `verification/differences.md`.
+
+**Miért nincs tanúsítvány.** Próbaképpen a tizenkilenc üres állításra `trivial` bizonyítást adtunk egy ideiglenes mappában. A Comparator és a nanoda elfogadta. Egy ilyen eredmény a cikkről semmit nem mond, ezért nem került a tárhelyre. Nem készült el a `Bridge.lean`, a `Solution.lean`, a `comparator.json`, a `negative/` és a `review.json`.
+
+**A 2. változat.** Az `1b82502` commitban lévő szöveg kimondja a kilenc fő állítást. Ideiglenes másolatban két technikai kiegészítéssel, a definíciók és az állítások szövegének módosítása nélkül lefordult. Arról, hogy ezt használjuk-e, a szerző dönt.
+
+**Melyik modell mit csinált.**
+
+| Munka | Eszköz és modell | Forrás |
+| --- | --- | --- |
+| a cikk szövege, a feladatleírások | Claude, Claude Opus 5.6 | a szerző közlése |
+| a Lean-kód (híd még nincs) | Claude Code, automatikus modellválasztással: 2026. december 22-én Claude Opus 5.5, december 27. és 30. között Claude Opus 5.6 | a munkamenet naplója |
+| az előzmények keresése | Gemini Deep Research, Gemini Helium modell, magas gondolkodási szint | a szerző közlése |
+| a specifikáció 3. változata: a `Challenge.lean` és az `ambiguities.md` is | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

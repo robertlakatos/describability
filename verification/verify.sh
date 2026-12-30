@@ -3,7 +3,8 @@
 #   ./verification/verify.sh
 # Steps: (1) clean build, (2) counts of theorems / #print axioms / outputs and the allowed
 # axioms, (3) forbidden keywords, (4) axiom audit of every declaration, (5) kernel replay
-# with leanchecker, module by module, (6) independent kernel (nanoda) on the full dependency closure.
+# with leanchecker, module by module, (6) independent kernel (nanoda) on the full dependency closure,
+# (7) the file about version 3 of the independent specification (it does not certify the paper).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
@@ -81,6 +82,14 @@ JSON
 else
   echo "      (skipped: leanexport/nanoda_bin not found in the toolchain)"
 fi
+
+echo "[7] Version 3 of the specification: placeholders refuted (verification/differences.md)"
+if lake build V3Refuted > "$TMP/v3.log" 2>&1; then
+  t=$(code verification/V3Refuted.lean | grep -cE "$THM")
+  o=$(grep -c "'V3Refuted\.[A-Za-z0-9_]*' \(depends on axioms: \[propext, Classical.choice, Quot.sound\]\|does not depend on any axioms\)" "$TMP/v3.log")
+  [ "$t" -gt 0 ] && [ "$t" = "$o" ] && ! code verification/V3Refuted.lean | grep -qE '\bsorry\b|\badmit\b|native_decide|^axiom ' \
+    && ok "V3Refuted: $o theorems, no sorry, only the allowed axioms" || bad "V3Refuted: $t theorems, $o clean outputs"
+else bad "V3Refuted does not build"; tail -20 "$TMP/v3.log"; fi
 
 echo
 [ $fail = 0 ] && echo "ALL CHECKS PASSED" || echo "THERE WERE ERRORS"

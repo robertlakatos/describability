@@ -544,6 +544,7 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Axiom audit on all 4909 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
 | Kernel replay (`leanchecker`), all 63 modules | no errors |
 | Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 859 declarations | no errors |
+| Version 3 of the independent specification: 13 theorems about its placeholders (`V3Refuted.lean`) | no errors; this certifies nothing about the paper |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -575,6 +576,23 @@ distribution in every round. This and the imprecise sentences found, mostly in r
 are listed in `REPORT.md` (Round 19, in Hungarian). All 155 theorem names in C.1 and C.3 were checked with the compiler under their full
 names.
 
+**Which model did what.**
+
+| Work | Tool and model | Source |
+| --- | --- | --- |
+| text of the paper, task descriptions | Claude, Claude Opus 5.6 | the author |
+| Lean code | Claude Code, automatic model choice: Claude Opus 5.5 on 22 December 2026, Claude Opus 5.6 from 27 to 30 December 2026 | session log |
+| search for prior work | Gemini Deep Research, model Gemini Helium, high thinking level | the author |
+| independent specification, version 3 (`Challenge.lean`, `ambiguities.md`) | Gemini 3.1 Pro in Google Colab, with a Lean compiler | the author |
+
+**Independent specification: no certificate yet.** The aim is a machine-checked link between this repository
+and a specification written without knowledge of it. Version 3 (`verification/Challenge.lean`) compiles, but
+its concepts of testing are placeholders defined as `True`, and 18 of its 25 statements are just `True`. There
+is therefore no bridge between the two and no proof of the specification, and Comparator was not used to
+certify anything. The reasons are proved in `verification/V3Refuted.lean` and listed in
+`verification/differences.md` (in Hungarian). The author has not yet examined whether the specification agrees
+with the paper.
+
 All these reviews and comparisons were done by AI. No human has checked the proofs or the fidelity of
 the Lean statements.
 
@@ -590,7 +608,7 @@ git clone https://github.com/robertlakatos/describability.git
 cd describability
 lake exe cache get          # precompiled Mathlib (instead of building from source)
 lake build                  # build the project, with the #print axioms outputs
-./verification/verify.sh   # the full machine verification (6 steps)
+./verification/verify.sh   # the full machine verification (7 steps)
 ```
 
 Checking a single file on its own: `lake env lean Describability/Hyp1.lean`.
@@ -656,7 +674,11 @@ describability/
 │   ├── verify.sh          the full machine verification
 │   ├── game-core.sh       compares game/game-core.json with the program's output
 │   ├── AxiomAudit.lean       axiom audit for every declaration
-│   └── Names.lean            name list for the independent kernel's export
+│   ├── Names.lean            name list for the independent kernel's export
+│   ├── Challenge.lean, ambiguities.md   independently written specification, version 3 (contains `sorry` on purpose)
+│   ├── blind-spec-input.md   the text the specification was written from
+│   ├── V3Refuted.lean        why version 3 cannot be used, proved
+│   └── differences.md        specification, repository and paper compared (in Hungarian)
 ├── .github/workflows/        CI: build and full machine verification on every push
 ├── game/game-core.json     the finite data of the game, printed by `lake exe gamecore`
 ├── GameCoreMain.lean         the printing program

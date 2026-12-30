@@ -25,3 +25,10 @@ name = "Describability"
 [[lean_exe]]
 name = "gamecore"
 root = "GameCoreMain"
+
+# The independently written specification and what is proved about it. Not a default target:
+# `Challenge.lean` contains `sorry` on purpose. Build with `lake build V3Refuted`.
+[[lean_lib]]
+name = "Specification"
+srcDir = "verification"
+roots = ["Challenge", "V3Refuted"]

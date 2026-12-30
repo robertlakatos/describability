@@ -537,6 +537,7 @@ formalizálva:
 | Axióma-audit a lefordított környezet mind a 4909 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
 | Kernel-újrajátszás (`leanchecker`), mind a 63 modul | hibátlan |
 | Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 41 859 deklaráció | hibátlan |
+| A független specifikáció 3. változata: 13 tétel a helyőrzőiről (`V3Refuted.lean`) | hibátlan; a cikkről semmit nem tanúsít |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -568,6 +569,22 @@ eloszlásból kell sorsolni. Ez és a talált pontatlan mondatok, nagyobbrészt 
 összefoglalókban, a `REPORT.md`-ben vannak felsorolva (tizenkilencedik kör). A C.1. és a C.3. pont mind a 155
 tételnevét fordítóval, a teljes nevén ellenőriztük.
 
+**Melyik modell mit csinált.**
+
+| Munka | Eszköz és modell | Forrás |
+| --- | --- | --- |
+| a cikk szövege, a feladatleírások | Claude, Claude Opus 5.6 | a szerző közlése |
+| a Lean-kód | Claude Code, automatikus modellválasztással: 2026. december 22-én Claude Opus 5.5, december 27. és 30. között Claude Opus 5.6 | a munkamenet naplója |
+| az előzmények keresése | Gemini Deep Research, Gemini Helium modell, magas gondolkodási szint | a szerző közlése |
+| a független specifikáció 3. változata (`Challenge.lean`, `ambiguities.md`) | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
+
+**Független specifikáció: tanúsítvány még nincs.** A cél géppel ellenőrzött kapcsolat e tárhely és egy, a
+tárhely ismerete nélkül írt specifikáció között. A 3. változat (`verification/Challenge.lean`) lefordul, de a
+tesztelhetőségi fogalmai helyőrzők, a definíciójuk `True`, és a 25 állításából 18 is csak ennyi: `True`. Ezért
+nincs híd a kettő között, nincs bizonyítás a specifikációra, és a Comparator semmit sem tanúsított. Az okokat a
+`verification/V3Refuted.lean` bizonyítja, a `verification/differences.md` sorolja fel. A specifikáció és a cikk
+egyezését a szerző még nem vizsgálta.
+
 Ezeket az átnézéseket és összevetéseket mind MI végezte. A bizonyításokat és a Lean-állítások hűségét
 ember nem ellenőrizte.
 
@@ -583,7 +600,7 @@ git clone https://github.com/robertlakatos/describability.git
 cd describability
 lake exe cache get          # a Mathlib előfordított változata (forrásból fordítás helyett)
 lake build                  # a projekt fordítása, a #print axioms kimenetekkel
-./verification/verify.sh   # a teljes gépi ellenőrzés (6 lépés)
+./verification/verify.sh   # a teljes gépi ellenőrzés (7 lépés)
 ```
 
 Egy fájl önálló ellenőrzése: `lake env lean Describability/Hyp1.lean`.
@@ -649,7 +666,11 @@ describability/
 │   ├── verify.sh          a teljes gépi ellenőrzés
 │   ├── game-core.sh       a game/game-core.json összevetése a program kimenetével
 │   ├── AxiomAudit.lean       axióma-audit minden deklarációra
-│   └── Names.lean            névlista a független kernel exportjához
+│   ├── Names.lean            névlista a független kernel exportjához
+│   ├── Challenge.lean, ambiguities.md   függetlenül írt specifikáció, 3. változat (szándékosan tartalmaz `sorry`-t)
+│   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
+│   ├── V3Refuted.lean        miért nem használható a 3. változat, bizonyítva
+│   └── differences.md        a specifikáció, a tárhely és a cikk összevetése
 ├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
 ├── game/game-core.json     a játék véges adatai, a `lake exe gamecore` kimenete
 ├── GameCoreMain.lean         a kiíró program
