@@ -19,7 +19,16 @@ jobs:
       # Full machine verification: clean rebuild, theorem / #print axioms counts, forbidden
       # keywords, axiom audit, kernel replay (steps not available in the toolchain are skipped).
       - name: Machine verification
-        run: ./verification/verify.sh
+        run: SPEC_CHECK=0 ./verification/verify.sh
+      # The independently written specification: Comparator with nanoda, vacuity check, negative
+      # tests. Comparator builds the solution in a bubblewrap sandbox.
+      - name: Install bubblewrap
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Independent specification
+        run: ./verification/spec-check.sh
       # The stored data of the game must be what the Lean definitions print (all but the commit field).
       - name: Game data
         run: ./verification/game-core.sh

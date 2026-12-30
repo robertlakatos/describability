@@ -26,9 +26,13 @@ name = "Describability"
 name = "gamecore"
 root = "GameCoreMain"
 
-# The independently written specification and what is proved about it. Not a default target:
-# `Challenge.lean` contains `sorry` on purpose. Build with `lake build V3Refuted`.
+# The independently written specification, the bridge to the repository and the proofs. Not a
+# default target: `Challenge.lean` and `negative/` contain `sorry` on purpose. Checked by
+# `verification/spec-check.sh`.
 [[lean_lib]]
 name = "Specification"
 srcDir = "verification"
-roots = ["Challenge", "V3Refuted"]
+roots = ["Challenge", "Bridge", "Solution", "NonVacuity", "NegativeLemmas", "HypothesesSatisfiable", "SpecLintCore", "SpecLint"]
+globs = ["Challenge", "Bridge", "Solution", "NonVacuity", "NegativeLemmas", "HypothesesSatisfiable", "SpecLintCore", "SpecLint", "negative.+"]
+# The lines of the specification are not ours to wrap, and its statements not ours to trim.
+leanOptions = { weak.linter.style.longLine = false, weak.linter.unusedDecidableInType = false, weak.linter.unusedFintypeInType = false, weak.linter.unusedVariables = false }

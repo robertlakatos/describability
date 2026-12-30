@@ -534,7 +534,7 @@ the definitional choices with the textbook form (without an oracle). Not formali
 - above every theorem a comment states its counterpart in the paper and the deviation;
 - no statement is weakened silently.
 
-**Machine verification** (`verification/verify.sh`, a single command, about 5 minutes):
+**Machine verification** (`verification/verify.sh`, a single command, about 8 minutes):
 
 | Step | Result |
 | --- | --- |
@@ -544,7 +544,9 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Axiom audit on all 4909 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
 | Kernel replay (`leanchecker`), all 63 modules | no errors |
 | Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 859 declarations | no errors |
-| Version 3 of the independent specification: 13 theorems about its placeholders (`V3Refuted.lean`) | no errors; this certifies nothing about the paper |
+| Independent specification (`spec-check.sh`): Comparator with `nanoda` on its 16 statements | accepted |
+| The same: deliberately wrong variants of these statements | all 25 rejected by Comparator, and all 25 proved false |
+| The same: vacuity check of its 41 definitions and 16 statements | no findings |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -583,15 +585,25 @@ names.
 | text of the paper, task descriptions | Claude, Claude Opus 5.6 | the author |
 | Lean code | Claude Code, automatic model choice: Claude Opus 5.5 on 22 December 2026, Claude Opus 5.6 from 27 to 30 December 2026 | session log |
 | search for prior work | Gemini Deep Research, model Gemini Helium, high thinking level | the author |
-| independent specification, version 3 (`Challenge.lean`, `ambiguities.md`) | Gemini 3.1 Pro in Google Colab, with a Lean compiler | the author |
+| independent specification, version 2 (`Challenge.lean`, `ambiguities.md`) | GPT-6, without a Lean compiler and without knowledge of this repository | `ambiguities.md` |
+| the two technical additions that make version 2 compile | Claude Code, Claude Opus 5.6 | session log |
+| bridges, solution, negative tests, comparison | Claude Code, Claude Opus 5.6 | session log |
+| back-translation of the specification into English (`review.json`) | a separate session of Claude Opus 5.6 that saw only the Lean text | session log |
+| rejected version 3 of the specification (`history/`) | Gemini 3.1 Pro in Google Colab, with a Lean compiler | the author |
 
-**Independent specification: no certificate yet.** The aim is a machine-checked link between this repository
-and a specification written without knowledge of it. Version 3 (`verification/Challenge.lean`) compiles, but
-its concepts of testing are placeholders defined as `True`, and 18 of its 25 statements are just `True`. There
-is therefore no bridge between the two and no proof of the specification, and Comparator was not used to
-certify anything. The reasons are proved in `verification/V3Refuted.lean` and listed in
-`verification/differences.md` (in Hungarian). The author has not yet examined whether the specification agrees
-with the paper.
+**Independent specification.** GPT-6 wrote a Lean specification of nine statements of the paper (Theorems 2, 9,
+14, 19(a), 19(b), 21(a), 22(a), 22(b) and Corollary 10), in 16 Lean statements, from the text of the paper's
+appendices and without seeing this repository. It had no compiler, so Claude Code added one `open` line and one
+type class instance; no definition and no statement was changed. `Bridge.lean` proves that the definitions of the
+specification are equivalent to those of the repository, `Solution.lean` derives the 16 statements from the
+theorems of the repository, and Lean Comparator accepts the result with the Lean kernel and `nanoda`. In one
+place the two models differ: a GHZ device sees only its own earlier questions in the specification, and all
+earlier questions in the repository; the theorem of the repository is the more general one
+(`verification/differences.md`, in Hungarian). An earlier version of the specification failed because its
+definitions were empty, and the check caught it.
+
+This certifies that the repository proves what the specification says. It does not certify that the
+specification says the same as the paper. The author has not yet examined that agreement.
 
 All these reviews and comparisons were done by AI. No human has checked the proofs or the fidelity of
 the Lean statements.
@@ -609,6 +621,7 @@ cd describability
 lake exe cache get          # precompiled Mathlib (instead of building from source)
 lake build                  # build the project, with the #print axioms outputs
 ./verification/verify.sh   # the full machine verification (7 steps)
+./verification/spec-check.sh   # only the independent specification (step 7, about 2 minutes)
 ```
 
 Checking a single file on its own: `lake env lean Describability/Hyp1.lean`.
@@ -675,10 +688,17 @@ describability/
 │   ├── game-core.sh       compares game/game-core.json with the program's output
 │   ├── AxiomAudit.lean       axiom audit for every declaration
 │   ├── Names.lean            name list for the independent kernel's export
-│   ├── Challenge.lean, ambiguities.md   independently written specification, version 3 (contains `sorry` on purpose)
+│   ├── spec-check.sh      the check of the independent specification
+│   ├── Challenge.lean, ambiguities.md   independently written specification (contains `sorry` on purpose)
 │   ├── blind-spec-input.md   the text the specification was written from
-│   ├── V3Refuted.lean        why version 3 cannot be used, proved
-│   └── differences.md        specification, repository and paper compared (in Hungarian)
+│   ├── Bridge.lean           the definitions of the specification and of the repository are equivalent
+│   ├── Solution.lean, comparator.json   the specified statements proved; the settings of Comparator
+│   ├── NonVacuity.lean, HypothesesSatisfiable.lean   examples: no notion is empty, no hypotheses contradict
+│   ├── SpecLintCore.lean, SpecLint.lean, lint-control.lean   automatic vacuity check, with a control file
+│   ├── negative/, NegativeLemmas.lean   25 deliberately wrong variants, each proved false
+│   ├── differences.md        specification, repository and paper compared (in Hungarian)
+│   ├── review.json           every specified statement with its definitions and a back-translation
+│   └── history/              the rejected version 3 of the specification; not checked any more
 ├── .github/workflows/        CI: build and full machine verification on every push
 ├── game/game-core.json     the finite data of the game, printed by `lake exe gamecore`
 ├── GameCoreMain.lean         the printing program

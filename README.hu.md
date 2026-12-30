@@ -527,7 +527,7 @@ formalizálva:
 - minden tétel fölött komment mondja meg a cikkbeli megfelelőt és az eltérést;
 - egyetlen állítás sincs szó nélkül gyengítve.
 
-**Gépi ellenőrzés** (`verification/verify.sh`, egy paranccsal, kb. 5 perc):
+**Gépi ellenőrzés** (`verification/verify.sh`, egy paranccsal, kb. 8 perc):
 
 | Lépés | Eredmény |
 | --- | --- |
@@ -537,7 +537,9 @@ formalizálva:
 | Axióma-audit a lefordított környezet mind a 4909 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
 | Kernel-újrajátszás (`leanchecker`), mind a 63 modul | hibátlan |
 | Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 41 859 deklaráció | hibátlan |
-| A független specifikáció 3. változata: 13 tétel a helyőrzőiről (`V3Refuted.lean`) | hibátlan; a cikkről semmit nem tanúsít |
+| Független specifikáció (`spec-check.sh`): Comparator és `nanoda` a 16 állításán | elfogadva |
+| Ugyanott: az állítások szándékosan elrontott változatai | a Comparator mind a 25-öt elutasítja, és mind a 25 bizonyítottan hamis |
+| Ugyanott: a 41 definíció és a 16 állítás ürességvizsgálata | nincs lelet |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -576,14 +578,24 @@ tételnevét fordítóval, a teljes nevén ellenőriztük.
 | a cikk szövege, a feladatleírások | Claude, Claude Opus 5.6 | a szerző közlése |
 | a Lean-kód | Claude Code, automatikus modellválasztással: 2026. december 22-én Claude Opus 5.5, december 27. és 30. között Claude Opus 5.6 | a munkamenet naplója |
 | az előzmények keresése | Gemini Deep Research, Gemini Helium modell, magas gondolkodási szint | a szerző közlése |
-| a független specifikáció 3. változata (`Challenge.lean`, `ambiguities.md`) | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
+| a független specifikáció 2. változata (`Challenge.lean`, `ambiguities.md`) | GPT-6, Lean-fordító és a tárhely ismerete nélkül | `ambiguities.md` |
+| a két technikai kiegészítés, amellyel a 2. változat lefordul | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
+| hidak, megoldás, ellenpróbák, összevetés | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
+| a specifikáció visszafordítása angolra (`review.json`) | a Claude Opus 5.6 külön munkamenete, amely csak a Lean-szöveget látta | a munkamenet naplója |
+| a specifikáció elvetett 3. változata (`history/`) | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
 
-**Független specifikáció: tanúsítvány még nincs.** A cél géppel ellenőrzött kapcsolat e tárhely és egy, a
-tárhely ismerete nélkül írt specifikáció között. A 3. változat (`verification/Challenge.lean`) lefordul, de a
-tesztelhetőségi fogalmai helyőrzők, a definíciójuk `True`, és a 25 állításából 18 is csak ennyi: `True`. Ezért
-nincs híd a kettő között, nincs bizonyítás a specifikációra, és a Comparator semmit sem tanúsított. Az okokat a
-`verification/V3Refuted.lean` bizonyítja, a `verification/differences.md` sorolja fel. A specifikáció és a cikk
-egyezését a szerző még nem vizsgálta.
+**Független specifikáció.** A GPT-6 a cikk függelékeinek szövegéből, a tárhely ismerete nélkül Lean-specifikációt
+írt a cikk kilenc állításáról (2., 9., 14., 19(a), 19(b), 21(a), 22(a), 22(b) tétel és 10. következmény), 16
+Lean-állításban. Fordítója nem volt, ezért a Claude Code egy `open` sort és egy típusosztály-példányt adott hozzá;
+egyetlen definíció és állítás sem változott. A `Bridge.lean` bizonyítja, hogy a specifikáció és a tárhely definíciói
+egyenértékűek, a `Solution.lean` a tárhely tételeiből levezeti a 16 állítást, és a Lean Comparator a Lean kerneljével
+és a `nanoda`-val is elfogadja az eredményt. Egy helyen a két modell eltér: a GHZ-eszköz a specifikációban csak a saját
+korábbi kérdéseit látja, a tárhelyen az összes korábbi kérdést; a tárhely tétele az általánosabb
+(`verification/differences.md`). A specifikáció egy korábbi változata azért bukott meg, mert üresek voltak a
+definíciói, és ezt az ellenőrzés kiszűrte.
+
+Ez azt tanúsítja, hogy a tárhely bizonyítja, amit a specifikáció mond. Azt nem tanúsítja, hogy a specifikáció ugyanazt
+mondja, mint a cikk. Ezt az egyezést a szerző még nem vizsgálta.
 
 Ezeket az átnézéseket és összevetéseket mind MI végezte. A bizonyításokat és a Lean-állítások hűségét
 ember nem ellenőrizte.
@@ -601,6 +613,7 @@ cd describability
 lake exe cache get          # a Mathlib előfordított változata (forrásból fordítás helyett)
 lake build                  # a projekt fordítása, a #print axioms kimenetekkel
 ./verification/verify.sh   # a teljes gépi ellenőrzés (7 lépés)
+./verification/spec-check.sh   # csak a független specifikáció (a 7. lépés, kb. 2 perc)
 ```
 
 Egy fájl önálló ellenőrzése: `lake env lean Describability/Hyp1.lean`.
@@ -667,10 +680,17 @@ describability/
 │   ├── game-core.sh       a game/game-core.json összevetése a program kimenetével
 │   ├── AxiomAudit.lean       axióma-audit minden deklarációra
 │   ├── Names.lean            névlista a független kernel exportjához
-│   ├── Challenge.lean, ambiguities.md   függetlenül írt specifikáció, 3. változat (szándékosan tartalmaz `sorry`-t)
+│   ├── spec-check.sh      a független specifikáció ellenőrzése
+│   ├── Challenge.lean, ambiguities.md   függetlenül írt specifikáció (szándékosan tartalmaz `sorry`-t)
 │   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
-│   ├── V3Refuted.lean        miért nem használható a 3. változat, bizonyítva
-│   └── differences.md        a specifikáció, a tárhely és a cikk összevetése
+│   ├── Bridge.lean           a specifikáció és a tárhely definíciói egyenértékűek
+│   ├── Solution.lean, comparator.json   a specifikált állítások bizonyítva; a Comparator beállításai
+│   ├── NonVacuity.lean, HypothesesSatisfiable.lean   példák: egy fogalom sem üres, a feltételek nem ellentmondásosak
+│   ├── SpecLintCore.lean, SpecLint.lean, lint-control.lean   automatikus ürességvizsgálat, kontrollfájllal
+│   ├── negative/, NegativeLemmas.lean   25 szándékosan elrontott változat, mindegyik cáfolva
+│   ├── differences.md        a specifikáció, a tárhely és a cikk összevetése
+│   ├── review.json           minden specifikált állítás a definícióival és visszafordítással (angolul)
+│   └── history/              a specifikáció elvetett 3. változata; már nem ellenőrizzük
 ├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
 ├── game/game-core.json     a játék véges adatai, a `lake exe gamecore` kimenete
 ├── GameCoreMain.lean         a kiíró program

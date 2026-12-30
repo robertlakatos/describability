@@ -1,0 +1,553 @@
+{
+  "specification": "Challenge.lean",
+  "sha256": "7f47ca36f8c6fa00fcbc7240b5944d23012eb4cbbe5700a2cd0199c6c23b1187",
+  "about": [
+    "statement: copied from Challenge.lean, without the proof",
+    "definitions: every definition of Challenge.lean the statement depends on, directly or through other definitions; their text is under definition_texts",
+    "mathlib: the notions of Mathlib the statement and these definitions use (instances and lemmas left out); notions of the core library, such as List and Nat, are not listed",
+    "bridges, repository_theorems: what the proof in Solution.lean uses directly",
+    "back_translation: written by a separate session of Claude Opus 5.6 that was given only the Lean text without the comments, and so without the quoted sentences of the paper; it was given neither the paper nor the repository. The project instructions and a git status listing were in its context automatically; it reports that it did not use them. This is not a review by a person."
+  ],
+  "theorems": [
+    {
+      "paper": "Theorem 2 (B.2)",
+      "spec_name": "spec_2",
+      "statement": "theorem spec_2 :\n    ¬ ∃ M : Method, VerifiesInLimit M {ω : Behaviour | ω ∉ K}",
+      "definitions": [
+        "Behaviour",
+        "boolPrefix",
+        "Method",
+        "EventuallySaysYes",
+        "VerifiesInLimit",
+        "K"
+      ],
+      "mathlib": [
+        "Computable",
+        "Set",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_verifiesInLimit_iff"
+      ],
+      "repository_theorems": [
+        "Describability.CantorSpace.thm2"
+      ],
+      "back_translation": "Consider infinite binary sequences ω : ℕ → {true, false}, and let a method be any function M, computable or not, from finite binary strings to {yes, no}. Say that M verifies a set H of sequences in the limit if, for every sequence ω, ω belongs to H exactly when there is an N such that M says yes on the initial segment (ω(0), ..., ω(n-1)) for all n ≥ N. The theorem says that no method whatsoever verifies in the limit the set of all non-computable binary sequences.",
+      "back_translation_notes": "The quantifier ranges over arbitrary methods, not only computable ones, so this is a topological statement (the set of non-computable sequences is not a countable union of closed sets) and is stronger than the corresponding statement for computable methods. For a sequence outside the set the method only has to say no infinitely often; it need not converge to no."
+    },
+    {
+      "paper": "Theorem 9 (B.9)",
+      "spec_name": "spec_9",
+      "statement": "theorem spec_9 (H : Set Behaviour)\n    (hne : H.Nonempty)\n    (hexcludes : ∀ ω, ω ∈ H → ¬ Computable ω)\n    (htestable : EffectivelyVerifiableInLimit H ∨\n      EffectivelyRefutableWithCertainty H) :\n    Cardinal.continuum ≤ Cardinal.mk H",
+      "definitions": [
+        "Behaviour",
+        "boolPrefix",
+        "Method",
+        "EventuallySaysYes",
+        "VerifiesInLimit",
+        "VerifiesWithCertainty",
+        "EffectivelyVerifiableInLimit",
+        "EffectivelyRefutableWithCertainty"
+      ],
+      "mathlib": [
+        "Cardinal",
+        "Cardinal.continuum",
+        "Cardinal.mk",
+        "Computable",
+        "Set",
+        "Set.Elem",
+        "Set.Nonempty",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_effectivelyRefutableWithCertainty_iff",
+        "Bridge.spec_effectivelyVerifiableInLimit_iff",
+        "Bridge.spec_excludes_iff"
+      ],
+      "repository_theorems": [
+        "Describability.CantorSpace.thm9_limit",
+        "Describability.CantorSpace.thm9_refutable"
+      ],
+      "back_translation": "Let H be a non-empty set of infinite binary sequences, none of whose members is computable. Suppose that at least one of the following holds. (i) There is a computable function M from finite binary strings to {yes, no} such that, for every sequence ω, ω is in H if and only if M says yes on all sufficiently long initial segments of ω. (ii) There is a computable M such that, for every ω, ω is not in H if and only if M says yes on at least one initial segment of ω (the empty one included). Then H has cardinality at least that of the continuum.",
+      "back_translation_notes": "Alternative (ii) is redundant: a set refutable in this sense is also verifiable in the limit by a computable method (say yes until a refutation has appeared), so (ii) implies (i). The conclusion is stated as 'at least continuum'; equality is then automatic, because there are only continuum many binary sequences. 'Computable' applies to the method M and to the members of H, not to H itself."
+    },
+    {
+      "paper": "Corollary 10, first sentence (B.10)",
+      "spec_name": "spec_10",
+      "statement": "theorem spec_10 (H : Set Behaviour)\n    (hne : H.Nonempty)\n    (hexcludes : ∀ ω, ω ∈ H → ¬ Computable ω)\n    (hsmall : Cardinal.mk H < Cardinal.continuum) :\n    ¬ EffectivelyVerifiableInLimit H ∧\n      ¬ EffectivelyRefutableWithCertainty H",
+      "definitions": [
+        "Behaviour",
+        "boolPrefix",
+        "Method",
+        "EventuallySaysYes",
+        "VerifiesInLimit",
+        "VerifiesWithCertainty",
+        "EffectivelyVerifiableInLimit",
+        "EffectivelyRefutableWithCertainty"
+      ],
+      "mathlib": [
+        "Cardinal",
+        "Cardinal.continuum",
+        "Cardinal.mk",
+        "Computable",
+        "Set",
+        "Set.Elem",
+        "Set.Nonempty",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_effectivelyRefutableWithCertainty_iff",
+        "Bridge.spec_effectivelyVerifiableInLimit_iff",
+        "Bridge.spec_excludes_iff"
+      ],
+      "repository_theorems": [
+        "Describability.CantorSpace.cor10"
+      ],
+      "back_translation": "Let H be a non-empty set of infinite binary sequences, none of whose members is computable, and suppose that the cardinality of H is strictly less than the continuum. Then both of the following hold. There is no computable yes/no function M on finite binary strings such that, for every sequence ω, ω is in H exactly when M says yes on all sufficiently long initial segments of ω. There is also no computable M such that, for every ω, ω is not in H exactly when M says yes on at least one initial segment of ω.",
+      "back_translation_notes": "This is just the contrapositive of spec_9, with the same hypotheses rearranged, so it has no independent content. The second conjunct follows from the first. Only computable methods are excluded; nothing is said about non-computable ones."
+    },
+    {
+      "paper": "Corollary 10, second sentence (B.10)",
+      "spec_name": "spec_10_KK",
+      "statement": "theorem spec_10_KK (f : ℕ → Bool) (hf : ¬ Computable f) :\n    ¬ EffectivelyVerifiableInLimit (KK f)",
+      "definitions": [
+        "Behaviour",
+        "boolPrefix",
+        "Method",
+        "EventuallySaysYes",
+        "VerifiesInLimit",
+        "EffectivelyVerifiableInLimit",
+        "KK"
+      ],
+      "mathlib": [
+        "Computable",
+        "Set",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_KK_eq",
+        "Bridge.spec_effectivelyVerifiableInLimit_iff"
+      ],
+      "repository_theorems": [
+        "Describability.CantorSpace.cor10_singleton"
+      ],
+      "back_translation": "Let f be a non-computable infinite binary sequence. Let H be the set of binary sequences ω with ω(n) = f(n) for all n, that is, the one-element set {f}. Then there is no computable function M from finite binary strings to {yes, no} such that, for every binary sequence ω, ω equals f if and only if M says yes on all sufficiently long initial segments of ω.",
+      "back_translation_notes": "The set is simply the singleton {f}, written as a pointwise condition. This is the special case of spec_10 for a singleton, but only the 'verifiable in the limit' half is stated; the 'refutable with certainty' half, which also holds, is omitted. f is an arbitrary non-computable sequence: no particular one, such as the halting problem, is singled out, although the name might suggest one."
+    },
+    {
+      "paper": "Theorem 14, the consequence after (b) (B.14)",
+      "spec_name": "spec_14",
+      "statement": "theorem spec_14 (f : ℕ → ℕ) :\n    HasEffectivelyRefutableWitnessFormat f ↔ Hyperarithmetical f",
+      "definitions": [
+        "NatBehaviour",
+        "natPrefix",
+        "TuringFunctional",
+        "IsWitnessFormat",
+        "NatMethod",
+        "EffectivelyRefutableNatWithCertainty",
+        "Sigma11Definable",
+        "Delta11Definable",
+        "Hyperarithmetical",
+        "HasEffectivelyRefutableWitnessFormat"
+      ],
+      "mathlib": [
+        "Compl.compl",
+        "Computable",
+        "Primcodable",
+        "Set",
+        "Set.Nonempty",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_hasFormat_iff",
+        "Bridge.spec_hyperarithmetical_iff"
+      ],
+      "repository_theorems": [
+        "Describability.thm14_iff"
+      ],
+      "back_translation": "Let f : ℕ → ℕ be any total function. The theorem states that conditions (A) and (B) are equivalent. (A) There are a non-empty set H of infinite sequences of natural numbers and a total computable map Φ, taking a finite sequence of naturals and an input n to either a natural number or 'undefined', such that: once Φ gives a value on (s, n) it gives the same value on (t, n) for every extension t of s; for every y in H and every n, Φ gives the value f(n) on some initial segment of y with input n; and there is a computable yes/no function M on finite sequences of naturals such that, for every y, y is not in H if and only if M says yes on some initial segment of y. In other words, a single procedure computes f from every member of some non-empty effectively closed subset of Baire space. (B) The graph {(n, m) : f(n) = m} and its complement in ℕ × ℕ are both Σ¹₁, where a set A is called Σ¹₁ if there is a computable predicate T such that a is in A exactly when some x : ℕ → ℕ satisfies T(a, (x(0), ..., x(n-1))) for all n.",
+      "back_translation_notes": "'Hyperarithmetical' is here defined as 'the graph is lightface Δ¹₁', not through the hyperarithmetical hierarchy or ordinal notations. The requirement that the complement of the graph is Σ¹₁ is redundant, because f is total: (n, m) is outside the graph exactly when (n, m') is in it for some m' ≠ m. The procedure Φ is uniform, the same for all members of H; the length of initial segment needed may depend on y and n. The set H lives in ℕ^ℕ, not in the space of binary sequences used in the earlier statements. Non-emptiness of H is required and is essential."
+    },
+    {
+      "paper": "Theorem 19(a), first sentence (B.19)",
+      "spec_name": "spec_19a",
+      "statement": "theorem spec_19a {d : ℕ} {Q A Question : Type}\n    [Fintype Q] [DecidableEq Q] [Primcodable Q]\n    [Fintype A] [DecidableEq A] [Primcodable A]\n    [Fintype Question] [DecidableEq Question] [Primcodable Question]\n    (hdevices : d = 2 ∨ d = 3)\n    (G : Game d Q A Question)\n    (heveryTableLoses : ∀ t, ∃ q, G t q = false)\n    (z : ℕ → Question) (M : LocalModel d Q A Question)\n    (hunguessable : Unguessable z) (hwins : WinsEveryRound G z M) :\n    ¬ Computable M",
+      "definitions": [
+        "primcodableFinArrow",
+        "AnswerTable",
+        "Game",
+        "LocalModel",
+        "questionHistory",
+        "Unguessable",
+        "WinsEveryRound"
+      ],
+      "mathlib": [
+        "Computable",
+        "Equiv.arrowCongr",
+        "Fintype",
+        "Fintype.card",
+        "Fintype.equivFin",
+        "Primcodable",
+        "Primcodable.ofEquiv"
+      ],
+      "bridges": [
+        "Bridge.spec_everyTableLoses_iff",
+        "Bridge.spec_unguessable_iff",
+        "Bridge.spec_winsEveryRound_iff"
+      ],
+      "repository_theorems": [
+        "Describability.Bell.certifies_nonmachine"
+      ],
+      "back_translation": "Let Q, A and X be finite types with fixed codings, let d be 2 or 3, and call a family t of d functions Q → A an answer table. Let G be an arbitrary function that assigns to each answer table and each x in X the value win or lose, and assume that every answer table loses on at least one x. Let z be an infinite sequence of elements of X such that every computable function g from finite sequences over X to X satisfies g(z(0), ..., z(n-1)) = z(n) for at least one n. Let M be a map from finite sequences over X to answer tables such that, for every n, the table M(z(0), ..., z(n-1)) wins on z(n). Then M is not computable.",
+      "back_translation_notes": "The hypothesis named 'Unguessable' does not say that z cannot be predicted: it says that every total computable predictor is correct at least once, i.e. that no computable function is wrong at every round. If X has only one element, every z satisfies it. The hypothesis d = 2 or d = 3 looks unnecessary; the argument does not depend on d. 'Locality' appears only in the form of the table (the answer of component i is a function of i and one element of Q). The table is chosen from the full history of the joint questions, there is no link between X and the individual questions in Q, and G may depend on the whole table in any way. 'Computable' in the conclusion applies to the single map from histories to whole tables. The word 'model' or 'device' in the names adds nothing to this."
+    },
+    {
+      "paper": "Appendix A.7, last sentence on the games, and the parenthesis in Theorem 19(b), for CHSH",
+      "spec_name": "chsh_game_conditions",
+      "statement": "theorem chsh_game_conditions :\n    (∀ t : AnswerTable 2 Bool Bool, ∃ q, chshGame t q = false) ∧\n    (∀ q, ∃ t : AnswerTable 2 Bool Bool,\n      ∀ q', q' ≠ q → chshGame t q' = true)",
+      "definitions": [
+        "AnswerTable",
+        "boolXor",
+        "chshGame"
+      ],
+      "mathlib": [],
+      "bridges": [
+        "Bridge.spec_chshGame_eq"
+      ],
+      "repository_theorems": [
+        "Describability.Bell.chsh_critical",
+        "Describability.Bell.chsh_noPerfect"
+      ],
+      "back_translation": "Consider pairs t = (t₀, t₁) of functions {0,1} → {0,1}, and say that t wins on a pair of bits (x, y) if t₀(x) XOR t₁(y) = x AND y. The theorem has two parts. First, every such pair t fails to win on at least one (x, y). Second, for each of the four pairs of bits there is a t that wins on all the other three pairs.",
+      "back_translation_notes": "A finite statement that can be checked by going through 16 tables and 4 questions. The second part does not say explicitly that t loses on the excluded pair, but this follows from the first part."
+    },
+    {
+      "paper": "Appendix A.7, last sentence on the games, and the parenthesis in Theorem 19(b), for GHZ",
+      "spec_name": "ghz_game_conditions",
+      "statement": "theorem ghz_game_conditions :\n    (∀ t : AnswerTable 3 Bool Bool, ∃ q, ghzGame t q = false) ∧\n    (∀ q, ∃ t : AnswerTable 3 Bool Bool,\n      ∀ q', q' ≠ q → ghzGame t q' = true)",
+      "definitions": [
+        "AnswerTable",
+        "boolXor",
+        "ghzGame"
+      ],
+      "mathlib": [],
+      "bridges": [
+        "Bridge.spec_ghzGame_eq"
+      ],
+      "repository_theorems": [
+        "Describability.Bell.ghz_critical",
+        "Describability.Bell.ghz_noPerfect"
+      ],
+      "back_translation": "Consider triples t = (t₀, t₁, t₂) of functions {0,1} → {0,1}, and say that t wins on a pair of bits (x, y) if t₀(x) XOR t₁(y) XOR t₂(x XOR y) = x OR y. The theorem has two parts. First, every such triple t fails to win on at least one (x, y). Second, for each of the four pairs of bits there is a t that wins on all the other three pairs.",
+      "back_translation_notes": "A finite statement that can be checked by going through 64 tables and 4 questions. The three questions are parametrised by two bits, the third question being the XOR of the first two, so only the four triples of even parity occur. That t loses on the excluded pair is not stated but follows from the first part."
+    },
+    {
+      "paper": "Theorem 19(a), second sentence (B.19)",
+      "spec_name": "spec_19a_GHZ",
+      "statement": "theorem spec_19a_GHZ (z : ℕ → Bool × Bool) (D : GHZDevices)\n    (hunguessable : Unguessable z) (hwins : GHZDevicesWinEveryRound D z) :\n    ¬ ∀ i : Fin 3, Computable (D i)",
+      "definitions": [
+        "primcodableFinArrow",
+        "QuestionProfile",
+        "questionHistory",
+        "Unguessable",
+        "GHZDevice",
+        "GHZDevices",
+        "boolXor",
+        "ghzQuestionProfile",
+        "ghzDeviceHistory",
+        "GHZDevicesWinEveryRound"
+      ],
+      "mathlib": [
+        "Computable",
+        "Equiv.arrowCongr",
+        "Fintype",
+        "Fintype.card",
+        "Fintype.equivFin",
+        "Primcodable",
+        "Primcodable.ofEquiv"
+      ],
+      "bridges": [
+        "Bridge.computable_ghzDevice",
+        "Bridge.spec_ghzDevicesWin_iff",
+        "Bridge.spec_unguessable_iff"
+      ],
+      "repository_theorems": [
+        "Describability.Bell.ghz_certifies"
+      ],
+      "back_translation": "Let z be an infinite sequence of pairs of bits z(n) = (x_n, y_n) such that every computable function g from finite sequences of pairs of bits to pairs of bits satisfies g(z(0), ..., z(n-1)) = z(n) for at least one n. In round n three devices receive the bits x_n, y_n and x_n XOR y_n respectively. Each device D_i is a function that takes the list of the bits that this device itself received in the earlier rounds, together with its current bit, and returns a bit. Suppose that in every round n the XOR of the three answers equals x_n OR y_n. Then the three devices are not all computable, that is, at least one of D₀, D₁, D₂ is a non-computable function.",
+      "back_translation_notes": "The conclusion is only that at least one device is non-computable; it does not say which, nor that all are. Unlike in spec_19a, each device here sees only its own past questions and not the joint history, so this is not literally an instance of spec_19a, though it follows from it by combining the three devices into one map. The hypothesis on z, named 'Unguessable', says that every computable predictor is right at least once, not merely that no computable predictor is always right."
+    },
+    {
+      "paper": "Theorem 19(b) (B.19)",
+      "spec_name": "spec_19b",
+      "statement": "theorem spec_19b {d : ℕ} {Q A Question : Type}\n    [Fintype Q] [DecidableEq Q] [Primcodable Q]\n    [Fintype A] [DecidableEq A] [Primcodable A]\n    [Fintype Question] [DecidableEq Question] [Primcodable Question]\n    (hdevices : d = 2 ∨ d = 3)\n    (G : Game d Q A Question)\n    (heveryTableLoses : ∀ t, ∃ q, G t q = false)\n    (honeQuestionCanBeSacrificed :\n      ∀ q, ∃ t, ∀ q', q' ≠ q → G t q' = true)\n    (z : ℕ → Question) :\n    (∃ M : LocalModel d Q A Question, Computable M ∧ WinsEveryRound G z M) ↔\n      ¬ Unguessable z",
+      "definitions": [
+        "primcodableFinArrow",
+        "AnswerTable",
+        "Game",
+        "LocalModel",
+        "questionHistory",
+        "Unguessable",
+        "WinsEveryRound"
+      ],
+      "mathlib": [
+        "Computable",
+        "Equiv.arrowCongr",
+        "Fintype",
+        "Fintype.card",
+        "Fintype.equivFin",
+        "Primcodable",
+        "Primcodable.ofEquiv"
+      ],
+      "bridges": [
+        "Bridge.spec_everyTableLoses_iff",
+        "Bridge.spec_oneQuestionSacrificed_iff",
+        "Bridge.spec_unguessable_iff",
+        "Bridge.spec_winsEveryRound_iff"
+      ],
+      "repository_theorems": [
+        "Describability.Bell.localMachine_iff"
+      ],
+      "back_translation": "Let Q, A and X be finite types with fixed codings, let d be 2 or 3, and call a family of d functions Q → A an answer table. Let G be an arbitrary function assigning win or lose to each pair of an answer table and an element of X. Assume that every table loses on at least one x in X, and that for every x in X there is a table that wins on all elements of X other than x. Let z be any infinite sequence of elements of X. Then the following are equivalent: (1) there is a computable map M from finite sequences over X to answer tables such that, for every n, the table M(z(0), ..., z(n-1)) wins on z(n); (2) there is a computable function g from finite sequences over X to X such that g(z(0), ..., z(n-1)) ≠ z(n) for every n.",
+      "back_translation_notes": "(2) is the unfolded negation of 'Unguessable z'. It means that a computable function can always name an element that is not the next one, which is much weaker than being able to predict z; the name suggests otherwise. The implication from (1) to (2) is spec_19a again and needs only the first assumption on G; the converse needs only the second. The hypothesis d = 2 or d = 3 looks unnecessary. As in spec_19a, the table may depend on the full history of joint questions, and no relation between X and Q is assumed."
+    },
+    {
+      "paper": "Theorem 19(b) for CHSH (B.19)",
+      "spec_name": "spec_19b_CHSH",
+      "statement": "theorem spec_19b_CHSH (z : ℕ → Bool × Bool) :\n    (∃ M : LocalModel 2 Bool Bool (Bool × Bool),\n      Computable M ∧ WinsEveryRound chshGame z M) ↔ ¬ Unguessable z",
+      "definitions": [
+        "primcodableFinArrow",
+        "AnswerTable",
+        "Game",
+        "LocalModel",
+        "questionHistory",
+        "Unguessable",
+        "WinsEveryRound",
+        "boolXor",
+        "chshGame"
+      ],
+      "mathlib": [
+        "Computable",
+        "Equiv.arrowCongr",
+        "Fintype",
+        "Fintype.card",
+        "Fintype.equivFin",
+        "Primcodable",
+        "Primcodable.ofEquiv"
+      ],
+      "bridges": [
+        "Bridge.exists_machine_table_iff",
+        "Bridge.spec_chshGame_eq",
+        "Bridge.spec_unguessable_iff"
+      ],
+      "repository_theorems": [
+        "Describability.Bell.chsh_iff"
+      ],
+      "back_translation": "Let z be any infinite sequence of pairs of bits, z(n) = (x_n, y_n). The following are equivalent. (1) There is a computable map M that takes each finite sequence of pairs of bits to a pair (t₀, t₁) of functions {0,1} → {0,1}, such that for every n the pair (t₀, t₁) = M(z(0), ..., z(n-1)) satisfies t₀(x_n) XOR t₁(y_n) = x_n AND y_n. (2) There is a computable function g from finite sequences of pairs of bits to pairs of bits such that g(z(0), ..., z(n-1)) ≠ z(n) for every n.",
+      "back_translation_notes": "This is spec_19b for a concrete game, with its two assumptions on the game supplied by chsh_game_conditions. Both component functions are chosen from the joint history of both questions, so between rounds the two sides share all the past questions; only the current question is local. (2) means that one can computably avoid z(n) at every round, not that z can be predicted."
+    },
+    {
+      "paper": "Theorem 19(b) for GHZ (B.19)",
+      "spec_name": "spec_19b_GHZ",
+      "statement": "theorem spec_19b_GHZ (z : ℕ → Bool × Bool) :\n    (∃ M : LocalModel 3 Bool Bool (Bool × Bool),\n      Computable M ∧ WinsEveryRound ghzGame z M) ↔ ¬ Unguessable z",
+      "definitions": [
+        "primcodableFinArrow",
+        "AnswerTable",
+        "Game",
+        "LocalModel",
+        "questionHistory",
+        "Unguessable",
+        "WinsEveryRound",
+        "boolXor",
+        "ghzGame"
+      ],
+      "mathlib": [
+        "Computable",
+        "Equiv.arrowCongr",
+        "Fintype",
+        "Fintype.card",
+        "Fintype.equivFin",
+        "Primcodable",
+        "Primcodable.ofEquiv"
+      ],
+      "bridges": [
+        "Bridge.exists_machine_table_iff",
+        "Bridge.spec_ghzGame_eq",
+        "Bridge.spec_unguessable_iff"
+      ],
+      "repository_theorems": [
+        "Describability.Bell.ghz_iff"
+      ],
+      "back_translation": "Let z be any infinite sequence of pairs of bits, z(n) = (x_n, y_n). The following are equivalent. (1) There is a computable map M that takes each finite sequence of pairs of bits to a triple (t₀, t₁, t₂) of functions {0,1} → {0,1}, such that for every n the triple (t₀, t₁, t₂) = M(z(0), ..., z(n-1)) satisfies t₀(x_n) XOR t₁(y_n) XOR t₂(x_n XOR y_n) = x_n OR y_n. (2) There is a computable function g from finite sequences of pairs of bits to pairs of bits such that g(z(0), ..., z(n-1)) ≠ z(n) for every n.",
+      "back_translation_notes": "This is spec_19b for a concrete game, with its two assumptions on the game supplied by ghz_game_conditions. The model differs from the one in spec_19a_GHZ: here all three component functions are chosen from the joint question history, whereas there each device sees only its own past questions. The equivalence is therefore not stated for devices with separate histories. (2) means that one can computably avoid z(n) at every round, not that z can be predicted."
+    },
+    {
+      "paper": "Appendix A.6, consequence of \"each of its questions and verdicts is an event\"",
+      "spec_name": "settledYesEvent_measurable",
+      "statement": "theorem settledYesEvent_measurable (J : RandomizedMethod) (ω : Behaviour) :\n    MeasurableSet (SettledYesEvent J ω)",
+      "definitions": [
+        "Behaviour",
+        "boolPrefix",
+        "RandomizedMethod",
+        "SettledYesEvent"
+      ],
+      "mathlib": [
+        "MeasurableSet",
+        "Set",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_settledYesEvent_eq",
+        "Bridge.spec_verdictEvent_iff"
+      ],
+      "repository_theorems": [
+        "Describability.RandomJudge.measurableSet_settles"
+      ],
+      "back_translation": "Let J consist of two families of functions indexed by finite binary strings s: a 'question' function r ↦ q_s(r) in ℕ and a 'verdict' function r ↦ v_s(r) in {yes, no}, both defined on infinite binary sequences r, and such that every set {r : q_s(r) = q} and every set {r : v_s(r) = b} is measurable (for the standard product σ-algebra). Then for every infinite binary sequence ω, the set of those r for which there is an N with v_s(r) = yes for s = (ω(0), ..., ω(n-1)) and all n ≥ N is measurable.",
+      "back_translation_notes": "A routine fact: the set is a countable union of countable intersections of sets assumed measurable. The question functions play no role. No measure and no computability is involved."
+    },
+    {
+      "paper": "Theorem 21(a) (B.21)",
+      "spec_name": "spec_21a",
+      "statement": "theorem spec_21a (μ : MeasureTheory.Measure Behaviour)\n    (hfair : IsFairCoinMeasure μ)\n    (J : RandomizedMethod) (H : Set Behaviour)\n    (a b : ℝ) (hab : a < b)\n    (hinside : ∀ ω, ω ∈ H → b ≤ ProbabilityOfYes μ J ω)\n    (houtside : ∀ ω, ω ∉ H → ProbabilityOfYes μ J ω ≤ a) :\n    (∃ M : Method, VerifiesInLimit M H) ∧\n      (ComputableRandomizedMethod J →\n        ∃ M : Method, Computable M ∧ VerifiesInLimit M H)",
+      "definitions": [
+        "Behaviour",
+        "boolPrefix",
+        "Method",
+        "EventuallySaysYes",
+        "VerifiesInLimit",
+        "RandomizedMethod",
+        "IsFairCoinMeasure",
+        "SettledYesEvent",
+        "ProbabilityOfYes",
+        "ComputableRandomizedMethod"
+      ],
+      "mathlib": [
+        "Computable",
+        "ENNReal",
+        "ENNReal.toReal",
+        "MeasurableSet",
+        "MeasureTheory.IsProbabilityMeasure",
+        "MeasureTheory.Measure",
+        "Real",
+        "Set",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_computableRandomizedMethod_iff",
+        "Bridge.spec_effectivelyVerifiableInLimit_iff",
+        "Bridge.spec_isFairCoinMeasure_iff",
+        "Bridge.spec_probabilityOfYes_eq",
+        "Bridge.spec_verdictEvent_iff",
+        "Bridge.spec_verifiableInLimit_iff"
+      ],
+      "repository_theorems": [
+        "Describability.RandomJudge.cutpoint_eff",
+        "Describability.RandomJudge.cutpoint_limitVerifiable",
+        "Describability.RandomJudge.exists_threshold"
+      ],
+      "back_translation": "Let μ be a probability measure on infinite binary sequences r such that, for every finite binary string s, the set of r beginning with s has measure 2 to the power minus the length of s (the fair coin measure). Let J be a randomised method: for each finite binary string s it has a natural-number-valued 'question' and a yes/no 'verdict', each a function of r with measurable level sets. For a binary sequence ω let P(ω) be the μ-probability of those r for which the verdict on (ω(0), ..., ω(n-1)) with random sequence r is yes for all sufficiently large n. Let H be a set of binary sequences and a < b real numbers with P(ω) ≥ b for every ω in H and P(ω) ≤ a for every ω not in H. Then there is a deterministic function M from finite binary strings to {yes, no}, not necessarily computable, such that for every ω, ω is in H exactly when M says yes on all sufficiently long initial segments of ω. If moreover J is computable, then such an M can be chosen computable; here J is computable means that there are two computable procedures, one for the question and one for the verdict, which take the string s and a finite initial segment of r and return a value or 'undefined', never change a value once given when the segment of r is extended, and for all s and all r give the correct value on some initial segment of r.",
+      "back_translation_notes": "The numbers a and b are not required to lie in [0, 1]; for a < 0 the hypotheses force H to be the set of all sequences, and for b > 1 they force H to be empty, so these cases are trivial but harmless. The 'question' component is idle: it has no effect on what data the method sees (always the initial segments of ω) or on the verdict, and it only adds a further requirement to the computability hypothesis. The same infinite random sequence r is used at all stages, and in the non-computable case a verdict may depend on all of r. The computability notion requires a value for every r, not just for almost every r. The numbers a and b need not be computable. Only the existence of M is claimed, not a construction uniform in J, a and b."
+    },
+    {
+      "paper": "Theorem 22(a) (B.22)",
+      "spec_name": "spec_22a",
+      "statement": "theorem spec_22a : ∃ M : Method, ¬ Computable M ∧ VerifiesInLimit M K",
+      "definitions": [
+        "Behaviour",
+        "boolPrefix",
+        "Method",
+        "EventuallySaysYes",
+        "VerifiesInLimit",
+        "K"
+      ],
+      "mathlib": [
+        "Computable",
+        "Set",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_effectivelyVerifiableInLimit_iff",
+        "Bridge.spec_verifiableInLimit_iff"
+      ],
+      "repository_theorems": [
+        "Describability.MachineSide.K_limitVerifiable",
+        "Describability.MachineSide.K_not_effLimitVerifiable"
+      ],
+      "back_translation": "There is a function M from finite binary strings to {yes, no} which is not computable and which verifies the set of computable sequences in the limit: for every infinite binary sequence ω, ω is computable if and only if M says yes on all sufficiently long initial segments of ω.",
+      "back_translation_notes": "This is a pure existence statement; it does not itself say that every such M is non-computable. That is the first half of spec_22b, and given that half the clause 'M is not computable' is automatic. The real content is that some M verifies this set in the limit, which holds because the set is countable."
+    },
+    {
+      "paper": "Theorem 22(b) (B.22)",
+      "spec_name": "spec_22b",
+      "statement": "theorem spec_22b :\n    ¬ EffectivelyVerifiableInLimit K ∧\n      (∀ M : Method, Computable M →\n        (∀ ω, Computable ω → EventuallySaysYes M ω) →\n        ∃ s : List Bool, ∀ t : List Bool,\n          (∃ u, t = s ++ u) → M t = true)",
+      "definitions": [
+        "Behaviour",
+        "boolPrefix",
+        "Method",
+        "EventuallySaysYes",
+        "VerifiesInLimit",
+        "EffectivelyVerifiableInLimit",
+        "K"
+      ],
+      "mathlib": [
+        "Computable",
+        "Set",
+        "Set.ofPred"
+      ],
+      "bridges": [
+        "Bridge.spec_effectivelyVerifiableInLimit_iff",
+        "Bridge.spec_eventuallySaysYes_iff"
+      ],
+      "repository_theorems": [
+        "Describability.MachineSide.K_not_effLimitVerifiable",
+        "Describability.MachineSide.exists_cone"
+      ],
+      "back_translation": "The theorem has two parts. First, there is no computable function M from finite binary strings to {yes, no} such that, for every infinite binary sequence ω, ω is computable if and only if M says yes on all sufficiently long initial segments of ω. Second, let M be any computable function from finite binary strings to {yes, no} such that, for every computable ω, M says yes on all sufficiently long initial segments of ω. Then there is a finite binary string s such that M says yes on every finite string that extends s, including s itself.",
+      "back_translation_notes": "The first part follows from the second: such an M ends in yes on every sequence that begins with s, and some of these are not computable. The second part assumes only that M is right on the computable sequences and nothing about the others. It asserts the existence of s, not that s can be found computably from M."
+    }
+  ],
+  "definition_texts": {
+    "primcodableFinArrow": "noncomputable instance primcodableFinArrow {α β : Type} [Fintype α] [DecidableEq α]\n    [Primcodable β] : Primcodable (α → β) :=\n  Primcodable.ofEquiv (Fin (Fintype.card α) → β) ((Fintype.equivFin α).arrowCongr (Equiv.refl β))",
+    "Behaviour": "abbrev Behaviour := ℕ → Bool",
+    "boolPrefix": "def boolPrefix (ω : Behaviour) (n : ℕ) : List Bool :=\n  (List.range n).map ω",
+    "Method": "abbrev Method := List Bool → Bool",
+    "EventuallySaysYes": "def EventuallySaysYes (M : Method) (ω : Behaviour) : Prop :=\n  ∃ N, ∀ n, N ≤ n → M (boolPrefix ω n) = true",
+    "VerifiesInLimit": "def VerifiesInLimit (M : Method) (H : Set Behaviour) : Prop :=\n  ∀ ω, ω ∈ H ↔ EventuallySaysYes M ω",
+    "VerifiesWithCertainty": "def VerifiesWithCertainty (M : Method) (H : Set Behaviour) : Prop :=\n  ∀ ω, ω ∈ H ↔ ∃ n, M (boolPrefix ω n) = true",
+    "EffectivelyVerifiableInLimit": "def EffectivelyVerifiableInLimit (H : Set Behaviour) : Prop :=\n  ∃ M : Method, Computable M ∧ VerifiesInLimit M H",
+    "EffectivelyRefutableWithCertainty": "def EffectivelyRefutableWithCertainty (H : Set Behaviour) : Prop :=\n  ∃ M : Method, Computable M ∧\n    VerifiesWithCertainty M {ω : Behaviour | ω ∉ H}",
+    "K": "def K : Set Behaviour := {ω | Computable ω}",
+    "KK": "def KK (f : ℕ → Bool) : Set Behaviour := {ω | ∀ n, ω n = f n}",
+    "NatBehaviour": "abbrev NatBehaviour := ℕ → ℕ",
+    "natPrefix": "def natPrefix (y : NatBehaviour) (n : ℕ) : List ℕ :=\n  (List.range n).map y",
+    "TuringFunctional": "structure TuringFunctional where\n  run : List ℕ × ℕ → Option ℕ\n  computable_run : Computable run\n  coherent : ∀ (s t : List ℕ) (n a : ℕ),\n    (∃ u, t = s ++ u) → run (s, n) = some a → run (t, n) = some a",
+    "IsWitnessFormat": "def IsWitnessFormat (f : ℕ → ℕ) (Φ : TuringFunctional)\n    (H : Set NatBehaviour) : Prop :=\n  H.Nonempty ∧ ∀ y, y ∈ H → ∀ n, ∃ k,\n    Φ.run (natPrefix y k, n) = some (f n)",
+    "NatMethod": "abbrev NatMethod := List ℕ → Bool",
+    "EffectivelyRefutableNatWithCertainty": "def EffectivelyRefutableNatWithCertainty (H : Set NatBehaviour) : Prop :=\n  ∃ M : NatMethod, Computable M ∧\n    ∀ y, y ∉ H ↔ ∃ n, M (natPrefix y n) = true",
+    "Sigma11Definable": "def Sigma11Definable {α : Type} [Primcodable α] (A : Set α) : Prop :=\n  ∃ T : α × List ℕ → Bool, Computable T ∧\n    ∀ a, a ∈ A ↔ ∃ x : NatBehaviour,\n      ∀ n, T (a, natPrefix x n) = true",
+    "Delta11Definable": "def Delta11Definable {α : Type} [Primcodable α] (A : Set α) : Prop :=\n  Sigma11Definable A ∧ Sigma11Definable (Aᶜ)",
+    "Hyperarithmetical": "def Hyperarithmetical (f : ℕ → ℕ) : Prop :=\n  Delta11Definable {p : ℕ × ℕ | f p.1 = p.2}",
+    "HasEffectivelyRefutableWitnessFormat": "def HasEffectivelyRefutableWitnessFormat (f : ℕ → ℕ) : Prop :=\n  ∃ (Φ : TuringFunctional) (H : Set NatBehaviour),\n    IsWitnessFormat f Φ H ∧ EffectivelyRefutableNatWithCertainty H",
+    "QuestionProfile": "abbrev QuestionProfile (d : ℕ) (Q : Type) := Fin d → Q",
+    "AnswerTable": "abbrev AnswerTable (d : ℕ) (Q A : Type) := Fin d → Q → A",
+    "Game": "abbrev Game (d : ℕ) (Q A Question : Type) :=\n  AnswerTable d Q A → Question → Bool",
+    "LocalModel": "abbrev LocalModel (d : ℕ) (Q A Question : Type) :=\n  List Question → AnswerTable d Q A",
+    "questionHistory": "def questionHistory {Question : Type} (z : ℕ → Question) (n : ℕ) : List Question :=\n  (List.range n).map z",
+    "Unguessable": "def Unguessable {Question : Type} [Primcodable Question]\n    (z : ℕ → Question) : Prop :=\n  ∀ g : List Question → Question, Computable g →\n    ∃ n, g (questionHistory z n) = z n",
+    "WinsEveryRound": "def WinsEveryRound {d : ℕ} {Q A Question : Type}\n    (G : Game d Q A Question) (z : ℕ → Question)\n    (M : LocalModel d Q A Question) : Prop :=\n  ∀ n, G (M (questionHistory z n)) (z n) = true",
+    "GHZDevice": "abbrev GHZDevice := List Bool → Bool → Bool",
+    "GHZDevices": "abbrev GHZDevices := Fin 3 → GHZDevice",
+    "boolXor": "def boolXor (a b : Bool) : Bool := if a then !b else b",
+    "ghzQuestionProfile": "def ghzQuestionProfile (q : Bool × Bool) : QuestionProfile 3 Bool :=\n  fun i => if i.val = 0 then q.1 else if i.val = 1 then q.2 else boolXor q.1 q.2",
+    "chshGame": "def chshGame (t : AnswerTable 2 Bool Bool) (q : Bool × Bool) : Bool :=\n  decide (boolXor (t 0 q.1) (t 1 q.2) = (q.1 && q.2))",
+    "ghzGame": "def ghzGame (t : AnswerTable 3 Bool Bool) (q : Bool × Bool) : Bool :=\n  decide (boolXor (boolXor (t 0 q.1) (t 1 q.2))\n    (t 2 (boolXor q.1 q.2)) = (q.1 || q.2))",
+    "ghzDeviceHistory": "def ghzDeviceHistory (z : ℕ → Bool × Bool) (i : Fin 3) (n : ℕ) : List Bool :=\n  (List.range n).map (fun k => ghzQuestionProfile (z k) i)",
+    "GHZDevicesWinEveryRound": "def GHZDevicesWinEveryRound (D : GHZDevices) (z : ℕ → Bool × Bool) : Prop :=\n  ∀ n,\n    boolXor\n      (boolXor (D 0 (ghzDeviceHistory z 0 n) (z n).1)\n        (D 1 (ghzDeviceHistory z 1 n) (z n).2))\n      (D 2 (ghzDeviceHistory z 2 n) (boolXor (z n).1 (z n).2)) =\n        ((z n).1 || (z n).2)",
+    "RandomizedMethod": "structure RandomizedMethod where\n  question : List Bool → Behaviour → ℕ\n  question_event : ∀ s q, MeasurableSet {r : Behaviour | question s r = q}\n  verdict : List Bool → Behaviour → Bool\n  verdict_event : ∀ s b, MeasurableSet {r : Behaviour | verdict s r = b}",
+    "IsFairCoinMeasure": "def IsFairCoinMeasure (μ : MeasureTheory.Measure Behaviour) : Prop :=\n  MeasureTheory.IsProbabilityMeasure μ ∧\n    ∀ s : List Bool,\n      μ {r : Behaviour | boolPrefix r s.length = s} =\n        ((2 : ℝ≥0∞) ^ s.length)⁻¹",
+    "SettledYesEvent": "def SettledYesEvent (J : RandomizedMethod) (ω : Behaviour) : Set Behaviour :=\n  {r | ∃ N, ∀ n, N ≤ n → J.verdict (boolPrefix ω n) r = true}",
+    "ProbabilityOfYes": "def ProbabilityOfYes (μ : MeasureTheory.Measure Behaviour)\n    (J : RandomizedMethod) (ω : Behaviour) : ℝ :=\n  (μ (SettledYesEvent J ω)).toReal",
+    "ComputableRandomizedMethod": "def ComputableRandomizedMethod (J : RandomizedMethod) : Prop :=\n  ∃ qrun : List Bool × List Bool → Option ℕ,\n    ∃ vrun : List Bool × List Bool → Option Bool,\n      Computable qrun ∧ Computable vrun ∧\n      (∀ s u v q, (∃ w, v = u ++ w) → qrun (s, u) = some q →\n        qrun (s, v) = some q) ∧\n      (∀ s u v b, (∃ w, v = u ++ w) → vrun (s, u) = some b →\n        vrun (s, v) = some b) ∧\n      (∀ s r, ∃ k, qrun (s, boolPrefix r k) = some (J.question s r)) ∧\n      (∀ s r, ∃ k, vrun (s, boolPrefix r k) = some (J.verdict s r))"
+  }
+}

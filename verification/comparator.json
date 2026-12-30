@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "spec_2",
+    "spec_9",
+    "spec_10",
+    "spec_10_KK",
+    "spec_14",
+    "spec_19a",
+    "chsh_game_conditions",
+    "ghz_game_conditions",
+    "spec_19a_GHZ",
+    "spec_19b",
+    "spec_19b_CHSH",
+    "spec_19b_GHZ",
+    "settledYesEvent_measurable",
+    "spec_21a",
+    "spec_22a",
+    "spec_22b"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

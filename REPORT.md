@@ -824,6 +824,66 @@ A cikk állításait ez nem érinti: azok a `Describability` könyvtárban bizon
 | az előzmények keresése | Gemini Deep Research, Gemini Helium modell, magas gondolkodási szint | a szerző közlése |
 | a specifikáció 3. változata: a `Challenge.lean` és az `ambiguities.md` is | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
 
+### Huszonkettedik kör: a 2. változat hidakkal, Comparatorral és ellenpróbákkal
+
+**A döntés.** A szerző a 3. változatot elvetette, és a 2. változatot (`1b82502`) választotta, két technikai kiegészítéssel. A 2. változat a saját leírása szerint a GPT-6 munkája, Lean-fordító és a tárhely ismerete nélkül. A kiegészítéseket nem a specifikáció írója, hanem a Claude Code (Claude Opus 5.6) írta. A visszaállítás és a kiegészítés két külön commit („Restore version 2 of the specification”, „Specification, version 4: technical additions only”).
+
+| Fájl | SHA-256 |
+| --- | --- |
+| `Challenge.lean`, 2. változat | `932fa8b2d486515c7daf70b78ac154d9e91e959c5656036d31f430d5ce038659` |
+| `Challenge.lean`, 4. változat (a 2. és a kiegészítés) | `7f47ca36f8c6fa00fcbc7240b5944d23012eb4cbbe5700a2cd0199c6c23b1187` |
+| `ambiguities.md`, változatlan | `24d2d3c95c29deedd9958754b4e0087054b3fc6e8ab265fa32dd05c8684e05ca` |
+
+**A kiegészítés teljes eltérése.**
+
+```diff
+ import Mathlib
+ open MeasureTheory
++open scoped ENNReal
++/-- Technical addition (Claude Code, not the author of the specification): functions from a finite
++type have a `Primcodable` instance, needed to state `Computable` for answer tables. -/
++noncomputable instance primcodableFinArrow {α β : Type} [Fintype α] [DecidableEq α]
++    [Primcodable β] : Primcodable (α → β) :=
++  Primcodable.ofEquiv (Fin (Fintype.card α) → β) ((Fintype.equivFin α).arrowCongr (Equiv.refl β))
+ /-!
+```
+
+Soronként:
+
+- `open scoped ENNReal`: a specifikáció az `ℝ≥0∞` jelölést használja, amelyet a Mathlib csak ebben a névtérben ismer. Új jelentést nem ad.
+- A megjegyzés két sora azt mondja meg, ki írta a kiegészítést és miért.
+- `noncomputable instance …`: a `Computable M` csak akkor írható le, ha a válasznak van `Primcodable` kódolása. A helyi modell válasza egy táblázat, azaz véges típuson értelmezett függvény. Erre a Mathlib csak a `Fin n → β` alakban ad példányt. A kiegészítés ezt viszi át tetszőleges véges típusra. `noncomputable`, mert a `Fintype.equivFin` választást használ.
+- `Primcodable.ofEquiv …`: a véges típust megszámozza, és a táblázatot az értékei listájával kódolja.
+
+A kódolás megválasztása nem számít: véges típuson bármely két kódolás ugyanazokat a függvényeket teszi kiszámíthatóvá (`Bridge.computable_instance_independent`, `Bridge.localModel_instance_independent`). Definíció és állítás szövege nem változott.
+
+**Üresség elleni próba.** A `NonVacuity.lean` 38 tétele csak a `Challenge.lean`-t és a Mathlibet használja. A tesztelhetőség minden fogalmára van hipotézis, amelyre igaz, és van, amelyre hamis; van kitalálhatatlan és nem kitalálhatatlan bemenet; van hiperaritmetikus és nem hiperaritmetikus függvény; a játékoknak, a bírónak és a mértéknek is van teljesülő és nem teljesülő példája. A `HypothesesSatisfiable.lean` 6 tétele azt mutatja, hogy az állítások feltételei egyszerre teljesíthetők. A `SpecLint.lean` a CI-ben hibát ad, ha egy definíció vagy állítás `True`, vagy azzá egyszerűsödik, vagy ha a `trivial`, az `rfl` vagy a `simp` egymagában bizonyít egy állítást. A vizsgálat a 3. változatot elutasítja.
+
+*Kivétel.* A `chsh_game_conditions` és a `ghz_game_conditions` véges állítás, ezért a `decide`, és vele a `trivial` is bizonyítja. Az a kívánalom, hogy egyik állítás se legyen egyetlen `trivial`-lal bizonyítható, rájuk szó szerint nem teljesül. Nem üresek: mindkettőnek van hamis változata a `negative/` mappában. A vizsgálat ezt a kettőt név szerint engedi meg.
+
+**Hidak és megoldás.** A `Bridge.lean` 53 tétele a definíciók egyenértékűségét bizonyítja; a cikk tételeit nem használja. A `Solution.lean` mind a 16 állítást levezeti. Két bizonyításban van rövid saját érvelés, mert a specifikáció valamivel többet kér, mint a tárhely tétele: a `spec_21a` a [0, 1]-en kívüli küszöböket is megengedi, a `spec_22a` pedig külön kimondja, hogy a módszer nem kiszámítható.
+
+**Comparator.** A `comparator.json` mind a 16 állítást megadja, a három szokásos axiómával. A Comparator elfogadta a megoldást, a Lean kerneljével és a `nanoda`-val is.
+
+**Ellenpróbák.** A `negative/` mappában 25 szándékosan elrontott változat van, minden állításhoz legalább egy: 22 az állítást, 3 egy definíciót ront el. Mind a 25-ről bizonyítottuk, hogy hamis, és a Comparator mind a 25-öt elutasította, a várt okkal.
+
+**Eltérések.** A `differences.md` szerint hamis állítás nincs. Két helyen nem azonos a modell. A GHZ-eszközök a specifikációban csak a saját korábbi kérdéseiket látják, a tárhelyen az összeset; a tárhely tétele az általánosabb. A 21(a) specifikációja a bíró kérdéseinek mérhetőségét is megköveteli, de az állítás a kérdéseket nem használja.
+
+**`review.json`.** Állításonként tartalmazza a cikkbeli számot, a teljes szöveget, a definíciókat a Mathlib fogalmaiig, a hidakat, a tárhely tételeit és egy angol visszafordítást. A visszafordítást a Claude Opus 5.6 külön munkamenete írta, amely csak a megjegyzések nélküli Lean-szöveget kapta meg. A projekt utasításai és egy git-állapotlista automatikusan a kontextusába kerültek; közlése szerint nem használta őket. Ez nem emberi átnézés.
+
+**Mit tanúsít.** A tárhely definíciói egyenértékűek a specifikációéval, és a tételek bizonyítják a specifikáció állításait. Azt nem tanúsítja, hogy a specifikáció ugyanazt mondja, mint a cikk; ezt a szerző még nem vizsgálta. A specifikáció írója két visszajelzést kapott (a fordító hibaüzeneteit és a cikk újraolvasandó mondatait), megoldást nem.
+
+**A 3. változat** fájljai a `verification/history/` mappában vannak, a CI nem ellenőrzi őket.
+
+**Melyik modell mit csinált.**
+
+| Munka | Eszköz és modell | Forrás |
+| --- | --- | --- |
+| a specifikáció 2. változata | GPT-6, Lean-fordító nélkül | `ambiguities.md` |
+| a két technikai kiegészítés, a hidak, a megoldás, az ellenpróbák, az összevetés | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
+| a visszafordítás | a Claude Opus 5.6 külön munkamenete | a munkamenet naplója |
+| a specifikáció elvetett 3. változata | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

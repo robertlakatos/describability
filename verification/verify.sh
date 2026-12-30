@@ -4,7 +4,8 @@
 # Steps: (1) clean build, (2) counts of theorems / #print axioms / outputs and the allowed
 # axioms, (3) forbidden keywords, (4) axiom audit of every declaration, (5) kernel replay
 # with leanchecker, module by module, (6) independent kernel (nanoda) on the full dependency closure,
-# (7) the file about version 3 of the independent specification (it does not certify the paper).
+# (7) the independent specification: bridges, Comparator with nanoda, vacuity check, negative tests
+# (`spec-check.sh`; `SPEC_CHECK=0` skips it, for the CI, where it is a step of its own).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
@@ -41,7 +42,7 @@ others=$(grep -oE 'depends on axioms: \[[^]]*\]' "$TMP/build.log" | sed 's/.*\[/
 
 echo "[3] Forbidden keywords"
 hits=$(grep -nE '\bsorry\b|\badmit\b|^axiom |native_decide|implemented_by|\bunsafe\b|^opaque|@\[extern|debug\.skipKernelTC|ofReduceBool' \
-  Describability/*.lean Describability.lean GameCoreMain.lean)
+  Describability/*.lean Describability.lean GameCoreMain.lean verification/Bridge.lean verification/Solution.lean)
 [ -z "$hits" ] && ok "no sorry/admit/axiom/native_decide/implemented_by/unsafe/opaque" || bad "$hits"
 
 echo "[4] Axiom audit of every declaration"
@@ -83,13 +84,9 @@ else
   echo "      (skipped: leanexport/nanoda_bin not found in the toolchain)"
 fi
 
-echo "[7] Version 3 of the specification: placeholders refuted (verification/differences.md)"
-if lake build V3Refuted > "$TMP/v3.log" 2>&1; then
-  t=$(code verification/V3Refuted.lean | grep -cE "$THM")
-  o=$(grep -c "'V3Refuted\.[A-Za-z0-9_]*' \(depends on axioms: \[propext, Classical.choice, Quot.sound\]\|does not depend on any axioms\)" "$TMP/v3.log")
-  [ "$t" -gt 0 ] && [ "$t" = "$o" ] && ! code verification/V3Refuted.lean | grep -qE '\bsorry\b|\badmit\b|native_decide|^axiom ' \
-    && ok "V3Refuted: $o theorems, no sorry, only the allowed axioms" || bad "V3Refuted: $t theorems, $o clean outputs"
-else bad "V3Refuted does not build"; tail -20 "$TMP/v3.log"; fi
+echo "[7] Independent specification (verification/spec-check.sh)"
+if [ "${SPEC_CHECK:-1}" = 0 ]; then echo "      (skipped here: runs as a separate step)"
+elif ./verification/spec-check.sh | sed 's/^/   /'; then ok "specification checks"; else bad "specification checks"; fi
 
 echo
 [ $fail = 0 ] && echo "ALL CHECKS PASSED" || echo "THERE WERE ERRORS"

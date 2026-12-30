@@ -1,77 +1,111 @@
 # Eltérések: specifikáció, tárhely, cikk
 
-A tárgy a specifikáció 3. változata (`Challenge.lean`, SHA-256
-`b7dfe5dfc44eb854909d0cd34cd003d43e636835f81524f8cc4ac84e2388ccea`). „Tárhely”: a `Describability` könyvtár tételei.
+A tárgy a specifikáció 4. változata (`Challenge.lean`, SHA-256
+`7f47ca36f8c6fa00fcbc7240b5944d23012eb4cbbe5700a2cd0199c6c23b1187`). Ez a GPT-6 által írt 2. változat, a Claude Code két
+technikai kiegészítésével. „Tárhely”: a `Describability` könyvtár. A cikk mondatai a `blind-spec-input.md` szövegéből valók.
 
-**Eredmény: a 3. változat hiba nélkül lefordul, de nem mondja ki a cikk állításait.** A tesztelhetőség négy fogalma
-helyőrző, mindegyik definíciója `True`. A 25 állításból 18 maga is csak ennyi: `True`. Hidat ezért nem lehet építeni, és
-a Comparator elfogadó válasza semmit sem jelentene. A tagadások és az ellenpéldák a `V3Refuted.lean` fájlban vannak,
-géppel ellenőrizve.
+**Eredmény.** A specifikáció mind a 16 állítása igaz, és a `Solution.lean` a hidakon át, a tárhely tételeiből vezeti le
+őket. Hamis állítás nincs. A tárhely állításai közül egy sem tér el a cikktől úgy, hogy a specifikáció ezt kimutatta volna
+(4. osztály: nincs). Két helyen a két modell nem azonos: a GHZ-eszközök és a véletlent használó bíró kérdései. Ezeket a
+3. szakasz írja le.
 
-## 1. A definíciók
+**Amit ez nem mutat meg.** Azt, hogy a specifikáció ugyanazt mondja-e, mint a cikk, gép nem ellenőrzi. Az alábbi táblázatot
+a Claude Code írta, amely a tárhely bizonyításait is; a szerző még nem vizsgálta meg.
 
-| A specifikáció neve | A 3. változatban | A tárhelyen | Egyenértékű? |
+## 1. A definíciók és a hidak
+
+Minden híd a `Bridge.lean` tétele, a `Bridge` névtérben. „Azonos”: a két definíció kibontva szó szerint ugyanaz.
+
+| A specifikáció neve | A tárhelyen | Híd | Eltérés |
 | --- | --- | --- | --- |
-| `Behaviour`, `K` | `ℕ → Bool`, `Computable ω` | `Cantor`, `K` | igen, szó szerint ugyanaz |
-| `verifiable_with_certainty` | `True` | `SurelyVerifiable` | nem: `certainty_not_equivalent` |
-| `verifiable_in_the_limit` | `True` | `LimitVerifiable` | nem: `limit_not_equivalent` |
-| `effectively_verifiable_in_the_limit` | `True` | `EffLimitVerifiable` | nem: `effLimit_not_equivalent` |
-| `effectively_refutable_with_certainty` | `True` | `EffSurelyRefutable` | nem: `effRefutable_not_equivalent` |
+| `Behaviour`, `NatBehaviour` | `Cantor`, `ℕ → ℕ` | `spec_behaviour_eq` | azonos |
+| `boolPrefix`, `natPrefix` | `pref`, `prefN` | `spec_boolPrefix_eq`, `boolPrefix_eq_prefN`, `spec_natPrefix_eq` | más felírás, ugyanaz a lista |
+| `Method`, `NatMethod` | `List Bool → Bool`, `List ℕ → Bool` | nem kell | azonos típus |
+| `EventuallySaysYes`, `VerifiesInLimit` | a `LimitVerifiable` belső feltétele | `spec_eventuallySaysYes_iff`, `spec_verifiesInLimit_iff`, `spec_verifiableInLimit_iff` | nincs |
+| `VerifiesWithCertainty` | a `SurelyVerifiable` belső feltétele | `spec_verifiesWithCertainty_iff`, `spec_verifiableWithCertainty_iff` | nincs |
+| `EffectivelyVerifiableInLimit` | `EffLimitVerifiable` | `spec_effectivelyVerifiableInLimit_iff` | nincs |
+| `EffectivelyRefutableWithCertainty` | `EffSurelyRefutable` | `spec_effectivelyRefutableWithCertainty_iff` | nincs |
+| `K` | `K` | `spec_K_eq` | azonos |
+| `KK` | `{f}` | `spec_KK_eq` | a tárhely egyelemű halmazt ír |
+| `TuringFunctional`, `IsWitnessFormat` | `CertFormat` | `spec_outputs_iff`, `spec_isWitnessFormat_iff`, `spec_exists_witnessFormat_iff` | a specifikáció megköveteli, hogy a kimenet hosszabb szeletnél megmaradjon; a tárhely az első kimenetet veszi. Adott H-hoz pontosan akkor van egyik, ha van másik |
+| `EffectivelyRefutableNatWithCertainty` | `EffSurelyRefutableN` | `spec_effectivelyRefutableNat_iff` | nincs |
+| `Sigma11Definable`, `Delta11Definable`, `Hyperarithmetical` | `Sigma11`, `Delta11`, `Hyperarithmetic` | `spec_sigma11_iff`, `spec_delta11_iff`, `spec_hyperarithmetical_iff` | nincs |
+| `HasEffectivelyRefutableWitnessFormat` | a 14. tétel jobb oldala | `spec_hasFormat_iff` | nincs |
+| `QuestionProfile`, `AnswerTable`, `Game`, `LocalModel` | `Bell.Game S Q`, `List Q → S` | `toGame`, `table₂`, `table₃`, `exists_machine_table_iff` | a tárhelyen S tetszőleges véges típus, az eszközök száma nem szerepel; a specifikációban S az eszközök válaszfüggvényeinek táblázata |
+| `questionHistory`, `Unguessable`, `WinsEveryRound` | `prefN`, `Bell.Unguessable`, `WinsAll` | `spec_questionHistory_eq`, `spec_unguessable_iff`, `spec_winsEveryRound_iff` | nincs |
+| `boolXor`, `chshGame`, `ghzGame` | `xor`, `chsh`, `ghz` | `spec_boolXor_eq`, `spec_chshGame_eq`, `spec_ghzGame_eq` | a táblázat kódolása más |
+| `chshQuestionProfile`, `ghzQuestionProfile` | nincs külön neve | `spec_chshQuestionProfile_eq`, `spec_ghzQuestionProfile_eq` | a `chshQuestionProfile` egyik állításban sem szerepel |
+| `GHZDevice`, `GHZDevices`, `ghzDeviceHistory`, `GHZDevicesWinEveryRound` | a `ghz_certifies` feltétele | `spec_ghzDeviceHistory_eq`, `spec_ghzDevicesWin_iff`, `computable_ghzDevice` | **a modell nem azonos**, lásd 3.1 |
+| `RandomizedMethod`, `SettledYesEvent`, `ProbabilityOfYes` | `MeasurableJudge`, `Settles`, `(coin half).real` | `toJudge`, `spec_verdictEvent_iff`, `spec_settledYesEvent_eq`, `spec_probabilityOfYes_eq` | **a `question` mezőnek nincs párja**, lásd 3.2 |
+| `IsFairCoinMeasure` | `coin half` | `spec_isFairCoinMeasure_iff` | a specifikáció feltételt ad, a tárhely konkrét mértéket; a feltételt pontosan ez az egy mérték teljesíti |
+| `ComputableRandomizedMethod` | `EffJudge` és a kérdés egyenletes kiszámíthatósága | `spec_unifComputable_iff`, `spec_computableRandomizedMethod_iff` | mint a Turing-funkcionálnál; a kérdésre vonatkozó rész többlet |
 
-Nincs definíció a tanúformátumra, a hiperaritmetikus függvényre, a játékokra, a kitalálhatatlan bemenetre és a véletlent
-használó bíróra.
+**Híd nélkül maradt** a `question` és a `question_event` mező: a tárhely e tételében nincs megfelelőjük, és az állítások nem
+használják őket. A technikai kiegészítésként adott `Primcodable`-példány megválasztása nem számít:
+`computable_instance_independent`, `localModel_instance_independent`.
 
-## 2. A kilenc fő állítás
+## 2. Az állítások
 
-Az utolsó oszlop a feladat négy osztályára utal. Egyik sem illik rá pontosan: az író nem félreértette a cikket, hanem
-kitöltetlenül hagyta a definíciót vagy az állítást. A legközelebbi az 1. osztály; ezt a „helyőrző” szó jelöli.
+Osztályok: 1 = a specifikáció írója félreértette a cikket; 2 = a cikk mondata többféleképpen olvasható; 3 = a cikk mondata
+pontatlan; 4 = a tárhely állítása tér el a cikktől; „–” = nincs tartalmi eltérés.
 
 | Állítás | Specifikáció | Tárhely | A cikk mondata | Osztály |
 | --- | --- | --- | --- | --- |
-| 2. | **hamis**: `¬ True` (`not_spec_2`) | `CantorSpace.thm2` | „The property ¬K cannot be verified even in the limit, neither by a computable nor by a non-computable method.” | 1, helyőrző |
-| 9. | **hamis**: minden nem üres, gépet kizáró H-ról szól, a tesztelhetőség feltétele nélkül; ellenpélda egyetlen nem kiszámítható viselkedés (`not_spec_9`) | `CantorSpace.thm9_limit`, `thm9_refutable` | „Let H be a non-empty hypothesis that excludes every machine and is effectively verifiable in the limit. Then H contains continuum many behaviours.” | 1, helyőrző |
-| 10. | **hamis**, ugyanazzal az ellenpéldával (`not_spec_10`); a KK_f-ről szóló mondat hiányzik | `CantorSpace.cor10`, `cor10_singleton` | „… effectively it is neither verifiable in the limit nor refutable with certainty. In particular, for every non-computable f the property KK_f is not effectively verifiable even in the limit.” | 1, helyőrző és hiány |
-| 14. | `True` | `thm14_iff` | „f has a witness format in which H is effectively refutable with certainty exactly if f is hyperarithmetical.” | 1, helyőrző |
-| 19(a) | `True`; a GHZ-ről szóló mondat hiányzik | `certifies_nonmachine`, `ghz_certifies` | „If the input z is unguessable and a local model wins every round on z, then the model is not computable. In the GHZ game this is also true of three separate devices.” | 1, helyőrző és hiány |
-| 19(b) | `True`; a CHSH-ról és a GHZ-ről szóló mondat hiányzik | `localMachine_iff`, `chsh_iff`, `ghz_iff` | „If for every question of G there is a table that wins on all the others (this holds for the CHSH and the GHZ game), then a computable local model that wins every round on z exists exactly if z is not unguessable.” | 1, helyőrző és hiány |
-| 21(a) | `True`; az ítéletek mérhetőségéről nem mond semmit | `cutpoint_limitVerifiable`, `cutpoint_eff` | „If there are a < b such that P_ω ≥ b for every ω ∈ H and P_ω ≤ a for every ω ∉ H, then H is verifiable in the limit without randomness as well.” | 1, helyőrző |
-| 22(a) | üresen igaz: `True` (`trivially_true`) | `MachineSide.K_limitVerifiable` | „K is verifiable in the limit by some non-computable method.” | 1, helyőrző |
-| 22(b) | **hamis**: `¬ True` (`not_spec_22b`); a második mondat hiányzik | `MachineSide.K_not_effLimitVerifiable`, `cone_of_effLimitVerifiable` | „K is not effectively verifiable in the limit. Moreover, if a computable method settles on “yes” for every computable respondent, then there is a finite initial segment such that it says “yes” to all its continuations.” | 1, helyőrző és hiány |
+| 2. | `spec_2`: semmilyen módszer | `CantorSpace.thm2`: ugyanaz | „The property ¬K cannot be verified even in the limit, neither by a computable nor by a non-computable method.” | – |
+| 9. | `spec_9`: legalább kontinuum; a két feltétel „vagy”-gyal | `thm9_limit`, `thm9_refutable`: egyenlőség, két tételben | „Then H contains continuum many behaviours. The same holds if H is effectively refutable with certainty.” | –; a tárhely erősebb alakú, de a felső korlát magától teljesül |
+| 10., első mondat | `spec_10` | `cor10`: ugyanaz | „… effectively it is neither verifiable in the limit nor refutable with certainty.” | – |
+| 10., második mondat | `spec_10_KK` | `cor10_singleton`: a biztos cáfolhatóságot is kizárja | „for every non-computable f the property KK_f is not effectively verifiable even in the limit” | – |
+| 14., következmény | `spec_14` | `thm14_iff`: ugyanaz | „f has a witness format in which H is effectively refutable with certainty exactly if f is hyperarithmetical” | – |
+| 19(a), első mondat | `spec_19a`: két vagy három eszköz | `Bell.certifies_nonmachine`: az eszközök száma nem számít | „If the input z is unguessable and a local model wins every round on z, then the model is not computable.” | – |
+| A.7, CHSH és GHZ | `chsh_game_conditions`, `ghz_game_conditions` | `chsh_noPerfect`, `chsh_critical`, `ghz_noPerfect`, `ghz_critical` | „In both games every table loses on at least one question.” és „(this holds for the CHSH and the GHZ game)” | – |
+| 19(a), második mondat | `spec_19a_GHZ`: minden eszköz csak a **saját** korábbi kérdéseit látja | `Bell.ghz_certifies`: minden eszköz az **összes** korábbi kérdést látja | „In the GHZ game this is also true of three separate devices: they cannot all be machines.” | 2 |
+| 19(b) | `spec_19b`, `spec_19b_CHSH`, `spec_19b_GHZ` | `localMachine_iff`, `chsh_iff`, `ghz_iff` | „a computable local model that wins every round on z exists exactly if z is not unguessable” | – |
+| A.6, következmény | `settledYesEvent_measurable` | `measurableSet_settles`: ugyanaz | „We assume that each of its questions and verdicts is an event, that is, has a probability” | – |
+| 21(a) | `spec_21a`: a kérdések is események; a, b tetszőleges valós szám | `cutpoint_limitVerifiable`, `cutpoint_eff`: csak a verdiktek; a küszöb racionális, 0 és 1 közötti is elég | „If there are a < b such that P_ω ≥ b for every ω ∈ H and P_ω ≤ a for every ω ∉ H, then H is verifiable in the limit without randomness as well. If the judge is computable, then effectively so.” | 2 |
+| 22(a) | `spec_22a`: a módszer nem kiszámítható | `K_limitVerifiable`; a „nem kiszámítható” a 22(b)-ből következik | „K is verifiable in the limit by some non-computable method.” | – |
+| 22(b) | `spec_22b` | `K_not_effLimitVerifiable`, `exists_cone`: ugyanaz | „… there is a finite initial segment such that it says “yes” to all its continuations.” | – |
 
-## 3. A többi állítás
+## 3. Ahol a két modell nem azonos
 
-| Állítás | Specifikáció |
-| --- | --- |
-| 1(a) | **hamis** (`not_spec_1a`): minden nem üres H-nak volna kiszámítható eleme |
-| 1(b) | **hamis** (`not_spec_1b`) |
-| 3., 4(a), 5., 6., 7(a), 8., 11., 12., 13., 15., 16., 17., 18., 20. | `True` |
-| 4(b), 4(c), 7(b), 19(c)–(e), 21(b)–(e), 22(c)–(e) | nincs a fájlban |
+### 3.1. A három GHZ-eszköz emlékezete
 
-Összesen 25 állítás: 6 hamis, 19 üresen igaz (18 szó szerint `True`, valamint a 22(a)).
+A specifikációban az i-edik eszköz a saját eddigi kérdéseit és a mostani saját kérdését látja. A tárhelyen
+(`ghz_certifies`) minden eszköz az összes korábbi kérdéshármast látja, a mostaniból csak a sajátját. **A tárhely tétele az
+általánosabb:** a specifikáció eszköze olyan eszköz, amely a látottak egy részét nem használja. Ezért a specifikáció állítása
+következik a tárhelyéből (`spec_ghzDevicesWin_iff` és `computable_ghzDevice`), fordítva viszont ez nem adódik közvetlenül.
+A cikk mondata („three separate devices”) mindkét olvasatot megengedi. Az A.7. rész a helyi modellről azt mondja, hogy
+táblázatát „on the basis of the earlier questions” rögzíti; ez a tárhely olvasata.
 
-## 4. A 2. és a 3. változat összevetése
+A 19(b) GHZ-re vonatkozó alakja (`spec_19b_GHZ`) a specifikációban is a közös előzményt használja. Saját előzményű
+eszközökre ezt az ekvivalenciát sem a specifikáció, sem a tárhely `ghz_iff` tétele nem mondja ki.
 
-A 2. változat (`1b82502`) nem fordult le, de kimondta a kilenc állítást. A két fájlban alig van közös sor.
+### 3.2. A véletlent használó bíró kérdései
 
-| Hely | 2. változat | 3. változat | Fajta |
-| --- | --- | --- | --- |
-| `Behaviour` | `abbrev` | `def` | technikai |
-| `K` | halmaz | tulajdonság | technikai |
-| `open MeasureTheory` | van | nincs | technikai |
-| a tesztelhetőség fogalmai | módszerrel, kezdőszeletekkel kimondva | `True` | **tartalmi** |
-| 2., 9., 10., 22(a), 22(b) | a valódi fogalmakkal | a helyőrzőkkel | **tartalmi** |
-| 9. | a számosság legalább kontinuum | a számosság pontosan kontinuum | egyenértékű, mert a viselkedések száma kontinuum |
-| 10., a KK_f-es rész | `spec_10_KK` | nincs | **tartalmi** |
-| 14. | tanúformátum, Turing-funkcionál, Δ¹₁ | `True` | **tartalmi** |
-| 19(a), 19(b), CHSH, GHZ | hét tétel, játékok, kitalálhatatlanság | `True`, a CHSH és a GHZ nélkül | **tartalmi** |
-| 21(a) | minden ítélet esemény, valószínűségi küszöbök | `True` | **tartalmi** |
-| 22(b), második mondat | benne van | nincs | **tartalmi** |
-| 1., 3–8., 11–13., 15–18., 20. | nincs | benne van, az 1. kivételével `True` | bővítés, tartalom nélkül |
+A specifikáció bírájának kérdései is vannak, és megköveteli, hogy a kérdések is mérhetők, a kiszámítható bírónál pedig
+kiszámíthatók legyenek. Az állítás azonban a kérdéseket nem használja: a verdikt mindig a viselkedés kezdőszeletéből
+számol. A tárhely megfelelő tételében ezért csak a verdikt szerepel, vagyis formailag a tárhely tétele az általánosabb.
+Tartalmi különbség nincs: ha egy bírónak csak verdiktje van, konstans kérdést hozzávéve a specifikáció bírája lesz belőle.
+A cikk A.6. része a kérdésekről is felteszi, hogy események, a kérdező bíróról viszont a 21(e) külön szól. A specifikáció
+írója ezt az `ambiguities.md` 13. pontjában modellezési határként jelzi.
 
-## 5. Az előre kijelölt három hely
+## 4. Kisebb megjegyzések
 
-- **21(a), mérhetőség.** A 3. változatban nincs mit vizsgálni. A 2. változat minden egyes ítélet mérhetőségét kérte, a
-  cikk A.6. pontjának megfelelően.
-- **Feltételként felvett `Primcodable`.** A 3. változatban nincs ilyen.
-- **Üres vagy ellentmondó feltételek.** A feltételek nem ellentmondóak, hanem tartalmatlanok: a helyőrzők minden
-  hipotézisre teljesülnek (`placeholders_hold`).
+- A `chsh_game_conditions` és a `ghz_game_conditions` véges állítás, ezért a `decide`, és vele a `trivial` is bizonyítja. Nem
+  üresek (`negative/n09_chsh.lean`, `negative/n10_ghz.lean`), de az a kívánalom, hogy egyik állítás se legyen `trivial`-lal
+  bizonyítható, rájuk nem teljesül. Az ürességvizsgálat ezt a kettőt név szerint kezeli.
+- `spec_9`: a biztos cáfolhatóságból következik a határértékbeli igazolhatóság, ezért a „vagy” második ága nem ad többet.
+  `spec_10` a `spec_9` megfordított alakja. A cikk is így fogalmaz.
+- `spec_14`: a Δ¹₁-definícióban a komplementer feltétele függvény gráfjánál fölösleges, de ártalmatlan.
+- `spec_21a`: a [0, 1]-en kívüli küszöböket a specifikáció megengedi. A bizonyítás ezt az egy esetet külön kezeli.
+- `spec_22b`: az első rész következik a másodikból.
+
+Ezek egy részét a külön munkamenetben készült visszafordítás is jelezte (`review.json`, `back_translation_notes`).
+
+## 5. Amiről a specifikáció nem szól
+
+A cikk B függelékéből a specifikáció a 2., 9., 10. pontot, a 14. következményét, valamint a 19(a)–(b), 21(a), 22(a)–(b)
+részt írja le. A többi (köztük a 14(b) teljes alakja, a 19(c), a 19. valószínűségi változata, a 20., a 21(b)-től, a
+22(c)-től) kívül esik rajta; ezekre ez a vizsgálat semmit nem tanúsít.
+
+A `blind-spec-input.md` a 19. tétel valószínűségi változatában azt is kimondja, hogy a kérdések minden körben ugyanabból
+az eloszlásból valók. A megjelent 1.0 változatban ez a kitétel nem szerepel. A 16 állítást ez nem érinti.
