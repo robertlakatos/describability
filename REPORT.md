@@ -750,7 +750,7 @@ A magyar és az angol változat matematikailag ugyanazt mondja. Két hely tér e
 
 **A cél.** Géppel ellenőrizhető bizonyíték arra, hogy a tárhely definíciói és tételei teljesítenek egy tőlük függetlenül írt specifikációt. Azt, hogy a specifikáció ugyanazt mondja, mint a cikk, ez nem igazolja; azt embernek kell elolvasnia.
 
-**A befagyasztott fájlok.** A `verification/Challenge.lean` és a `verification/ambiguities.md` egy elkülönített MI-munkamenetben készült, a tárhely ismerete nélkül. Hogy melyik modell írta őket, azt a szerző még nem közölte. A fájlok az `a7044b6` commitban kerültek a tárhelyre, mielőtt lefordítottuk volna őket, vagy bármit bizonyítottunk volna róluk. A specifikáció írójának adott szöveg (`vak-specifikacio.md`) nincs a tárhelyen.
+**A befagyasztott fájlok.** A `verification/Challenge.lean` és a `verification/ambiguities.md` egy elkülönített MI-munkamenetben készült, a tárhely ismerete nélkül. Hogy az első változatot melyik modell írta, azt a szerző nem közölte. A fájlok az `a7044b6` commitban kerültek a tárhelyre, mielőtt lefordítottuk volna őket, vagy bármit bizonyítottunk volna róluk. A specifikáció írójának adott szöveg (`vak-specifikacio.md`) nincs a tárhelyen.
 
 | Fájl | SHA-256 |
 | --- | --- |
@@ -768,6 +768,26 @@ A magyar és az angol változat matematikailag ugyanazt mondja. Két hely tér e
 ```
 
 Az érintett állítások: 14., 19(a), 19(b), 21(a). A 2., 9., 10., 22(a) és 22(b) állításnál nincs hibaüzenet. A hibákat nem a Lean vagy a Mathlib verziója okozza: a két érintett Mathlib-rész a 2025. januári változatban is ugyanilyen volt. Ezért a fájlt nem módosítottuk; a javítás a specifikáció írójáé.
+
+**A második változat.** A szerző 2026. december 30-án új változatra cserélte a két fájlt. Az `ambiguities.md` szerint GPT-6 írta, a `vak-specifikacio-v2.md` és egy visszajelzés alapján, Lean-fordító nélkül. Az új fájlok az `1b82502` commitban kerültek a tárhelyre, a fordítás előtt; az első változat az `a7044b6` commitban maradt meg.
+
+| Fájl | SHA-256 (2. változat) |
+| --- | --- |
+| `Challenge.lean` | `932fa8b2d486515c7daf70b78ac154d9e91e959c5656036d31f430d5ce038659` |
+| `ambiguities.md` | `24d2d3c95c29deedd9958754b4e0087054b3fc6e8ab265fa32dd05c8684e05ca` |
+
+Ez sem fordul le:
+
+```text
+146:6   failed to synthesize instance of type class  Primcodable (AnswerTable d Q A)
+199:19  failed to synthesize instance of type class  Primcodable (Bool → Bool)
+213:38  failed to synthesize instance of type class  Primcodable (AnswerTable d Q A)
+220:6   failed to synthesize instance of type class  Primcodable (AnswerTable 2 Bool Bool)
+226:6   failed to synthesize instance of type class  Primcodable (AnswerTable 3 Bool Bool)
+240:17  expected token
+```
+
+Az érintett állítások: 19(a), 19(b) (a CHSH- és a GHZ-változattal együtt) és 21(a). A 14. állításnál már nincs hibaüzenet. A hibákat most sem a verzió okozza, ezért ezt a változatot sem módosítottuk.
 
 **Ami emiatt nem készült el:** a hidak, a `Solution.lean`, az eltérések táblázata, a Comparator futtatása a specifikáción, az ellenpróbák és a `review.json`. A tárhely és a specifikáció egyezéséről ezért ma semmilyen gépi bizonyíték nincs.
 
