@@ -746,6 +746,33 @@ A cikk 1.0-s változata 2026. december 29-i dátummal megjelent (doi:10.5281/zen
 
 A magyar és az angol változat matematikailag ugyanazt mondja. Két hely tér el: az angol absztrakt Conclusions részéből hiányzik a magyar első mondata („A nem-gépiség egyetlen válaszadó puszta válaszaiból nem olvasható ki.”), és a 15. következmény angol szövegéből kimaradt a „with certainty”. A B.6. pontban az angol a pontosabb: a negatív tagok összege csak abszolút értékben d_TV.
 
+### Huszadik kör: külön írt specifikáció (félbehagyva, a specifikáció nem fordul le)
+
+**A cél.** Géppel ellenőrizhető bizonyíték arra, hogy a tárhely definíciói és tételei teljesítenek egy tőlük függetlenül írt specifikációt. Azt, hogy a specifikáció ugyanazt mondja, mint a cikk, ez nem igazolja; azt embernek kell elolvasnia.
+
+**A befagyasztott fájlok.** A `verification/Challenge.lean` és a `verification/ambiguities.md` egy elkülönített MI-munkamenetben készült, a tárhely ismerete nélkül. Hogy melyik modell írta őket, azt a szerző még nem közölte. A fájlok az `a7044b6` commitban kerültek a tárhelyre, mielőtt lefordítottuk volna őket, vagy bármit bizonyítottunk volna róluk. A specifikáció írójának adott szöveg (`vak-specifikacio.md`) nincs a tárhelyen.
+
+| Fájl | SHA-256 |
+| --- | --- |
+| `Challenge.lean` | `39ece2803e0ecaa60e76748a352f8fdcbe653dc3b22007c3a0b90d299a6ac264` |
+| `ambiguities.md` | `c9b5a19aee89ba731bc601c66f8d794281978cec6f74b822deee3f000aea2954` |
+
+**Az első fordítás eredménye.** A `Challenge.lean` nem fordul le (Lean 4.37.1, Mathlib v4.37.1). A hibák:
+
+```text
+129:27  failed to synthesize instance of type class  Primcodable (α × List ℕ)
+184:4   failed to synthesize instance of type class  Primcodable (List (QuestionProfile d Q))
+204:6   failed to synthesize instance of type class  Primcodable (List (QuestionProfile d Q))
+219:29  failed to synthesize instance of type class  Primcodable (List (QuestionProfile d Q))
+239:17  expected token
+```
+
+Az érintett állítások: 14., 19(a), 19(b), 21(a). A 2., 9., 10., 22(a) és 22(b) állításnál nincs hibaüzenet. A hibákat nem a Lean vagy a Mathlib verziója okozza: a két érintett Mathlib-rész a 2025. januári változatban is ugyanilyen volt. Ezért a fájlt nem módosítottuk; a javítás a specifikáció írójáé.
+
+**Ami emiatt nem készült el:** a hidak, a `Solution.lean`, az eltérések táblázata, a Comparator futtatása a specifikáción, az ellenpróbák és a `review.json`. A tárhely és a specifikáció egyezéséről ezért ma semmilyen gépi bizonyíték nincs.
+
+**Előkészítés.** A `lake comparator` homokozóval (bubblewrap) és a nanodával fut a fejlesztői gépen: egy játékpéldát elfogadott, az elrontott változatát elutasította.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).
