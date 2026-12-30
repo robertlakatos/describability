@@ -9,8 +9,9 @@
 > **[Játszd végig: Ember vagy gép?](https://describability.netlify.app/?lang=hu)** Tizennégy rövid próba egy mesében, amelyekben a cikk eredményeit magad is kipróbálhatod. Minden éjszaka végén ott vannak a hozzá tartozó tételek és a Lean-nevük. A játék szemlélteti az eredményeket, nem része a bizonyításoknak.
 
 [![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25763883-blue)](https://doi.org/10.5281/zenodo.25763883)
 
-Ez a projekt az „Árnyékok és tárgyak: a Turing-géppel való előállíthatóság megfigyelési határai”
+Ez a projekt az [„Árnyékok és tárgyak: a Turing-géppel való előállíthatóság megfigyelési határai”](https://doi.org/10.5281/zenodo.25763883)
 című cikk eredményeit ellenőrzi a [Lean 4](https://lean-lang.org/) tételbizonyítóban, a
 [Mathlib](https://github.com/leanprover-community/mathlib4) könyvtárra építve. A cikk minden
 számozott tétele, lemmája, állítása és következménye formalizálva van, átvett feltétel és
@@ -610,9 +611,16 @@ describability/
 ├── game/game-core.json     a játék véges adatai, a `lake exe gamecore` kimenete
 ├── GameCoreMain.lean         a kiíró program
 ├── assets/                   a játék borítóképei a két README-hez
+├── CITATION.cff              hogyan kell hivatkozni a cikkre
 ├── lakefile.toml
 └── lean-toolchain
 ```
+
+## Hogyan hivatkozz rá?
+
+Lakatos, R. (2026). *Shadows and Objects: Observational Limits on Producibility by Turing Machines* (1.0. változat). Preprint, Zenodo. https://doi.org/10.5281/zenodo.25763883
+
+A rekordban a cikk magyarul és angolul, a LaTeX-forrás és a közreműködést rögzítő közös munkanapló található. A preprintet szakmai bírálók még nem értékelték.
 
 ## Hivatkozások
 

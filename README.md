@@ -9,9 +9,10 @@
 > **[Play the game: Human or machine?](https://describability.netlify.app/?lang=en)** Fourteen short trials in a tale turn the results of the paper into something you can try. At the end of each night you find the theorems behind it and their Lean names. The game illustrates the results; it is not part of the proofs.
 
 [![Lean Action CI](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/robertlakatos/describability/actions/workflows/lean_action_ci.yml)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25763883-blue)](https://doi.org/10.5281/zenodo.25763883)
 
-This project checks the results of the paper "Shadows and Objects: Observational Limits on
-Producibility by Turing Machines" (Hungarian title: „Árnyékok és tárgyak: a Turing-géppel való
+This project checks the results of the paper ["Shadows and Objects: Observational Limits on
+Producibility by Turing Machines"](https://doi.org/10.5281/zenodo.25763883) (Hungarian title: „Árnyékok és tárgyak: a Turing-géppel való
 előállíthatóság megfigyelési határai”) in the [Lean 4](https://lean-lang.org/) theorem prover, building on the
 [Mathlib](https://github.com/leanprover-community/mathlib4) library. Every numbered theorem,
 lemma, proposition and corollary of the paper is formalized, without assumed hypotheses and
@@ -614,9 +615,16 @@ describability/
 ├── game/game-core.json     the finite data of the game, printed by `lake exe gamecore`
 ├── GameCoreMain.lean         the printing program
 ├── assets/                   cover images of the game for the two READMEs
+├── CITATION.cff              how to cite the paper
 ├── lakefile.toml
 └── lean-toolchain
 ```
+
+## How to cite
+
+Lakatos, R. (2026). *Shadows and Objects: Observational Limits on Producibility by Turing Machines* (version 1.0). Preprint, Zenodo. https://doi.org/10.5281/zenodo.25763883
+
+The record contains the paper in Hungarian and English, the LaTeX sources, and a shared work log of who contributed what. The preprint has not been peer reviewed.
 
 ## References
 
