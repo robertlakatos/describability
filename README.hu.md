@@ -19,7 +19,7 @@ számozott tétele, lemmája, állítása és következménye formalizálva van,
 is. A bizonyításokat a Lean kernele mellett két független ellenőrző is elfogadja. A definíciós
 választások egyenértékűsége a tankönyvi alakkal is bizonyított (Kleene normálforma-tétele, a
 Suslin–Kleene-tétel, a PA-kalkulus és a tankönyvi PA egyenértékűsége). Ami nincs formalizálva
-(a cikk egy irodalmi hivatkozása és a gépmodell választása), azt az 5. szakasz sorolja fel. A tárhely neve (`describability`) történeti: a cikk egy korábbi
+(a cikk egy irodalmi hivatkozása és a gépmodell választása), azt lent az 5. szakasz sorolja fel. A tárhely neve (`describability`) történeti: a cikk egy korábbi
 címéből származik.
 
 Részletes, körönkénti munkanapló és minden eltérés indoklása: [`REPORT.md`](REPORT.md).
@@ -41,8 +41,8 @@ véges megfigyelésekből arról, hogy egy viselkedés előállítható-e formá
 - **Hipotézis.** Viselkedések egy H halmaza, például „az ágens pontosan az igaz
   Π₁-mondatokat állítja”.
 - **Tesztelő módszer.** Egy M függvény a véges kezdőszeleteken, amely „igen”-t vagy „nem”-et
-  mond. A cikk két osztályt vizsgál: tetszőleges módszereket (3. szakasz) és kiszámítható
-  módszereket (4. szakasz).
+  mond. A cikk két osztályt vizsgál: tetszőleges módszereket (3.1. pont) és kiszámítható
+  módszereket (a 3.2. ponttól).
 - **Tesztelhetőségi fogalmak** (Kelly hierarchiája):
   - *biztosan igazolható:* ω ∈ H ⇔ M valamikor „igen”-t mond;
   - *biztosan cáfolható:* a komplementer biztosan igazolható;
@@ -68,11 +68,11 @@ véges megfigyelésekből arról, hogy egy viselkedés előállítható-e formá
      (9. tétel). Ezért egyetlen kiszámíthatatlan viselkedés előírása még határértékben sem
      igazolható.
    - Ha az ágens tanúsítványokat is ad, a határ eltolódik. Minden aritmetikus képesség
-     tanúsítható biztosan cáfolható hipotézissel (13. állítás, 14(a)).
+     tanúsítható biztosan cáfolható hipotézissel (13. állítás és 14. tétel).
    - Nem hiperaritmetikus képesség viszont semmilyen formátumban nem tanúsítható így
      (14(b), 15. következmény).
    - Megfordítva: minden hiperaritmetikus képesség tanúsítható effektíven biztosan cáfolható
-     hipotézissel (14. tétel, teljes jellemzés; ismert eredmény, lásd „Az eredmények eredete”).
+     hipotézissel (14(a) tétel; ismert eredmény, lásd „Az eredmények eredete”).
      A határ tehát pontosan a hiperaritmetikus függvényeknél húzódik.
 
 ---
@@ -82,7 +82,13 @@ véges megfigyelésekből arról, hogy egy viselkedés előállítható-e formá
 Az alábbi táblázat a cikk minden számozott eredményét a Lean-tételhez rendeli. A tételnevek a
 `Describability` névtérben vannak; a Cantor-téri rész a `Describability.CantorSpace` névtérben.
 
-### 3. szakasz: negatív eredmények
+Az itteni pont- és táblázatszámok a cikk megjelent, 1.0-s változatáéi
+([doi:10.5281/zenodo.25763883](https://doi.org/10.5281/zenodo.25763883)); a „B.9.” a cikk B. függelékének
+pontja, ott áll a pontos állítás. A „B.” utáni szám az állítás száma. Két szakszó eltér: a *tanúsítvány*
+a cikkben „tanú”, a *tanúsítási formátum* „tanúformátum”. A Lean-fájlok kommentjei korábbi kéziratok
+számozását követik; lásd lent: „Pontszámok a Lean-kommentekben”.
+
+### 1–6. tétel: a megfigyelés alapvető korlátai (3.1. pont; pontos állítások: B.1–B.6.)
 
 | A cikkben | Tartalom | Lean | Fájl |
 | --- | --- | --- | --- |
@@ -91,12 +97,12 @@ Az alábbi táblázat a cikk minden számozott eredményét a Lean-tételhez ren
 | 2. tétel | ¬K (nem kiszámítható) még határértékben sem igazolható | `thm2` | `Thm2.lean` |
 | 3. tétel | Chaitin: van c_F, amely fölött F semmilyen x-re nem bizonyítja, hogy KC(x) > c_F | `thm3`, `thm3_data`; bithosszal: `thm3_bits`, `thm3_bits_data`; minden additívan optimális gépre (a szokásos KC): `thm3_optimal`, `thm3_optimal_data`, `optimal_univ` | `Chaitin.lean`, `ChaitinOptimal.lean` |
 | 4. tétel (a) | A szabályos érme 1 valószínűséggel nem kiszámítható sorozatot ad | `thm4a`, `thm4a_ae` | `Coin.lean` |
-| 4. tétel (b) | Amit véletlent használó gép pozitív valószínűséggel előállít, az kiszámítható | `thm4b` | `Thm4bc.lean` |
+| 4. tétel (b) | Amit véletlent használó gép pozitív valószínűséggel előállít, az kiszámítható | `thm4b`; a megfordítása: `thm4b_converse` | `Thm4bc.lean` |
 | 4. tétel (c) | Nem kiszámítható f-re KK_f nem biztosan igazolható, és véletlent használó gép 0 valószínűséggel valósítja meg | `thm4c` | `Thm4bc.lean` |
 | 5. tétel | Megszámlálható sok kivétellel egyetlen p torzítású érme törvénye sem írható le egy rögzített formális nyelvben | `thm5` | `Coin.lean` |
 | 6. tétel | Minden törvényhez, n-hez és ε > 0-hoz van kiszámítható törvény, amelynek első n megfigyelése legfeljebb ε teljes variációs távolságra van | `thm6`, `thm6_event` | `FiniteRes.lean` |
 
-### 4. szakasz: kiszámítható tesztelők
+### 7–12. állítás: kiszámítható tesztelők (3.2. pont; pontos állítások: B.7–B.12.)
 
 | A cikkben | Tartalom | Lean | Fájl |
 | --- | --- | --- | --- |
@@ -114,7 +120,7 @@ A `Pi1Enum.*` tételek a Π₁-mondatok *tetszőleges* kiszámítható, minden �
 felsorolására szólnak (a cikk „egy rögzített kiszámítható felsorolás”-a), a `SentEnum.*`
 tételek pedig a mondatok tetszőleges kiszámítható, ismétlés nélküli felsorolására.
 
-A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
+A 12. állítás táblázata (a cikk 4. táblázata), ahogy a Lean-tételek kimondják:
 
 | | minden gépet kizár | eff. biztosan cáfolható | eff. határértékben cáfolható | eff. határértékben igazolható |
 | --- | --- | --- | --- | --- |
@@ -123,14 +129,15 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 | H3 | igen | nem | igen | nem |
 | H4 | igen | igen | igen | igen |
 
-### 4.4–4.5. szakasz: tanúsítványok
+### 13–15. állítás: tanúsítványok (3.3. pont; pontos állítások: B.13–B.15.)
 
 | A cikkben | Tartalom | Lean | Fájl |
 | --- | --- | --- | --- |
 | 13. állítás | A Tarski-tanúkkal megadott H5 egyelemű, eff. biztosan cáfolható, és minden gépet kizár; χ_TA-nak van ilyen formátuma | `prop13_singleton`, `prop13_refutable`, `prop13_excludes`, `prop13_format`; a cikk ábrázolásában (y ∈ ℕ^ℕ, σ-felsorolás) `SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP` | `Prop13.lean`, `Arith.lean`, `Tarski.lean`, `Reindexing.lean` |
-| 14. tétel (a) | Minden aritmetikus f-nek van eff. biztosan cáfolható tanúsítási formátuma | `thm14a`; a cikk ábrázolásában `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
+| 14. tétel (a) | Minden hiperaritmetikus f-nek van eff. biztosan cáfolható tanúsítási formátuma | `thm14_converse` | `Thm14Converse.lean` |
 | 14. tétel (b) | Nem hiperaritmetikus f-nek nincs Σ¹₁ (így eff. biztosan cáfolható vagy határértékben igazolható) hipotézisű formátuma | `thm14b`, `thm14b_special` | `Hyp1.lean` |
-| 14. tétel, teljes jellemzés (a (b) megfordítása) | Minden hiperaritmetikus f-nek van eff. biztosan cáfolható formátuma; így f pontosan akkor hiperaritmetikus, ha van ilyen formátuma; ugyanez határértékben igazolható és Σ¹₁ formátumokra | `thm14_converse`, `thm14_iff`, `thm14_iff_limit`, `thm14_iff_sigma11` | `Thm14Converse.lean`, `PaperSupplement.lean` |
+| 14. tétel, a (b) utáni jellemzés | f pontosan akkor hiperaritmetikus, ha van eff. biztosan cáfolható formátuma; ugyanez határértékben igazolható és Σ¹₁ formátumokra | `thm14_iff`, `thm14_iff_limit`, `thm14_iff_sigma11` | `Thm14Converse.lean`, `PaperSupplement.lean` |
+| B.14., aritmetikus eset (az (a) bizonyításában) | Aritmetikus f-hez már a H5 hipotézis is ilyen formátumot ad | `thm14a`; a cikk ábrázolásában `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
 | 15. következmény, W | A kiszámítható jólrendezések felismerésének nincs ilyen formátuma | `cor15` | `Hyp2.lean` |
 | 15. következmény, O | Kleene O felismerésének sincs | `cor15_O` | `Hyp3.lean` |
 
@@ -138,23 +145,23 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 
 | A cikkben | Lean | Fájl |
 | --- | --- | --- |
-| H4 (PA teljes bővítései) kontinuum számosságú | `H4_card` | `Remarks.lean` |
-| H3 = H1 ∩ H2 = {χ_T} | `H3_eq_inter` | `Remarks.lean` |
-| H2 és H3 topologikusan zárt, nem kiszámítható módszerrel biztosan cáfolható | `H2_closed_refutable`, `H3_closed_refutable` | `Remarks.lean` |
-| Ha f nem kiszámítható, minden formátumának hipotézise kizárja a gépeket | `certFormat_excludes` | `Remarks.lean` |
-| Korlátlan válaszokra a 9. tétel nem érvényes (megállási idős ellenpélda) | `unbounded_counterexample` | `Remarks.lean` |
-| χ_TA nem kiszámítható (a cikkben Tarskira hivatkozó lépés) | `chiTA_not_computable` | `Arith.lean` |
-| Tarski: az aritmetikai igazság nem definiálható | `tarski_undefinability`, `tarski_TA_not_definable` | `Undefinability.lean` |
-| 2.4.: biztosan igazolható = nyílt (mindkét irány); a topologikus korlátok effektív módszerekre is érvényesek | `surelyVerifiable_iff_isOpen`, `surelyVerifiable_of_eff`, `limitVerifiable_of_eff` | `Background.lean` |
-| 2.5.: Π⁰₁-osztályok = kiszámítható fák ágai; van nem üres Π⁰₁-osztály kiszámítható elem nélkül | `pi01_iff_tree`, `exists_pi01_no_computable` | `Background.lean` |
-| 4.4.: a 7. lemma ℕ^ℕ-ben; Π⁰₁ ⇔ eff. biztosan cáfolható | `lemma7a_N`, `lemma7b_N`, `effSurelyRefutableN_iff_pi01` | `Background.lean` |
-| 10. köv. utáni megjegyzés: a 8. lemma és a 9. tétel véges ábécére | `Alphabet.lemma8_fin`, `Alphabet.thm9_limit_fin`, `Alphabet.thm9_refutable_fin` | `FiniteAlphabet.lean` |
-| Π₁-kvantorblokk egyetlen ∀-ra vonható | `pi1_block` | `Enumerations.lean` |
-| H4 a σ-felsorolással is kontinuum számosságú | `SentEnum.H4P_card` | `Reindexing.lean` |
-| A 14(a) és 14(b) összhangja: minden aritmetikus függvény hiperaritmetikus | `hyperarithmetic_of_arithmetic` | `Hyp1.lean` |
-| W és O Π¹₁-teljes (Π¹₁-nehéz és Π¹₁-beli) | `pi11_complete_W`, `pi11_complete_O` | `Hyp3.lean`, `Pi11Complete.lean` |
+| B.12.: H4 (PA teljes bővítései) kontinuum számosságú | `H4_card` | `Remarks.lean` |
+| B.12.: H3 = H1 ∩ H2 = {χ_T} | `H3_eq_inter` | `Remarks.lean` |
+| B.12.: H2 és H3 topologikusan zárt, nem kiszámítható módszerrel biztosan cáfolható | `H2_closed_refutable`, `H3_closed_refutable` | `Remarks.lean` |
+| B.13.: ha f nem kiszámítható, minden formátumának hipotézise kizárja a gépeket | `certFormat_excludes` | `Remarks.lean` |
+| B.9., „A válaszformátum szerepe”: korlátlan válaszokra a 9. tétel nem érvényes (megállási idős ellenpélda) | `unbounded_counterexample` | `Remarks.lean` |
+| B.13.: χ_TA nem kiszámítható (a megállási problémára való visszavezetéssel, ahogy a cikkben) | `chiTA_not_computable` | `Arith.lean` |
+| A.5., C.3.: az aritmetikai igazság nem definiálható (Tarski) | `tarski_undefinability`, `tarski_TA_not_definable` | `Undefinability.lean` |
+| A.3.: biztosan igazolható = nyílt (mindkét irány); a topologikus korlátok effektív módszerekre is érvényesek | `surelyVerifiable_iff_isOpen`, `surelyVerifiable_of_eff`, `limitVerifiable_of_eff` | `Background.lean` |
+| A.5.: Π⁰₁-osztályok = kiszámítható fák ágai; van nem üres Π⁰₁-osztály kiszámítható elem nélkül | `pi01_iff_tree`, `exists_pi01_no_computable` | `Background.lean` |
+| B.13.: a 7. lemma ℕ^ℕ-ben; Π⁰₁ ⇔ eff. biztosan cáfolható | `lemma7a_N`, `lemma7b_N`, `effSurelyRefutableN_iff_pi01` | `Background.lean` |
+| B.9., „A válaszformátum szerepe”: a 8. lemma és a 9. tétel véges ábécére | `Alphabet.lemma8_fin`, `Alphabet.thm9_limit_fin`, `Alphabet.thm9_refutable_fin` | `FiniteAlphabet.lean` |
+| C.2.: Π₁-kvantorblokk egyetlen ∀-ra vonható | `pi1_block` | `Enumerations.lean` |
+| B.12.: H4 a σ-felsorolással is kontinuum számosságú | `SentEnum.H4P_card` | `Reindexing.lean` |
+| B.14.: minden aritmetikus függvény hiperaritmetikus (a H5-ből kapott formátum és a 14(b) együtt) | `hyperarithmetic_of_arithmetic` | `Hyp1.lean` |
+| B.15., C.3.: W és O Π¹₁-teljes (Π¹₁-nehéz és Π¹₁-beli) | `pi11_complete_W`, `pi11_complete_O` | `Hyp3.lean`, `Pi11Complete.lean` |
 
-### A definíciós választások egyenértékűsége a tankönyvi alakkal
+### A definíciós választások egyenértékűsége a tankönyvi alakkal (C.2., C.3.)
 
 | Állítás | Lean | Fájl |
 | --- | --- | --- |
@@ -163,12 +170,7 @@ A 12. állítás táblázata, ahogy a Lean-tételek kimondják:
 | Σ¹₁-korlátossági tétel | `Hyper.boundedness` | `Hyperarithmetic3.lean` |
 | A projekt PA-kalkulusa és a tankönyvi Hilbert-PA ugyanazokat a mondatokat bizonyítja | `PAEquiv.pa_equivalence` | `PAEquiv5.lean` |
 
-### A 16–21. tétel a cikk számozása szerint
-
-A Lean-fájlok kommentjei és az alábbi táblázatok a cikk egy korábbi változatának pontszámait
-használják. Az 1.0-s változatban (2026. december) az „5.3. A” a 4.5., az „5.3. B” a 4.6., az „5.3. C”
-a 4.7. pont, a véletlent használó bíró a 4.8. pont, a statisztikai Bell-tanúsítás pedig a 4.7. pontban
-van.
+### 16–22. tétel (3.4–3.6. pont; pontos állítások: B.16–B.22.)
 
 | A cikkben | Tartalom | Lean |
 | --- | --- | --- |
@@ -178,40 +180,68 @@ van.
 | 19. tétel | Bell-típusú tanúsítás hibátlan játékkal | C táblázat; a (c) pontos alakja: `local_wins_iff` |
 | 20. tétel | Ugyanez a megnyert fordulók arányával | E táblázat |
 | 21. tétel | Véletlent használó bíró; a teljes 10. következmény: `random_cor10` | D táblázat |
-| 3. táblázat | A 19–20. tételben nem szereplő cellák | `wins_not_surelyVerifiable`, `wins_effLimitVerifiable`, `rateSup_not_surely`, `unguessable_not_surely`, `stochastic_not_surely` |
+| 22. tétel | A „gép” irány: K és az „x-ből kiszámítható” hipotézis; a tétel után az igaz mondatok sorozata: `Lucas.lucas` | `K_limitVerifiable`, `exists_cone`, `K_not_effLimitVerifiable`, `same_kind`, `effTwoSided_K_iff`, `K_not_effAlmostSure`, `almostSure_asymmetry`, `HighOracle.K_effLimitVerifiableRel_iff`, `HighOracle.K_verifiable_from_halting` |
+| B1. táblázat | A 19–20. tételben nem szereplő cellák | `wins_not_surelyVerifiable`, `wins_effLimitVerifiable`, `rateSup_not_surely`, `unguessable_not_surely`, `stochastic_not_surely` |
 
-**Ahol a Lean-tételnek olyan feltétele van, amelyet a cikk 1.0-s változata nem mond ki.** A pontos
-állítás a Lean-beli; a feltétel nélkül a mondat egy elfajuló esetben hamis.
+**Feltételek, amelyeket a formalizálás mutatott ki.** Nyolc feltétel hiányzott a cikk egy korábbi, meg
+nem jelent kéziratából; a Lean-állításokkal való összevetés mutatta meg, hogy szükség van rájuk, mert
+nélkülük a mondat egy elfajuló esetben hamis. A megjelent 1.0-s változat mind a nyolcat kimondja.
 
-| A cikkben | Hiányzó feltétel | Miért kell |
-| --- | --- | --- |
-| 4(c) tétel, 10. következmény, KK_f | f csak 0 és 1 értéket vesz fel | különben KK_f üres |
-| 12. állítás, H4 | a mondatok felsorolása ismétlés nélküli | ismétlésnél véges szelet nem mutatja meg, hogy egy mondatot sosem állít |
-| 18(c) állítás, utolsó mondat | H-ban semmi sem számítható ki x-ből | a „minden gépet kizár” önmagában kevés: H = {x} egy nem kiszámítható 0–1 sorozatra |
-| 19. és 20. tétel | véges sok kérdés és válasz | végtelen sokra a 19(a) következtetése elromolhat |
-| 19(c) tétel | minden kérdést megnyer valamelyik táblázat | `local_wins_iff` (pontos alak), `local_wins_fails` (ellenpélda) |
-| 19(d) tétel | legalább két kérdés | `unguessable_one_question` (ellenpélda) |
-| 20(e) tétel, tagadó részek | egy forduló megnyerhető és el is veszíthető | különben az arány állandó |
-| 21(e) tétel | az egyes kérdések választása is esemény | `MeasurableRule` az `exists_passive`-ban |
+| Állítás | Feltétel | Hol áll a megjelent cikkben | Miért kell |
+| --- | --- | --- | --- |
+| 4(c) tétel, 10. következmény, KK_f | f csak 0 és 1 értéket vesz fel | A.1. | különben KK_f üres |
+| 12. állítás, H4 | a mondatok felsorolása ismétlés nélküli | A.1. | ismétlésnél véges szelet nem mutatja meg, hogy egy mondatot sosem állít |
+| 18(c) állítás, utolsó mondat | H-ban semmi sem számítható ki x-ből | B.18. (c) | a „minden gépet kizár” önmagában kevés: H = {x} egy nem kiszámítható 0–1 sorozatra |
+| 19. és 20. tétel | véges sok kérdés és válasz | A.7. | végtelen sokra a 19(a) következtetése elromolhat |
+| 19(c) tétel | minden kérdést megnyer valamelyik táblázat | B.19. (c) | `local_wins_iff` (pontos alak), `local_wins_fails` (ellenpélda) |
+| 19(d) tétel | legalább két kérdés | B.19. (d) | `unguessable_one_question` (ellenpélda) |
+| 20(e) tétel, tagadó részek | egy forduló megnyerhető és el is veszíthető | B.20. (e) | különben az arány állandó |
+| 21(e) tétel | az egyes kérdések választása is esemény | A.6. | `MeasurableRule` az `exists_passive`-ban |
 
-### 5.3. szakasz: három továbblépési irány
+### Pontszámok a Lean-kommentekben
+
+A Lean-fájlok kommentjei korábbi, meg nem jelent kéziratok számozását követik; az állítások száma (1–22.)
+ugyanaz. A megfelelő helyek a megjelent változatban:
+
+| A kommentekben | Tartalom | Megjelent cikk: eredmény | Megjelent cikk: pontos állítás |
+| --- | --- | --- | --- |
+| 2.2., 2.3. | a modell, a K hipotézis | 2.1. | A.1. |
+| 2.4. | tesztelési fogalmak | 2.2. | A.3. |
+| 2.5. | Π⁰₁-osztályok; a rögzített univerzális gép (`ChaitinOptimal.lean`) | 2.3. | A.5.; B.3. |
+| 3., 3.1–3.6. | 1–6. tétel | 3.1. | B.1–B.6. |
+| 4.1–4.3. | 7–12. állítás | 3.2. | B.7–B.12. |
+| 4.4. | 13–15. állítás, tanúsítványok | 3.3. | B.13–B.15. |
+| 5.3., első irány; 4.5. a `GameCore.lean`-ben | 16–17. tétel | 3.4. | B.16–B.17. |
+| 5.3., második irány; 4.6. | 18. állítás | 3.4. | B.18. |
+| 5.3., harmadik irány; 4.7. | 19–20. tétel | 3.5. | B.19–B.20. |
+| 4.5. és 5.8. a `RandomJudge.lean`-ben és a `RandomInteractive.lean`-ben; 4.8. | 21. tétel | 3.6. | B.21. |
+| 5.8. a `BellStat.lean`-ben és a `BellStatRandom.lean`-ben | 20. tétel | 3.5. | B.20. |
+| `MachineSide.lean`, `HighOracle.lean`, `Lucas.lean` (pontszám nélkül) | 22. tétel | 3.6. | B.22. |
+| 14(a) a `Prop13.lean`-ben, a `Hyp1.lean`-ben és a `Reindexing.lean`-ben | aritmetikus f tanúsítása | 3.3. | B.14., az (a) bizonyításában |
+| „a 14(b) megfordítása” | hiperaritmetikus f tanúsítása | 3.3. | B.14., 14(a) tétel |
+| 2. táblázat | a négy hipotézis | 4. táblázat | B.12. |
+| 3. táblázat | mit ellenőrizhet a bíró | – | B1. táblázat |
+| A1. táblázat | a Lean-megfelelők | – | C.1. |
+| B.10. függelék | a kockát dobó ellenőr | – | E.10. |
+
+### 16–19. állítás: kérdező bíró, orákulum, elkülönített eszközök (3.4–3.5. pont)
 
 Minden sor címkéje „helyes” (gépileg bizonyított); az utolsó oszlop azt adja hozzá, amit az
 irodalomkeresés talált. A „nem találtunk előzményt” csak ennyit jelent: nem tudjuk, új-e.
 
-**A. Interaktív megfigyelés** (`Interactive.lean`). A bíró minden kérdést az eddigi átirat alapján
+**A. Interaktív megfigyelés** (B.16–B.17.; `Interactive.lean`). A bíró minden kérdést az eddigi átirat alapján
 választ. Az emlékezet nélküli válaszadó σ : ℕ → α; az emlékező az összes eddigi kérdés listájára
 válaszol.
 
 | Tartalom | Lean | Irodalom |
 | --- | --- | --- |
-| Emlékezet nélküli válaszadó: az alkalmazkodó kérdezés pontosan azt igazolja vagy cáfolja, amit a passzív megfigyelés, biztosan és határértékben, tetszőleges és kiszámítható bíróra is | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff` | nem találtunk előzményt; elemi |
+| Emlékezet nélküli válaszadó: az alkalmazkodó kérdezés pontosan azt igazolja vagy cáfolja, amit a passzív megfigyelés, biztosan és határértékben, tetszőleges és kiszámítható bíróra is | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff` | ismert eredmény változata: Kelly (1996), 14.9. állítás, 367–368. o. (kísérletező és passzív vizsgálat) |
 | Az 1., 2., 9., 14. tétel és a 10. következmény interaktív bíróra | `int_thm1a`, `int_thm1b`, `int_thm2`, `int_thm9`, `int_cor10`, `int_cor10_singleton`, `int_thm14_iff` | az előző sor következményei |
 | Emlékező válaszadó: a bíró a válaszadóról pontosan azt tesztelheti, ami a hozzá érkező válaszsorozatról passzívan tesztelhető | `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff` | nem találtunk előzményt; elemi |
 | Emlékezettel a válaszadó egészének kiszámíthatósága a végtelen átiratból sem látszik | `memory_invisible`, `memory_global` | nem találtunk előzményt; elemi |
 | Igen–nem válaszokra az 1(a), a 2. és a 9. tétel emlékezettel; a 14. tétel emlékezettel, biztos cáfolásra; ha a bíró nem indíthatja újra a válaszadót, egyetlen válaszadót sem tud kijelölni, kiszámíthatót sem; a 2. tétel olyan bíróra, aki a válaszadót újraindíthatja | `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_singleton`, `rewind_thm2` | nem találtunk előzményt |
 
-**B. A topologikus és az effektív tesztelhetőség közötti rés** (`Oracle.lean`, `OracleThm14.lean`).
+**B. A topologikus és az effektív tesztelhetőség közötti rés** (B.18.; `Oracle.lean`, `OracleThm14.lean`).
 A bíró egy x orákulumot használhat.
 
 | Tartalom | Lean | Irodalom |
@@ -224,7 +254,7 @@ A bíró egy x orákulumot használhat.
 | Alkalmas bíró számára minden függvény tanúsítható; a 15. következmény (O) orákulummal nem marad meg | `every_function_certifiable`, `oracle_goes_beyond`, `oracle_goes_beyond_chiO` | az előző sor következménye |
 | ℕ^ℕ-ben a χ ≤_T x egyenértékűség kiszámítható x-re nem igaz; a biztos cáfolás felső korlátja: „x-ben hiperaritmetikus” | `baire_singleton`, `baire_gap`, `baire_gap_nat` | ismert: Moschovakis (2009), 3E.16 |
 
-**C. Bell-típusú feltevések** (`Bell.lean`, `BellRandom.lean`). Elkülönített eszközök fordulónként
+**C. Bell-típusú feltevések** (B.19.; `Bell.lean`, `BellRandom.lean`). Elkülönített eszközök fordulónként
 válaszolnak; a lokális modell a múlthoz egy választáblázatot rendel. „Kitalálhatatlan” bemenet:
 minden kiszámítható tippelő szabály legalább egyszer eltalálja.
 
@@ -237,13 +267,12 @@ minden kiszámítható tippelő szabály legalább egyszer eltalálja.
 | „Minden fordulót megnyernek”: csak cáfolható, véglegesen sosem igazolható | `wins_refutable`, `wins_not_surelyVerifiable` | elemi |
 | Ha minden kérdés valószínűsége pozitív, a független véletlen bemenet 1 valószínűséggel kitalálhatatlan; egy előre rögzített lokális modell, akár gép, akár nem, 1 valószínűséggel veszít | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | a szokásos Bell-érv |
 
-### A 4.5. és a 4.7. pont: a véletlent használó bíró és a zajtűrő Bell-tanúsítás
+### 20. és 21. tétel: a zajtűrő Bell-tanúsítás és a véletlent használó bíró (3.5–3.6. pont)
 
-A cikk 5.8. pontjában megnevezett két nyitott kérdés. Itt is minden sor gépileg bizonyított, és a
-„nem találtunk előzményt” nem jelenti, hogy az állítás új. (A fenti A. és C. irány a cikk jelenlegi
-változatában a 4.5. és a 4.7. pont.)
+Két kérdés, amelyet a cikk egy korábbi kézirata nyitva hagyott. Itt is minden sor gépileg bizonyított, és a
+„nem találtunk előzményt” nem jelenti, hogy az állítás új.
 
-**D. A véletlent használó bíró** (`RandomJudge.lean`, `RandomInteractive.lean`). A bíró érmét dob;
+**D. A véletlent használó bíró** (21. tétel, B.21.; `RandomJudge.lean`, `RandomInteractive.lean`). A bíró érmét dob;
 minden ítélete esemény. „Kétoldali p-igazolás”: H-n a bíró legalább p, H-n kívül legfeljebb 1 − p
 valószínűséggel állapodik meg az „igen”-nél. „Egyoldali”: H-n kívül 0 valószínűséggel.
 
@@ -257,7 +286,7 @@ valószínűséggel állapodik meg az „igen”-nél. „Egyoldali”: H-n kív
 | A 16. tétel megmarad (megszámlálható válaszhalmaz, mérhető kérdezési szabály): a kérdező, véletlent használó bíró helyettesíthető passzívval, ugyanazzal a „megállapodik” eseménnyel | `exists_passive`, `intGap_iff`, `intEffGap_iff`, `int_random_notK` | nem találtunk előzményt; elemi |
 | Ha az ítéletek nem események, a „megállapodik az igennél” nem feltétlenül Borel-esemény | `settles_not_measurable` | elemi |
 
-**E. Zajtűrő, statisztikai Bell-tanúsítás** (`BellStat.lean`, `BellStatRandom.lean`). c(G, ν) a
+**E. Zajtűrő, statisztikai Bell-tanúsítás** (20. tétel, B.20.; `BellStat.lean`, `BellStatRandom.lean`). c(G, ν) a
 klasszikus érték: egy táblázat legnagyobb várható nyerése (egyenletes kérdésekkel a CHSH-nál és a
 GHZ-nél 3/4). A bemenet „ν-sztochasztikus”, ha minden kiszámítható szabály, amely a következő
 fordulóra egy kérdés*halmazt* nevez meg, o(n) hibával legalább a várható számú találatot éri el.
@@ -272,7 +301,7 @@ fordulóra egy kérdés*halmazt* nevez meg, o(n) hibával legalább a várható 
 | Az ár: ha egyik kérdés súlya sem 1, a sztochasztikus bemenet nem kiszámítható, és a feltevés határértékben sem igazolható | `stochastic_not_computable`, `stochastic_not_limitVerifiable` | rokon: Ki & Linton (1994); ebben az alakban nem találtunk előzményt |
 | „Az arány tartósan c fölött van” (alsó határérték, c racionális) határértékben igazolható, de 0 ≤ c < 1-re határértékben nem cáfolható, és biztosan sem nem igazolható, sem nem cáfolható; a „minden fordulót megnyernek” biztosan cáfolható, ezért határértékben is igazolható | `rate_effLimitVerifiable`, `rate_not_limitRefutable`, `rate_not_surely`, `wins_refutable`, `wins_effLimitVerifiable` | elemi |
 
-### A másik oldal: „a válaszadó gép”
+### 22. tétel: „a válaszadó gép” (3.6. pont; B.22.)
 
 A 2. tétel a ¬K hipotézisről szól: „a válaszadó nem gép”. Ez a rész magáról K-ról szól, és arról,
 hogyan viszonyulnak az eredmények Kellyhez (1996); a fejezetszámok a könyv saját számai (a bevezetés
@@ -305,22 +334,22 @@ a Lean fordítóján is múlik. Az éjszakák táblázata a `REPORT.md`-ben van 
 | --- | --- | --- |
 | 10. következmény, egyelemű eset | `CantorSpace.cor10`, `CantorSpace.cor10_singleton` | Kelly & Schulte (1995), Lemma 7.B.4 |
 | 13. állítás (igazság + legkisebb tanúk, Π⁰₁-szingleton) | `prop13_singleton`, `prop13_refutable`, `prop13_excludes` | Kelly & Schulte (1995), Lemma 7.C.5–7.C.6; a szerzők Hilbert és Bernays klasszikus eredményére vezetik vissza (30. o.), és a bizonyításban Hinman (1978, 4.3. tétel) kifejtését követik; itt az aritmetika mondataira és a Tarski-féle igazságfeltételekre fogalmazva |
-| 14(b), egyelemű aritmetikus eset | `thm14b` | Kelly & Schulte (1995), Lemma 9.2 |
+| 14(b) tétel, egyelemű aritmetikus eset | `thm14b` | Kelly & Schulte (1995), Lemma 9.2 |
 | 14. tétel, teljes jellemzés | `thm14_converse`, `thm14_iff` | ismert: Monin & Patey (2019); Kihara, Marcone & Pauly (2020), Corollary 3.3 (Π⁰₁-szingleton eleme hiperaritmetikus) |
-| 4.2. megjegyzés (korlátlan válaszok) | `unbounded_counterexample` | összhangban Kelly & Schulte (1995), Theorem 5.1 (végtelen megfigyelési ábécé) |
+| B.9., korlátlan válaszok | `unbounded_counterexample` | összhangban Kelly & Schulte (1995), Theorem 5.1 (végtelen megfigyelési ábécé) |
 | 9. tétel | `CantorSpace.thm9_limit`, `thm9_refutable` | Kreisel (1959) megfigyelésének következménye (megszámlálható Π⁰₁-osztálynak van kiszámítható eleme; Cenzer 1999); a nem egyelemű mechanizmus-hipotézisekre való alkalmazás a cikké |
-| 1–6. tétel | lásd a cikk A. függelékét | ismert eredmények alkalmazásai vagy elemiek |
-| 5.3., interaktív megfigyelés | `intSurelyVerifiable_iff` … `int_thm14_iff`, `memory_surely_iff` … `memory_thm14_iff`, `rewind_thm2` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e; a kérdésfelvetés Turing (1950), Block (1981), Kelly (1996) és Angluin (1988) nyomán |
-| 5.3., topologikus = orákulumra relatíve effektív | `surely_iff_exists_oracle`, `limit_iff_exists_oracle` | ismert: Moschovakis (2009), 3E.4. tétel |
-| 5.3., egyetlen viselkedés orákulumigénye | `singleton_refutable_iff`, `singleton_limit_iff`, `baire_singleton`, `baire_gap` | ismert: az izolált elemről szóló eredmény relativizálva (Cenzer 1999); Moschovakis (2009), 3E.16, 4A.8 |
-| 5.3., 14. tétel orákulumra relatíve | `thm14_rel_iff` | ismert: Moschovakis (2009), 4A.8 és 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
-| 5.3., Bell-típusú tanúsítás | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016, 2017) eredményeivel, más feltevések mellett |
-| 5.3., a bemenetre tett feltevés pontos alakja | `localMachine_iff`, `chsh_iff`, `ghz_iff` | gépileg bizonyított; az egyik irány Bendersky és mtsai (2016) kiszámíthatósági kiskapuja; az egyenértékűségre nem találtunk előzményt, nem tudjuk, új-e |
-| 4.5./5.8., véletlent használó bíró | `cutpoint_limitVerifiable`, `cutpoint_eff`, `twoSided_iff`, `effTwoSided_iff`, `twoSided_notK_iff` | gépileg bizonyított; véges automatákra a topologikus rész Chadha, Sistla & Viswanathan (2011) 3.2. lemmája; rokon Pitt (1989); az általános és az effektív alakra nem találtunk előzményt, nem tudjuk, új-e |
-| 4.5./5.8., igazolás 1 valószínűséggel | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | gépileg bizonyított; a Π⁰₃ osztály és K ∈ Σ⁰₃ megvan Kellynél (1996, 4.22., 7.9(c), 7.12. állítás); az érmét dobó bíróra nem találtunk előzményt, nem tudjuk, új-e |
-| K, fokozatos igazolás, {χ_TA}, magas orákulumok | `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lean` | lásd az előző szakasz táblázatát |
-| 4.7./5.8., statisztikai Bell-tanúsítás | `certify_stat`, `certifies_stat_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016); az egyetlen rögzített modellre vonatkozó becslés (`fixed_model_tail`) ismert típusú (Gill 2003; Bierhorst 2014) |
-| 4.7./5.8., a bemenetre tett feltevés pontos alakja, statisztikai | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_only_uniform` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e |
+| 1–6. tétel | lásd a cikk D.1. pontját | ismert eredmények alkalmazásai vagy elemiek |
+| 16–17. tétel, interaktív megfigyelés | `intSurelyVerifiable_iff` … `int_thm14_iff`, `memory_surely_iff` … `memory_thm14_iff`, `rewind_thm2` | 16. tétel: Kelly (1996) 14.9. állításának változata; 17. tétel: a cikk D.1. pontja szerint a (c) rész rokona megvan Kelly (1996) 14. fejezetében, a pontos állításokra nem találtunk előzményt; a kérdésfelvetés Turing (1950), Block (1981), Kelly (1996) és Angluin (1988) nyomán |
+| 18(a) állítás, topologikus = orákulumra relatíve effektív | `surely_iff_exists_oracle`, `limit_iff_exists_oracle` | ismert: Moschovakis (2009), 3E.4. tétel |
+| 18(c), (e) állítás, egyetlen viselkedés orákulumigénye | `singleton_refutable_iff`, `singleton_limit_iff`, `baire_singleton`, `baire_gap` | ismert: az izolált elemről szóló eredmény relativizálva (Cenzer 1999); Moschovakis (2009), 3E.16, 4A.8 |
+| 18(d) állítás, 14. tétel orákulumra relatíve | `thm14_rel_iff` | ismert: Moschovakis (2009), 4A.8 és 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
+| 19(a) tétel, Bell-típusú tanúsítás | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016, 2017) eredményeivel, más feltevések mellett |
+| 19(b) tétel, a bemenetre tett feltevés pontos alakja | `localMachine_iff`, `chsh_iff`, `ghz_iff` | gépileg bizonyított; az egyik irány Bendersky és mtsai (2016) kiszámíthatósági kiskapuja; az egyenértékűségre nem találtunk előzményt, nem tudjuk, új-e |
+| 21(a), (b) tétel, véletlent használó bíró | `cutpoint_limitVerifiable`, `cutpoint_eff`, `twoSided_iff`, `effTwoSided_iff`, `twoSided_notK_iff` | gépileg bizonyított; véges automatákra a topologikus rész Chadha, Sistla & Viswanathan (2011) 3.2. lemmája; rokon Pitt (1989); az általános és az effektív alakra nem találtunk előzményt, nem tudjuk, új-e |
+| 21(c) tétel, igazolás 1 valószínűséggel | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | gépileg bizonyított; a Π⁰₃ osztály és K ∈ Σ⁰₃ megvan Kellynél (1996, 4.22., 7.9(c), 7.12. állítás); az érmét dobó bíróra nem találtunk előzményt, nem tudjuk, új-e |
+| 22. tétel (K, {χ_TA}, magas orákulumok); fokozatos igazolás (B.21.) | `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lean` | lásd a „22. tétel” alatti táblázatot |
+| 20(a), (c) tétel, statisztikai Bell-tanúsítás | `certify_stat`, `certifies_stat_ae` | gépileg bizonyított; rokon Bendersky és mtsai (2016); az egyetlen rögzített modellre vonatkozó becslés (`fixed_model_tail`) ismert típusú (Gill 2003; Bierhorst 2014) |
+| 20(b) tétel, a bemenetre tett feltevés pontos alakja, statisztikai | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_only_uniform` | gépileg bizonyított; nem találtunk előzményt, nem tudjuk, új-e |
 
 A matematikai eredmények túlnyomó része ismert, vagy ismert eredmények változata. A cikk saját
 hozzájárulása (tudomásunk szerint): a H1–H4 mechanizmus-hipotézisek besorolása (12. állítás),
@@ -389,16 +418,16 @@ szükséges mértékig a projekt építi fel.
   - Sűrűségi lemma a mérték külső regularitásából: pozitív mértékű halmaznak van olyan
     cilindere, amelyben relatív mértéke > 1/2.
   - x(n) ezután kereséssel kiszámítható.
-- **14(b) tétel** (`Hyp1.lean`). A cikk korábbi változata Kreisel bázistételét használta; a
-  jelenlegi változat ugyanazt a közvetlen Σ¹₁-érvet használja, mint a formalizálás
+- **14(b) tétel** (`Hyp1.lean`). A cikk egy korai kézirata Kreisel bázistételét használta; a
+  megjelent változat ugyanazt a közvetlen Σ¹₁-érvet használja, mint a formalizálás
   (`hyperarithmetic_of_format`), a Suslin–Kleene-tétellel együtt. Mivel Φ^y = f minden y ∈ H-ra, f gráfja és komplementere is közvetlenül Σ¹₁, tehát f
   hiperaritmetikus (Δ¹₁).
-- **14. tétel, teljes jellemzés (a (b) megfordítása)** (`Thm14Converse.lean`). f gráfja Σ¹₁:
+- **14(a) tétel és a teljes jellemzés** (`Thm14Converse.lean`). f gráfja Σ¹₁:
   f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A viselkedés minden n-re egy értéket és hozzá egy z tanút
   hordoz; H = „minden értéknek érvényes tanúja van” Π⁰₁-osztály, nem üres (a valódi értékek a
   tanúikkal), és minden eleme pontosan f-et hordozza.
-- **15. következmény** (`Hyp2.lean`, `Hyp3.lean`). A cikk hivatkozással veszi át, hogy W és O
-  nem hiperaritmetikus. Itt ez bizonyítva van, sőt erősebben: egyik sem Σ¹₁.
+- **15. következmény** (`Hyp2.lean`, `Hyp3.lean`). A cikk Sacksra (1990) hivatkozva veszi
+  át, hogy W és O Π¹₁-teljes, amiből következik, hogy egyik sem Σ¹₁. Itt mindkettő bizonyítva van.
   - Univerzális Σ¹₁ halmaz → átlós halmaz → kiszámítható visszavezetés.
   - W-re a fák Kleene–Brouwer-rendezésével.
   - O-ra a rekurziótétellel: minden fa-csúcshoz egy 3·5^h jelölést építünk, amely pontosan
@@ -411,12 +440,12 @@ tételt.
 
 | A cikk hivatkozása | A formalizálásban |
 | --- | --- |
-| Tarski: az igazság nem definiálható, ezért χ_TA nem kiszámítható | visszavezetés a megállási problémára (a definiálhatatlanság külön is bizonyítva) |
+| Tarski: az igazság nem definiálható, ezért χ_TA nem kiszámítható (korai kézirat) | visszavezetés a megállási problémára; a megjelent változat (B.13.) is így érvel (a definiálhatatlanság külön is bizonyítva) |
 | Tot Π⁰₂-teljessége (H2, 4. oszlop) | közvetlen diagonalizáció a rekurziótétellel |
 | Gödel–Rosser (H4) | a Rosser-érv közvetlen alakja |
 | de Leeuw–Moore–Shannon–Shapiro / Sacks (4(b)) | Sacks bizonyítása |
-| Kreisel bázistétele (14(b), a cikk korábbi változata) | a jelenlegi változat ugyanazt a közvetlen Σ¹₁-érvet használja, mint a formalizálás (`hyperarithmetic_of_format`), a Suslin–Kleene-tétellel együtt |
-| Sacks: W és O nem hiperaritmetikus (15) | teljes bizonyítás, erősebb alakban |
+| Kreisel bázistétele (14(b), korai kézirat) | a megjelent változat (B.14.) ugyanazt a közvetlen Σ¹₁-érvet használja, mint a formalizálás (`hyperarithmetic_of_format`), a Suslin–Kleene-tétellel együtt |
+| Sacks: W és O Π¹₁-teljes (15) | teljes bizonyítás (`pi11_complete_W`, `pi11_complete_O`) |
 
 ---
 
@@ -471,7 +500,7 @@ formalizálva:
 - **Az 5. tétel melletti megjegyzés ZFC-modellekről** (Hamkins–Linetsky–Reitz). A cikk is csak
   hivatkozik rá; formalizálásához ZFC-modellelmélet kellene, ami a Mathlibben nincs meg.
 - **Orákulumos Turing-gépek (és a Mathlib `RecursiveIn` fogalma) ↔ use-elvű funkcionál, `Code` ↔ Turing-gép.** Standard
-  modellválasztás, a cikk 2.2. pontja is a Church–Turing-tézisre hivatkozik.
+  modellválasztás, a cikk A.1. pontja is a Church–Turing-tézisre hivatkozik.
 - **A relativizált Suslin–Kleene-tétel.** Az „x-ben hiperaritmetikus” a Δ¹₁(x) alakban szerepel; az
   x fölé épített hierarchiával való egyenértékűség csak orákulum nélkül bizonyított
   (`Hyper.suslin_kleene`).
@@ -480,6 +509,10 @@ formalizálva:
 - **A CHSH kvantumos értéke.** Hogy összefonódott eszközök elérik a cos²(π/8) ≈ 0,854 arányt, és
   többet nem, irodalmi hivatkozás (Tsirelson 1980; Cleve, Høyer, Toner & Watrous 2004). A
   statisztikai tételekhez csak 3/4 fölötti arány kell.
+- **A cikk két mellékmegjegyzése.** Hogy a legjobb próba két törvényt legfeljebb (1 + d_TV)/2
+  valószínűséggel különböztet meg (a B.6. pont példája), és a 2. tétel tanúkkal ellátott válaszokra
+  kimondott alakja (9. táblázat, az „ellenőrizhető tanúk” sora). Az első közismert tény, a második a
+  `thm2`-ből következik.
 - **Emlékező válaszadó véletlent használó bíróval szemben.** A `RandomInteractive.lean` az emlékezet
   nélküli válaszadót tárgyalja.
 
@@ -512,21 +545,31 @@ triviálisan igaz következtetést. A talált hiányokat (öt számozatlan kijel
 kommentek) pótoltuk. A kilencedik körben a dokumentáció bizonyítás nélküli állításait (pl.
 „csak átnevezés”, „egy kvantorra vonható össze”, „Π¹₁-teljes”) vagy bizonyítottuk, vagy
 átfogalmaztuk. A definíciók nemürességét mintapéldák igazolják: például W ≠ ∅, 2 ∈ O,
-H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők. Ezek az átnézések a 14. tétel megfordítása,
-az 5.3. szakasz három iránya és az 5.8. pont két nyitott kérdése előtt készültek. Az utóbbi kettőt és
-a K-ról szóló eredményeket a tizenötödik körben három külön MI-munkamenet nézte át: mindegyik a
-kommentek nélküli Lean-állításokat fordította vissza hétköznapi matematikára, és csak utána vetette
-össze a dokumentációval. Hamis vagy üresen teljesülő tételt nem találtak, de két tétel kevesebbet
-mondott a kommentjénél (az erősebb alak most az `OracleSupplement.lean`-ben van), és ebben a
-README-ben több feltétel hiányzott (javítva). A tizenhatodik körben minden számozott állítást, a 2–4.
-és az A1 táblázatot összevetettük a cikk szövegével (angol nyelvű 1.0-s változat): a formalizálást
-készítő MI és két külön MI-munkamenet. Az A1 táblázat mind a 122 Lean-neve létezik. Egy
-érdemi eltérést találtunk: a 3. tétel más programhosszra volt bizonyítva, mint a cikké (most már a
-szokásosra is bizonyítva van). A cikk néhány mondatából hiányzik egy feltétel (fent, „A
-16–21. tétel” alatt felsorolva), és aminek nem volt saját tétele, az most a `PaperSupplement.lean`-ben
-és a `ChaitinOptimal.lean`-ben van. Ezeket az átnézéseket mind MI végezte. Nem
-állítjuk, hogy ember
-ellenőrizte a bizonyításokat vagy a Lean-állítások hűségét.
+H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők. Ezek az átnézések a mai
+alakjában kimondott 14(a) tétel, a 16–21. tétel és a K-ról szóló eredmények előtt készültek. A zajtűrő
+Bell-tanúsítást, a véletlent használó bírót és a K-ról szóló eredményeket a tizenötödik körben három
+külön MI-munkamenet nézte át: mindegyik a kommentek nélküli Lean-állításokat fordította vissza
+hétköznapi matematikára, és csak utána vetette össze a dokumentációval. Hamis vagy üresen teljesülő
+tételt nem találtak, de két tétel kevesebbet mondott a kommentjénél (az erősebb alak most az
+`OracleSupplement.lean`-ben van), és ebben a README-ben több feltétel hiányzott (javítva).
+
+A tizenhatodik körben minden számozott állítást a cikk egy korábbi, meg nem jelent kéziratának szövegével
+vetettünk össze. Egy érdemi eltérést találtunk: a 3. tétel más programhosszra volt bizonyítva, mint a
+cikké (most már a szokásosra is bizonyítva van). A kéziratból nyolc feltétel hiányzott (fent, a
+„Feltételek, amelyeket a formalizálás mutatott ki” alatt), és aminek nem volt saját tétele, az most a
+`PaperSupplement.lean`-ben és a `ChaitinOptimal.lean`-ben van.
+
+A tizenkilencedik körben a megjelent 1.0-s változatot vetettük össze a Lean-állításokkal: az angol szöveg
+B.1–B.22. és C.1–C.3. pontját a formalizálást készítő MI, valamint egy külön MI-munkamenet, amely az
+előbbi megállapításait nem ismerte; egy harmadik MI-munkamenet a magyar szöveget vetette össze az angollal.
+A számozott állítások betűzött részeiben nem találtunk érdemi eltérést. A 19. tételhez a B.19. pontban
+fűzött valószínűségi változatból hiányzik egy feltétel: a kérdéseket minden fordulóban ugyanabból az
+eloszlásból kell sorsolni. Ez és a talált pontatlan mondatok, nagyobbrészt megjegyzésekben és
+összefoglalókban, a `REPORT.md`-ben vannak felsorolva (tizenkilencedik kör). A C.1. és a C.3. pont mind a 155
+tételnevét fordítóval, a teljes nevén ellenőriztük.
+
+Ezeket az átnézéseket és összevetéseket mind MI végezte. A bizonyításokat és a Lean-állítások hűségét
+ember nem ellenőrizte.
 
 ---
 
@@ -569,23 +612,23 @@ describability/
 │   ├── Prop12H2.lean         12. állítás, H2
 │   ├── PA1.lean, PA2.lean, PA3.lean   Peano-aritmetika: helyettesítés, levezetés, helyesség, teljesség
 │   ├── Prop12H4.lean         Rosser-mondat; 12. állítás, H4
-│   ├── Prop13.lean           13. állítás, tanúsítási formátum, 14(a)
+│   ├── Prop13.lean           13. állítás, tanúsítási formátum, a 14. tétel aritmetikus f-re
 │   ├── Hyp1.lean             Σ¹₁, Δ¹₁, hiperaritmetikus; 14(b)
-│   ├── Thm14Converse.lean    a 14(b) megfordítása: hiperaritmetikus ⇔ eff. biztosan cáfolható formátum
-│   ├── Interactive.lean      5.3. A: interaktív bíró, emlékezet nélküli és emlékező válaszadó
-│   ├── Oracle.lean           5.3. B: orákulumos bíró; 2. és 9. tétel, {χ} x-re relatíve
-│   ├── OracleThm14.lean      5.3. B: 14. tétel x-re relatíve; Baire-tér
-│   ├── Bell.lean             5.3. C: Bell-típusú feltevések, CHSH, GHZ
-│   ├── BellRandom.lean       5.3. C: véletlen bemenetek
-│   ├── RandomJudge.lean      4.5., 5.8.: a véletlent használó bíró
-│   ├── RandomInteractive.lean   4.5., 5.8.: ugyanez alkalmazkodó kérdezéssel
-│   ├── BellStat.lean         4.7., 5.8.: statisztikai Bell-tanúsítás, pontos feltétel
-│   ├── BellStatRandom.lean   4.7., 5.8.: ugyanez véletlen bemenettel; a pontosság határa
+│   ├── Thm14Converse.lean    14(a) és a jellemzés: hiperaritmetikus ⇔ eff. biztosan cáfolható formátum
+│   ├── Interactive.lean      B.16–B.17.: interaktív bíró, emlékezet nélküli és emlékező válaszadó
+│   ├── Oracle.lean           B.18.: orákulumos bíró; 2. és 9. tétel, {χ} x-re relatíve
+│   ├── OracleThm14.lean      B.18.: 14. tétel x-re relatíve; Baire-tér
+│   ├── Bell.lean             B.19.: Bell-típusú feltevések, CHSH, GHZ
+│   ├── BellRandom.lean       B.19.: véletlen bemenetek
+│   ├── RandomJudge.lean      B.21.: a véletlent használó bíró
+│   ├── RandomInteractive.lean   B.21.: ugyanez alkalmazkodó kérdezéssel
+│   ├── BellStat.lean         B.20.: statisztikai Bell-tanúsítás, pontos feltétel
+│   ├── BellStatRandom.lean   B.20.: ugyanez véletlen bemenettel; a pontosság határa
 │   ├── RelTools.lean        eszközök az orákulumra relatív kiszámíthatósághoz
-│   ├── MachineSide.lean      a K hipotézis: „a válaszadó gép”
-│   ├── Gradual.lean          fokozatos igazolás = 1 valószínűségű igazolás
-│   ├── Lucas.lean            {χ_TA} igen–nem válaszokkal
-│   ├── HighOracle.lean       mely orákulumok igazolják K-t határértékben: a magas fokúak
+│   ├── MachineSide.lean      B.22.: a K hipotézis: „a válaszadó gép”
+│   ├── Gradual.lean          B.21.: fokozatos igazolás = 1 valószínűségű igazolás
+│   ├── Lucas.lean            B.22.: {χ_TA} igen–nem válaszokkal
+│   ├── HighOracle.lean       B.22.: mely orákulumok igazolják K-t határértékben: a magas fokúak
 │   ├── OracleSupplement.lean   két orákulumos tétel Kleene O-ra és ℕ^ℕ-re kimondva
 │   ├── PaperSupplement.lean   a cikk mondatainak saját tétel nélküli részei
 │   ├── ChaitinOptimal.lean   3. tétel minden additívan optimális gépre
@@ -594,11 +637,11 @@ describability/
 │   ├── Hyp3.lean             Kleene O; 15. következmény (O); W, O Π¹₁-nehéz
 │   ├── Pi11Complete.lean    W, O Π¹₁-beli, tehát Π¹₁-teljes
 │   ├── Remarks.lean     a cikk számozatlan kijelentései
-│   ├── Background.lean           2.4–2.5., 4.4. pont háttérállításai (nyílt halmazok, fák, ℕ^ℕ)
+│   ├── Background.lean           az A.3., az A.5. és a B.13. pont háttérállításai (nyílt halmazok, fák, ℕ^ℕ)
 │   ├── Undefinability.lean   Tarski definiálhatatlansági tétele
 │   ├── FiniteAlphabet.lean       8. lemma és 9. tétel véges ábécére
 │   ├── Enumerations.lean       11. lemma, 12. állítás H1–H3 tetszőleges Π₁-felsorolásra
-│   ├── Reindexing.lean      H4, H5, 14(a) a cikk σ-felsorolásos ábrázolásában
+│   ├── Reindexing.lean      H4, H5 és a H5-ből kapott formátumok a cikk σ-felsorolásos ábrázolásában
 │   ├── NormalForm1.lean, NormalForm2.lean   Kleene normálforma-tétele (másodrendű aritmetika)
 │   ├── Hyperarithmetic1–5.lean   hiperaritmetikus hierarchia, korlátossági tétel, Suslin–Kleene
 │   └── PAEquiv1–5.lean         a PA-kalkulus egyenértékűsége a tankönyvi Hilbert-PA-val

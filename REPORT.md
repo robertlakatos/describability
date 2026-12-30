@@ -1,6 +1,6 @@
 # Jelentés: az „Árnyékok és tárgyak” cikk állításainak gépi ellenőrzése Lean 4-ben
 
-Dátum: 2026-12-28
+Dátum: 2026-12-30
 
 ## Összefoglaló
 
@@ -721,6 +721,30 @@ Az „Ember vagy gép?” játék véges számításait Lean-definíciók adják
 - *14.:* minden kérdéspárhoz két jó válasz-pár van; a JSON az elsőt adja.
 
 **Ellentmondás a cikkel (nem igazítottuk össze).** A 6. program a cikk 2. ábráján „bits of π”, a játékban „a π jelei”. Valójában a π törtrészének első 64 kettes számjegye *ismételve*, tehát a folytatása már nem π. Javaslat a játékba: „a π első 64 jele, ismételve”.
+
+### Tizenkilencedik kör: a megjelent cikk
+
+A cikk 1.0-s változata 2026. december 29-i dátummal megjelent (doi:10.5281/zenodo.25763883). A 18. feladat csak a README-k elejét érintette (a játék linkje és borítóképe), ezért nincs külön köre. Lean-fájl ebben a körben nem változott.
+
+**Mi változott.** Új a `CITATION.cff`, és a két README hivatkozik a DOI-ra. A README-k pontszámai a megjelent változatéi. A Lean-kommentek és e jelentés többi része a korábbi kéziratok számozását követi; a megfeleltetés a README-ben van („Pontszámok a Lean-kommentekben”). A tizenhatodik kör „1.0-s változatnak” nevezett szövege egy meg nem jelent kézirat volt. A 14(a) a megjelent cikkben a hiperaritmetikus esetet mondja ki (`thm14_converse`), nem az aritmetikusat (`thm14a`). A 16. tétel előzménye Kelly (1996) 14.9. állítása (367–368. o.); a README itt eddig azt írta, hogy előzményt nem találtunk.
+
+**Az összevetés módja.** Az angol szöveg B.1–B.22. és C.1–C.3. pontját a formalizálást készítő MI és tőle függetlenül egy külön MI-munkamenet vetette össze a Lean-állításokkal, a magyar szöveget egy harmadik az angollal. Ez nem emberi ellenőrzés.
+
+**Eredmény.** A 22 számozott állítás betűzött részeiben nincs érdemi eltérés; a B.19. valószínűségi változatából hiányzik egy feltétel; a 4. és a B1. táblázat minden cellájához van tétel. A C.1. és a C.3. pont 155 tételneve (és 7 névtérneve) a teljes névvel létezik, és csak a három megengedett axiómát használja. A tizenhatodik körben hiányzó nyolc feltételt a megjelent szöveg mind kimondja (A.1., A.6., A.7., B.18–B.20.).
+
+| Hely a cikkben | Mit mond | Mit mond a Lean | Súly |
+| --- | --- | --- | --- |
+| B.4., B.10. | a 10. következmény erősíti a 4(c)-t | `thm4c` tetszőleges, `cor10_singleton` csak kiszámítható módszerről szól; tetszőleges módszerrel minden egyelemű hipotézis igazolható határértékben (`limitVerifiable_of_countable`) | pontatlan |
+| B.13. (H3), B.22. (az igaz mondatok sorozata), 4(c) ábra | határértékben sem igazolható | csak kiszámítható módszerrel nem (`prop12_H3_arith`, `lucas`) | hiányzó „effektíven” |
+| B.19., valószínűségi változat | függetlenül sorsolt kérdések, pozitív valószínűséggel | minden fordulóban ugyanaz a ν eloszlás (`unguessable_ae`); fordulónként változó eloszlásra a mondat hamis lehet | hiányzó feltétel |
+| 7. táblázat, 19. tétel | kiszámítható nyerő modell pontosan akkor van, ha a kérdéssor nem kitalálhatatlan | ehhez a 19(b) feltétele is kell (`localMachine_iff`, `Critical`) | pontatlan összefoglaló |
+| 3.1., a 2. tételről | van nem gép, amelyre a bíró újra meg újra „nem”-et mond | a mindig „igen”-t mondó bíróra hamis; `thm2` csak annyit mond, hogy minden bíró téved valahol | pontatlan összefoglaló |
+| B.17. (b) | M véglegesen elkerüli az igent | elég, hogy M nem állapodik meg az igennél (`memory_thm2`) | a Lean erősebb |
+| 3.7. | minden tétel mellett megjegyzés áll az eredetéről is | a régebbi tételek kommentje csak a cikkbeli megfelelőt adja meg | pontatlan |
+| B.6. példa; 9. táblázat, tanúk sora | (1 + d_TV)/2; „nem gép” tanúkkal sem igazolható | nincs saját tétel; az első közismert, a második `thm2`-ből következik | nincs formalizálva |
+| C.1. | a B1. táblázat első sora | `wins_not_surelyVerifiable`, `wins_effLimitVerifiable` nincs felsorolva | szerkesztési |
+
+A magyar és az angol változat matematikailag ugyanazt mondja. Két hely tér el: az angol absztrakt Conclusions részéből hiányzik a magyar első mondata („A nem-gépiség egyetlen válaszadó puszta válaszaiból nem olvasható ki.”), és a 15. következmény angol szövegéből kimaradt a „with certainty”. A B.6. pontban az angol a pontosabb: a negatív tagok összege csak abszolút értékben d_TV.
 
 ## Eltérések a cikk szövegétől
 

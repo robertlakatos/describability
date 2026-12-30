@@ -21,7 +21,7 @@ proof. Besides the Lean kernel, two independent checkers accept the proofs. The 
 the definitional choices with the textbook form is also proved (Kleene's normal form theorem, the
 Suslin–Kleene theorem, the equivalence of the PA calculus with textbook PA). What is not
 formalized (one literature reference of the paper and the choice of machine model) is listed in
-Section 5. The repository name (`describability`) is historical: it comes from an earlier title
+Section 5 below. The repository name (`describability`) is historical: it comes from an earlier title
 of the paper.
 
 A detailed round-by-round work log and the justification of every deviation (in Hungarian): [`REPORT.md`](REPORT.md).
@@ -43,7 +43,7 @@ finite observations about whether a behaviour can be produced by a formal system
 - **Hypothesis.** A set H of behaviours, for example "the agent asserts exactly the true
   Π₁-sentences".
 - **Testing method.** A function M on finite initial segments that says "yes" or "no". The
-  paper studies two classes: arbitrary methods (Section 3) and computable methods (Section 4).
+  paper studies two classes: arbitrary methods (Section 3.1) and computable methods (from Section 3.2 on).
 - **Testability notions** (Kelly's hierarchy):
   - *surely verifiable:* ω ∈ H ⇔ M says "yes" at some point;
   - *surely refutable:* the complement is surely verifiable;
@@ -68,12 +68,11 @@ finite observations about whether a behaviour can be produced by a formal system
      (Theorem 9). Hence prescribing a single non-computable behaviour is not verifiable even
      in the limit.
    - If the agent also provides certificates, the boundary shifts. Every arithmetical
-     capability can be certified by a surely refutable hypothesis (Proposition 13, 14(a)).
+     capability can be certified by a surely refutable hypothesis (Proposition 13 and Theorem 14).
    - A non-hyperarithmetic capability, however, cannot be certified this way in any format
      (14(b), Corollary 15).
    - Conversely, every hyperarithmetic capability can be certified by an effectively surely
-     refutable hypothesis (Theorem 14, full characterization; a known result, see "Provenance
-     of the results"). So the boundary is exactly the hyperarithmetic functions.
+     refutable hypothesis (Theorem 14(a); a known result, see "Provenance of the results"). So the boundary is exactly the hyperarithmetic functions.
 
 ---
 
@@ -83,7 +82,15 @@ The table below maps every numbered result of the paper to its Lean theorem. The
 are in the `Describability` namespace; the Cantor space part is in the
 `Describability.CantorSpace` namespace.
 
-### Section 3: negative results
+Section and table numbers in this README are those of the published version 1.0 of the paper
+([doi:10.5281/zenodo.25763883](https://doi.org/10.5281/zenodo.25763883)); "B.9" is a section of its
+Appendix B, where the exact statement stands. The number after "B." is the number of the statement. Three
+terms differ: the paper says "verifiable (refutable) with certainty" for *surely* verifiable
+(refutable), "witness" for *certificate*, and "witness format" for *certification format*. The comments
+in the Lean files follow the numbering of earlier drafts; see "Section numbers in the Lean comments"
+below.
+
+### Theorems 1–6: the basic limits of observation (Section 3.1; exact statements: B.1–B.6)
 
 | In the paper | Content | Lean | File |
 | --- | --- | --- | --- |
@@ -92,12 +99,12 @@ are in the `Describability` namespace; the Cantor space part is in the
 | Theorem 2 | ¬K (non-computable) is not verifiable even in the limit | `thm2` | `Thm2.lean` |
 | Theorem 3 | Chaitin: there is c_F above which F proves KC(x) > c_F for no x | `thm3`, `thm3_data`; with bit length: `thm3_bits`, `thm3_bits_data`; for every additively optimal machine (the usual KC): `thm3_optimal`, `thm3_optimal_data`, `optimal_univ` | `Chaitin.lean`, `ChaitinOptimal.lean` |
 | Theorem 4(a) | The fair coin yields a non-computable sequence with probability 1 | `thm4a`, `thm4a_ae` | `Coin.lean` |
-| Theorem 4(b) | Whatever a machine using randomness produces with positive probability is computable | `thm4b` | `Thm4bc.lean` |
+| Theorem 4(b) | Whatever a machine using randomness produces with positive probability is computable | `thm4b`; the converse: `thm4b_converse` | `Thm4bc.lean` |
 | Theorem 4(c) | For non-computable f, KK_f is not surely verifiable, and a machine using randomness realizes it with probability 0 | `thm4c` | `Thm4bc.lean` |
 | Theorem 5 | With countably many exceptions, no coin law of bias p can be described in a fixed formal language | `thm5` | `Coin.lean` |
 | Theorem 6 | For every law, n and ε > 0 there is a computable law whose first n observations are within total variation distance at most ε | `thm6`, `thm6_event` | `FiniteRes.lean` |
 
-### Section 4: computable testers
+### Statements 7–12: computable testers (Section 3.2; exact statements: B.7–B.12)
 
 | In the paper | Content | Lean | File |
 | --- | --- | --- | --- |
@@ -115,7 +122,7 @@ The `Pi1Enum.*` theorems are about an *arbitrary* computable enumeration of the 
 lists every Π₁-sentence (the paper's "a fixed computable enumeration"), and the `SentEnum.*`
 theorems are about an arbitrary computable, repetition-free enumeration of the sentences.
 
-The table of Proposition 12, as the Lean theorems state it:
+The table of Proposition 12 (Table 4 of the paper), as the Lean theorems state it:
 
 | | excludes all machines | eff. surely refutable | eff. refutable in the limit | eff. verifiable in the limit |
 | --- | --- | --- | --- | --- |
@@ -124,14 +131,15 @@ The table of Proposition 12, as the Lean theorems state it:
 | H3 | yes | no | yes | no |
 | H4 | yes | yes | yes | yes |
 
-### Sections 4.4–4.5: certificates
+### Statements 13–15: certificates (Section 3.3; exact statements: B.13–B.15)
 
 | In the paper | Content | Lean | File |
 | --- | --- | --- | --- |
 | Proposition 13 | H5, given by Tarski witnesses, is a singleton, eff. surely refutable, and excludes all machines; χ_TA has such a format | `prop13_singleton`, `prop13_refutable`, `prop13_excludes`, `prop13_format`; in the paper's representation (y ∈ ℕ^ℕ, σ-enumeration) `SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP` | `Prop13.lean`, `Arith.lean`, `Tarski.lean`, `Reindexing.lean` |
-| Theorem 14(a) | Every arithmetical f has an eff. surely refutable certification format | `thm14a`; in the paper's representation `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
+| Theorem 14(a) | Every hyperarithmetic f has an eff. surely refutable certification format | `thm14_converse` | `Thm14Converse.lean` |
 | Theorem 14(b) | A non-hyperarithmetic f has no format with a Σ¹₁ (hence eff. surely refutable or verifiable in the limit) hypothesis | `thm14b`, `thm14b_special` | `Hyp1.lean` |
-| Theorem 14, full characterization (converse of (b)) | Every hyperarithmetic f has an eff. surely refutable format; hence f is hyperarithmetic ⇔ it has such a format; the same for formats verifiable in the limit and for Σ¹₁ formats | `thm14_converse`, `thm14_iff`, `thm14_iff_limit`, `thm14_iff_sigma11` | `Thm14Converse.lean`, `PaperSupplement.lean` |
+| Theorem 14, the characterization after (b) | f is hyperarithmetic ⇔ it has an eff. surely refutable format; the same for formats verifiable in the limit and for Σ¹₁ formats | `thm14_iff`, `thm14_iff_limit`, `thm14_iff_sigma11` | `Thm14Converse.lean`, `PaperSupplement.lean` |
+| B.14, the arithmetical case (in the proof of (a)) | For an arithmetical f the hypothesis H5 itself gives such a format | `thm14a`; in the paper's representation `SentEnum.thm14aP` | `Prop13.lean`, `Reindexing.lean` |
 | Corollary 15, W | Recognizing computable well-orderings has no such format | `cor15` | `Hyp2.lean` |
 | Corollary 15, O | Neither does recognizing Kleene's O | `cor15_O` | `Hyp3.lean` |
 
@@ -139,23 +147,23 @@ The table of Proposition 12, as the Lean theorems state it:
 
 | In the paper | Lean | File |
 | --- | --- | --- |
-| H4 (complete extensions of PA) has the cardinality of the continuum | `H4_card` | `Remarks.lean` |
-| H3 = H1 ∩ H2 = {χ_T} | `H3_eq_inter` | `Remarks.lean` |
-| H2 and H3 are topologically closed, surely refutable by a non-computable method | `H2_closed_refutable`, `H3_closed_refutable` | `Remarks.lean` |
-| If f is not computable, the hypothesis of each of its formats excludes machines | `certFormat_excludes` | `Remarks.lean` |
-| Theorem 9 fails for unbounded answers (halting-time counterexample) | `unbounded_counterexample` | `Remarks.lean` |
-| χ_TA is not computable (the step that cites Tarski in the paper) | `chiTA_not_computable` | `Arith.lean` |
-| Tarski: arithmetical truth is not definable | `tarski_undefinability`, `tarski_TA_not_definable` | `Undefinability.lean` |
-| 2.4: surely verifiable = open (both directions); the topological limits also hold for effective methods | `surelyVerifiable_iff_isOpen`, `surelyVerifiable_of_eff`, `limitVerifiable_of_eff` | `Background.lean` |
-| 2.5: Π⁰₁-classes = sets of paths of computable trees; there is a nonempty Π⁰₁-class with no computable element | `pi01_iff_tree`, `exists_pi01_no_computable` | `Background.lean` |
-| 4.4: Lemma 7 in ℕ^ℕ; Π⁰₁ ⇔ eff. surely refutable | `lemma7a_N`, `lemma7b_N`, `effSurelyRefutableN_iff_pi01` | `Background.lean` |
-| Remark after Cor. 10: Lemma 8 and Theorem 9 for a finite alphabet | `Alphabet.lemma8_fin`, `Alphabet.thm9_limit_fin`, `Alphabet.thm9_refutable_fin` | `FiniteAlphabet.lean` |
-| A Π₁ quantifier block can be contracted to a single ∀ | `pi1_block` | `Enumerations.lean` |
-| H4 has the cardinality of the continuum with the σ-enumeration too | `SentEnum.H4P_card` | `Reindexing.lean` |
-| Consistency of 14(a) and 14(b): every arithmetical function is hyperarithmetic | `hyperarithmetic_of_arithmetic` | `Hyp1.lean` |
-| W and O are Π¹₁-complete (Π¹₁-hard and in Π¹₁) | `pi11_complete_W`, `pi11_complete_O` | `Hyp3.lean`, `Pi11Complete.lean` |
+| B.12: H4 (complete extensions of PA) has the cardinality of the continuum | `H4_card` | `Remarks.lean` |
+| B.12: H3 = H1 ∩ H2 = {χ_T} | `H3_eq_inter` | `Remarks.lean` |
+| B.12: H2 and H3 are topologically closed, surely refutable by a non-computable method | `H2_closed_refutable`, `H3_closed_refutable` | `Remarks.lean` |
+| B.13: if f is not computable, the hypothesis of each of its formats excludes machines | `certFormat_excludes` | `Remarks.lean` |
+| B.9, "The role of the answer format": Theorem 9 fails for unbounded answers (halting-time counterexample) | `unbounded_counterexample` | `Remarks.lean` |
+| B.13: χ_TA is not computable (by reduction to the halting problem, as in the paper) | `chiTA_not_computable` | `Arith.lean` |
+| A.5, C.3: arithmetical truth is not definable (Tarski) | `tarski_undefinability`, `tarski_TA_not_definable` | `Undefinability.lean` |
+| A.3: surely verifiable = open (both directions); the topological limits also hold for effective methods | `surelyVerifiable_iff_isOpen`, `surelyVerifiable_of_eff`, `limitVerifiable_of_eff` | `Background.lean` |
+| A.5: Π⁰₁-classes = sets of paths of computable trees; there is a nonempty Π⁰₁-class with no computable element | `pi01_iff_tree`, `exists_pi01_no_computable` | `Background.lean` |
+| B.13: Lemma 7 in ℕ^ℕ; Π⁰₁ ⇔ eff. surely refutable | `lemma7a_N`, `lemma7b_N`, `effSurelyRefutableN_iff_pi01` | `Background.lean` |
+| B.9, "The role of the answer format": Lemma 8 and Theorem 9 for a finite alphabet | `Alphabet.lemma8_fin`, `Alphabet.thm9_limit_fin`, `Alphabet.thm9_refutable_fin` | `FiniteAlphabet.lean` |
+| C.2: a Π₁ quantifier block can be contracted to a single ∀ | `pi1_block` | `Enumerations.lean` |
+| B.12: H4 has the cardinality of the continuum with the σ-enumeration too | `SentEnum.H4P_card` | `Reindexing.lean` |
+| B.14: every arithmetical function is hyperarithmetic (the format from H5 together with 14(b)) | `hyperarithmetic_of_arithmetic` | `Hyp1.lean` |
+| B.15, C.3: W and O are Π¹₁-complete (Π¹₁-hard and in Π¹₁) | `pi11_complete_W`, `pi11_complete_O` | `Hyp3.lean`, `Pi11Complete.lean` |
 
-### Equivalence of the definitional choices with the textbook form
+### Equivalence of the definitional choices with the textbook form (C.2, C.3)
 
 | Statement | Lean | File |
 | --- | --- | --- |
@@ -164,11 +172,7 @@ The table of Proposition 12, as the Lean theorems state it:
 | Σ¹₁ boundedness theorem | `Hyper.boundedness` | `Hyperarithmetic3.lean` |
 | The project's PA calculus and textbook Hilbert-style PA prove the same sentences | `PAEquiv.pa_equivalence` | `PAEquiv5.lean` |
 
-### Theorems 16–21 in the numbering of the paper
-
-The comments in the Lean files and the tables below use the section numbers of an earlier version of
-the paper. In version 1.0 (December 2026) Section "5.3 A" is Section 4.5, "5.3 B" is 4.6, "5.3 C" is
-4.7, the judge who uses randomness is 4.8, and statistical Bell certification is in 4.7.
+### Theorems 16–22 (Sections 3.4–3.6; exact statements: B.16–B.22)
 
 | In the paper | Content | Lean |
 | --- | --- | --- |
@@ -178,40 +182,69 @@ the paper. In version 1.0 (December 2026) Section "5.3 A" is Section 4.5, "5.3 B
 | Theorem 19 | Bell-type certification with perfect play | table C; exact form of (c): `local_wins_iff` |
 | Theorem 20 | The same with a rate of won rounds | table E |
 | Theorem 21 | A judge who uses randomness; Corollary 10 in full: `random_cor10` | table D |
-| Table 3 | The cells not covered by Theorems 19–20 | `wins_not_surelyVerifiable`, `wins_effLimitVerifiable`, `rateSup_not_surely`, `unguessable_not_surely`, `stochastic_not_surely` |
+| Theorem 22 | The "machine" direction: K and the hypothesis "computable from x"; after the theorem, the sequence of true sentences: `Lucas.lucas` | `K_limitVerifiable`, `exists_cone`, `K_not_effLimitVerifiable`, `same_kind`, `effTwoSided_K_iff`, `K_not_effAlmostSure`, `almostSure_asymmetry`, `HighOracle.K_effLimitVerifiableRel_iff`, `HighOracle.K_verifiable_from_halting` |
+| Table B1 | The cells not covered by Theorems 19–20 | `wins_not_surelyVerifiable`, `wins_effLimitVerifiable`, `rateSup_not_surely`, `unguessable_not_surely`, `stochastic_not_surely` |
 
-**Where the Lean theorem has a hypothesis that version 1.0 of the paper leaves out.** The Lean
-statements are the exact ones; without the hypothesis the sentence is false in a degenerate case.
+**Hypotheses that the formalization brought to light.** Eight conditions were missing from an earlier,
+unpublished draft of the paper; the comparison with the Lean statements showed that they are needed,
+because without them the sentence is false in a degenerate case. The published version 1.0 states all
+eight.
 
-| In the paper | Missing hypothesis | Why it is needed |
-| --- | --- | --- |
-| Theorem 4(c), Corollary 10, KK_f | f takes only the values 0 and 1 | otherwise KK_f is empty |
-| Proposition 12, H4 | the enumeration of the sentences has no repetitions | with repetitions, no finite segment shows that a sentence is never asserted |
-| Proposition 18(c), last sentence | H contains nothing computable from x | "excludes every machine" alone is not enough: H = {x} for a non-computable 0–1 sequence x |
-| Theorems 19 and 20 | finitely many questions and answers | the conclusion of 19(a) can fail for infinitely many |
-| Theorem 19(c) | every question is won by some table | `local_wins_iff` (exact), `local_wins_fails` (counterexample) |
-| Theorem 19(d) | at least two questions | `unguessable_one_question` (counterexample) |
-| Theorem 20(e), negative parts | a round can be won and can be lost | otherwise the rate is constant |
-| Theorem 21(e) | the choice of each question is an event, too | `MeasurableRule` in `exists_passive` |
+| Statement | Hypothesis | Where the published paper states it | Why it is needed |
+| --- | --- | --- | --- |
+| Theorem 4(c), Corollary 10, KK_f | f takes only the values 0 and 1 | A.1 | otherwise KK_f is empty |
+| Proposition 12, H4 | the enumeration of the sentences has no repetitions | A.1 | with repetitions, no finite segment shows that a sentence is never asserted |
+| Proposition 18(c), last sentence | H contains nothing computable from x | B.18 (c) | "excludes every machine" alone is not enough: H = {x} for a non-computable 0–1 sequence x |
+| Theorems 19 and 20 | finitely many questions and answers | A.7 | the conclusion of 19(a) can fail for infinitely many |
+| Theorem 19(c) | every question is won by some table | B.19 (c) | `local_wins_iff` (exact), `local_wins_fails` (counterexample) |
+| Theorem 19(d) | at least two questions | B.19 (d) | `unguessable_one_question` (counterexample) |
+| Theorem 20(e), negative parts | a round can be won and can be lost | B.20 (e) | otherwise the rate is constant |
+| Theorem 21(e) | the choice of each question is an event, too | A.6 | `MeasurableRule` in `exists_passive` |
 
-### Section 5.3: three further directions
+### Section numbers in the Lean comments
+
+The comments in the Lean files follow the numbering of earlier, unpublished drafts; the numbers of the
+statements (1–22) are the same. The corresponding places in the published version:
+
+| In the comments | Content | Published: result | Published: exact statement |
+| --- | --- | --- | --- |
+| Sections 2.2, 2.3 | the model, the hypothesis K | 2.1 | A.1 |
+| Section 2.4 | concepts of testing | 2.2 | A.3 |
+| Section 2.5 | Π⁰₁ classes; the fixed universal machine (`ChaitinOptimal.lean`) | 2.3 | A.5; B.3 |
+| Section 3, Sections 3.1–3.6 | Theorems 1–6 | 3.1 | B.1–B.6 |
+| Sections 4.1–4.3 | Statements 7–12 | 3.2 | B.7–B.12 |
+| Section 4.4 | Statements 13–15, certificates | 3.3 | B.13–B.15 |
+| 5.3, first direction; 4.5 in `GameCore.lean` | Theorems 16–17 | 3.4 | B.16–B.17 |
+| 5.3, second direction; 4.6 | Proposition 18 | 3.4 | B.18 |
+| 5.3, third direction; 4.7 | Theorems 19–20 | 3.5 | B.19–B.20 |
+| 4.5 and 5.8 in `RandomJudge.lean` and `RandomInteractive.lean`; 4.8 | Theorem 21 | 3.6 | B.21 |
+| 5.8 in `BellStat.lean` and `BellStatRandom.lean` | Theorem 20 | 3.5 | B.20 |
+| `MachineSide.lean`, `HighOracle.lean`, `Lucas.lean` (no section number) | Theorem 22 | 3.6 | B.22 |
+| Theorem 14(a) in `Prop13.lean`, `Hyp1.lean`, `Reindexing.lean` | certificates for arithmetical f | 3.3 | B.14, in the proof of (a) |
+| "converse of 14(b)" | certificates for hyperarithmetic f | 3.3 | B.14, Theorem 14(a) |
+| Table 2 | the four hypotheses | Table 4 | B.12 |
+| Table 3 | what the judge can check | – | Table B1 |
+| Table A1 | the Lean counterparts | – | C.1 |
+| Appendix B.10 | the inspector who throws dice | – | E.10 |
+
+### Statements 16–19: questioning judges, oracles, separated devices (Sections 3.4–3.5)
 
 The label of every row is "machine-proved"; the last column adds what our literature search found.
 "No precedent found" means only that: we do not know whether the statement is new.
 
-**A. Interactive observation** (`Interactive.lean`). The judge chooses each question from the
+**A. Interactive observation** (B.16–B.17; `Interactive.lean`). The judge chooses each question from the
 transcript so far. A memoryless respondent is σ : ℕ → α; a respondent with memory answers from the
 list of all questions asked so far.
 
 | Content | Lean | Literature |
 | --- | --- | --- |
-| Memoryless respondent: adaptive questioning verifies or refutes exactly what passive observation does, surely and in the limit, for arbitrary and for computable judges | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff` | no precedent found; elementary |
+| Memoryless respondent: adaptive questioning verifies or refutes exactly what passive observation does, surely and in the limit, for arbitrary and for computable judges | `intSurelyVerifiable_iff`, `intLimitVerifiable_iff`, `intEffSurelyVerifiable_iff`, `intEffSurelyRefutable_iff`, `intEffLimitVerifiable_iff` | variant of a known result: Kelly (1996), Proposition 14.9, pp. 367–368 (experimenting and passive inquiry) |
 | Theorems 1, 2, 9, 14 and Corollary 10 for the interactive judge | `int_thm1a`, `int_thm1b`, `int_thm2`, `int_thm9`, `int_cor10`, `int_cor10_singleton`, `int_thm14_iff` | corollaries of the row above |
 | Respondent with memory: a judge can test about the respondent exactly what can be tested passively about the answer sequence it receives | `memory_surely_iff`, `memory_limit_iff`, `memory_effSurely_iff`, `memory_effLimit_iff` | no precedent found; elementary |
 | With memory, computability of the respondent as a whole does not show even in the infinite transcript | `memory_invisible`, `memory_global` | no precedent found; elementary |
 | Yes/no answers: Theorems 1(a), 2, 9 with memory; Theorem 14 with memory, for sure refutation; a judge who cannot restart the respondent can single out no respondent, not even a computable one; Theorem 2 for a judge who may restart the respondent | `memory_thm1a`, `memory_thm2`, `memory_thm9_limit`, `memory_thm9_refutable`, `memory_thm14_iff`, `memory_singleton`, `rewind_thm2` | no precedent found |
 
-**B. The gap between topological and effective testability** (`Oracle.lean`, `OracleThm14.lean`).
+**B. The gap between topological and effective testability** (B.18; `Oracle.lean`, `OracleThm14.lean`).
 The judge may use an oracle x.
 
 | Content | Lean | Literature |
@@ -224,7 +257,7 @@ The judge may use an oracle x.
 | Every function can be certified for a suitable judge; Corollary 15 (O) does not survive an oracle | `every_function_certifiable`, `oracle_goes_beyond`, `oracle_goes_beyond_chiO` | consequence of the row above |
 | In ℕ^ℕ the equivalence with χ ≤_T x fails for computable x; the upper bound for sure refutation is "hyperarithmetic in x" | `baire_singleton`, `baire_gap`, `baire_gap_nat` | known: Moschovakis (2009), 3E.16 |
 
-**C. Bell-type assumptions** (`Bell.lean`, `BellRandom.lean`). Separated devices answer in rounds;
+**C. Bell-type assumptions** (B.19; `Bell.lean`, `BellRandom.lean`). Separated devices answer in rounds;
 a local model maps the past to a table of answers. "Unguessable" inputs: every computable guessing
 rule is right at least once.
 
@@ -237,13 +270,12 @@ rule is right at least once.
 | "Every round is won" is only refutable, never finally confirmed | `wins_refutable`, `wins_not_surelyVerifiable` | elementary |
 | If every question has positive probability, independent random inputs are unguessable with probability 1; a local model fixed in advance, machine or not, loses with probability 1 | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | the usual Bell argument |
 
-### Sections 4.5 and 4.7: the judge who uses randomness, and noisy Bell certification
+### Theorems 20 and 21: noisy Bell certification, and the judge who uses randomness (Sections 3.5–3.6)
 
-The two open questions named in Section 5.8 of the paper. As above, every row is machine-proved, and
-"no precedent found" does not mean that the statement is new. (Directions A and C above are Sections
-4.5 and 4.7 of the current version of the paper.)
+Two questions that an earlier draft of the paper left open. As above, every row is machine-proved, and
+"no precedent found" does not mean that the statement is new.
 
-**D. The judge who uses randomness** (`RandomJudge.lean`, `RandomInteractive.lean`). The judge tosses
+**D. The judge who uses randomness** (Theorem 21, B.21; `RandomJudge.lean`, `RandomInteractive.lean`). The judge tosses
 coins; every verdict is an event. "Two-sided p-verification": on H the judge settles on "yes" with
 probability at least p, outside H with probability at most 1 − p. "One-sided": outside H with
 probability 0.
@@ -258,7 +290,7 @@ probability 0.
 | Theorem 16 survives (countable answer set, measurable question rule): an interactive random judge can be replaced by a passive one with the same event "settles on yes" | `exists_passive`, `intGap_iff`, `intEffGap_iff`, `int_random_notK` | no precedent found; elementary |
 | Without the assumption that verdicts are events, "settles on yes" need not be a Borel event | `settles_not_measurable` | elementary |
 
-**E. Noisy, statistical Bell certification** (`BellStat.lean`, `BellStatRandom.lean`). c(G, ν) is the
+**E. Noisy, statistical Bell certification** (Theorem 20, B.20; `BellStat.lean`, `BellStatRandom.lean`). c(G, ν) is the
 classical value, the largest expected win of a table (3/4 for CHSH and GHZ with uniform questions).
 Inputs are "ν-stochastic" if every computable rule that names a *set* of questions for the next round
 scores at least its expected number of hits, up to o(n).
@@ -273,7 +305,7 @@ scores at least its expected number of hits, up to o(n).
 | The price: if no question has weight 1, stochastic inputs are not computable, and the assumption is not verifiable even in the limit | `stochastic_not_computable`, `stochastic_not_limitVerifiable` | related: Ki & Linton (1994); no precedent found in this form |
 | "The rate stays above c" (lower limit, c rational) is verifiable in the limit, but for 0 ≤ c < 1 neither refutable in the limit nor surely verifiable or refutable; "every round is won" is surely refutable and therefore also verifiable in the limit | `rate_effLimitVerifiable`, `rate_not_limitRefutable`, `rate_not_surely`, `wins_refutable`, `wins_effLimitVerifiable` | elementary |
 
-### The other side: "the respondent is a machine"
+### Theorem 22: "the respondent is a machine" (Section 3.6; B.22)
 
 Theorem 2 is about ¬K, "the respondent is not a machine". This part is about K itself and about how
 the results relate to Kelly (1996); chapter numbers are those of the book (the introduction is
@@ -306,22 +338,22 @@ also depends on the Lean compiler. The table of the nights is in `REPORT.md` (Ro
 | --- | --- | --- |
 | Corollary 10, singleton case | `CantorSpace.cor10`, `CantorSpace.cor10_singleton` | Kelly & Schulte (1995), Lemma 7.B.4 |
 | Proposition 13 (truth + least witnesses, Π⁰₁ singleton) | `prop13_singleton`, `prop13_refutable`, `prop13_excludes` | Kelly & Schulte (1995), Lemmas 7.C.5–7.C.6; the authors trace it back to the classical result of Hilbert and Bernays (p. 30) and follow Hinman's (1978, Theorem 4.3) exposition in the proof; here formulated for the sentences of arithmetic and Tarski's truth conditions |
-| 14(b), singleton arithmetical case | `thm14b` | Kelly & Schulte (1995), Lemma 9.2 |
+| Theorem 14(b), singleton arithmetical case | `thm14b` | Kelly & Schulte (1995), Lemma 9.2 |
 | Theorem 14, full characterization | `thm14_converse`, `thm14_iff` | known: Monin & Patey (2019); Kihara, Marcone & Pauly (2020), Corollary 3.3 (the member of a Π⁰₁ singleton is hyperarithmetic) |
-| Remark 4.2 (unbounded answers) | `unbounded_counterexample` | consistent with Kelly & Schulte (1995), Theorem 5.1 (infinite observation alphabet) |
+| B.9, unbounded answers | `unbounded_counterexample` | consistent with Kelly & Schulte (1995), Theorem 5.1 (infinite observation alphabet) |
 | Theorem 9 | `CantorSpace.thm9_limit`, `thm9_refutable` | a consequence of Kreisel's (1959) observation (a countable Π⁰₁ class has a computable member; Cenzer 1999); the application to non-singleton mechanism hypotheses is the paper's |
-| Theorems 1–6 | see Appendix A of the paper | applications of known results, or elementary |
-| 5.3, interactive observation | `intSurelyVerifiable_iff` … `int_thm14_iff`, `memory_surely_iff` … `memory_thm14_iff`, `rewind_thm2` | machine-proved; no precedent found, we do not know whether it is new; the setting is that of Turing (1950), Block (1981), Kelly (1996) and Angluin (1988) |
-| 5.3, topological = effective relative to an oracle | `surely_iff_exists_oracle`, `limit_iff_exists_oracle` | known: Moschovakis (2009), Theorem 3E.4 |
-| 5.3, oracle needed for a single behaviour | `singleton_refutable_iff`, `singleton_limit_iff`, `baire_singleton`, `baire_gap` | known: relativized isolated-member result (Cenzer 1999); Moschovakis (2009), 3E.16, 4A.8 |
-| 5.3, Theorem 14 relative to an oracle | `thm14_rel_iff` | known: Moschovakis (2009), 4A.8 with 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
-| 5.3, Bell-type certification | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | machine-proved; related to Bendersky et al. (2016, 2017), under different assumptions |
-| 5.3, exact condition on the inputs | `localMachine_iff`, `chsh_iff`, `ghz_iff` | machine-proved; one direction is the computability loophole of Bendersky et al. (2016); no precedent found for the equivalence, we do not know whether it is new |
-| 4.5/5.8, judge who uses randomness | `cutpoint_limitVerifiable`, `cutpoint_eff`, `twoSided_iff`, `effTwoSided_iff`, `twoSided_notK_iff` | machine-proved; for finite automata the topological part is Lemma 3.2 of Chadha, Sistla & Viswanathan (2011); related to Pitt (1989); no precedent found for the general and the effective form, we do not know whether it is new |
-| 4.5/5.8, verification with probability 1 | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | machine-proved; the class Π⁰₃ and K ∈ Σ⁰₃ are in Kelly (1996), Propositions 4.22, 7.9(c), 7.12; no precedent found for the judge with coin tosses, we do not know whether it is new |
-| K, gradual verification, {χ_TA}, high oracles | `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lean` | see the table of the previous section |
-| 4.7/5.8, statistical Bell certification | `certify_stat`, `certifies_stat_ae` | machine-proved; related to Bendersky et al. (2016); the bound for one fixed model (`fixed_model_tail`) is of a known type (Gill 2003; Bierhorst 2014) |
-| 4.7/5.8, exact condition on the inputs, statistical | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_only_uniform` | machine-proved; no precedent found, we do not know whether it is new |
+| Theorems 1–6 | see D.1 of the paper | applications of known results, or elementary |
+| Theorems 16–17, interactive observation | `intSurelyVerifiable_iff` … `int_thm14_iff`, `memory_surely_iff` … `memory_thm14_iff`, `rewind_thm2` | Theorem 16: variant of Kelly (1996), Proposition 14.9; Theorem 17: according to D.1 of the paper a relative of part (c) is in Chapter 14 of Kelly (1996), for the exact statements no precedent found; the setting is that of Turing (1950), Block (1981), Kelly (1996) and Angluin (1988) |
+| Proposition 18(a), topological = effective relative to an oracle | `surely_iff_exists_oracle`, `limit_iff_exists_oracle` | known: Moschovakis (2009), Theorem 3E.4 |
+| Proposition 18(c), (e), oracle needed for a single behaviour | `singleton_refutable_iff`, `singleton_limit_iff`, `baire_singleton`, `baire_gap` | known: relativized isolated-member result (Cenzer 1999); Moschovakis (2009), 3E.16, 4A.8 |
+| Proposition 18(d), Theorem 14 relative to an oracle | `thm14_rel_iff` | known: Moschovakis (2009), 4A.8 with 3I.2; Kihara, Marcone & Pauly (2020), Corollary 3.4 |
+| Theorem 19(a), Bell-type certification | `certifies_nonmachine`, `chsh_certifies`, `ghz_certifies`, `certifies_ae` | machine-proved; related to Bendersky et al. (2016, 2017), under different assumptions |
+| Theorem 19(b), exact condition on the inputs | `localMachine_iff`, `chsh_iff`, `ghz_iff` | machine-proved; one direction is the computability loophole of Bendersky et al. (2016); no precedent found for the equivalence, we do not know whether it is new |
+| Theorem 21(a), (b), judge who uses randomness | `cutpoint_limitVerifiable`, `cutpoint_eff`, `twoSided_iff`, `effTwoSided_iff`, `twoSided_notK_iff` | machine-proved; for finite automata the topological part is Lemma 3.2 of Chadha, Sistla & Viswanathan (2011); related to Pitt (1989); no precedent found for the general and the effective form, we do not know whether it is new |
+| Theorem 21(c), verification with probability 1 | `almostSure_iff`, `effAlmostSure_iff`, `almostSure_notK` | machine-proved; the class Π⁰₃ and K ∈ Σ⁰₃ are in Kelly (1996), Propositions 4.22, 7.9(c), 7.12; no precedent found for the judge with coin tosses, we do not know whether it is new |
+| Theorem 22 (K, {χ_TA}, high oracles); gradual verification (B.21) | `MachineSide.lean`, `Gradual.lean`, `Lucas.lean`, `HighOracle.lean` | see the table under "Theorem 22" |
+| Theorem 20(a), (c), statistical Bell certification | `certify_stat`, `certifies_stat_ae` | machine-proved; related to Bendersky et al. (2016); the bound for one fixed model (`fixed_model_tail`) is of a known type (Gill 2003; Bierhorst 2014) |
+| Theorem 20(b), exact condition on the inputs, statistical | `chsh_stat_iff`, `ghz_stat_iff`, `stat_iff_only_uniform` | machine-proved; no precedent found, we do not know whether it is new |
 
 Most of the mathematical results are known, or are variants of known results. The paper's own
 contribution (to our knowledge): the classification of the mechanism hypotheses H1–H4
@@ -393,16 +425,16 @@ up to the extent needed.
   - Density lemma from the outer regularity of the measure: a set of positive measure has a
     cylinder in which its relative measure is > 1/2.
   - x(n) is then computable by search.
-- **Theorem 14(b)** (`Hyp1.lean`). The earlier version of the paper used Kreisel's basis
-  theorem; the current version uses the same direct Σ¹₁ argument as the formalization
+- **Theorem 14(b)** (`Hyp1.lean`). An early draft of the paper used Kreisel's basis
+  theorem; the published version uses the same direct Σ¹₁ argument as the formalization
   (`hyperarithmetic_of_format`), together with the Suslin–Kleene theorem. Since Φ^y = f for every y ∈ H, both the graph of f and its complement are directly Σ¹₁, so f
   is hyperarithmetic (Δ¹₁).
-- **Theorem 14, full characterization (converse of (b))** (`Thm14Converse.lean`). The graph of f is Σ¹₁:
+- **Theorem 14(a) and the full characterization** (`Thm14Converse.lean`). The graph of f is Σ¹₁:
   f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A behaviour carries a value for every n together with a
   witness z; H = "every value has a valid witness" is a Π⁰₁ class, nonempty (true values with
   their witnesses), and each of its elements carries exactly f.
-- **Corollary 15** (`Hyp2.lean`, `Hyp3.lean`). The paper takes it by citation that W and O are
-  not hyperarithmetic. Here this is proved, and in a stronger form: neither is Σ¹₁.
+- **Corollary 15** (`Hyp2.lean`, `Hyp3.lean`). The paper cites Sacks (1990) for the
+  Π¹₁-completeness of W and O, from which it follows that neither is Σ¹₁. Here both are proved.
   - Universal Σ¹₁ set → diagonal set → computable reduction.
   - For W via the Kleene–Brouwer ordering of trees.
   - For O via the recursion theorem: for every tree node we build a notation 3·5^h that is in O
@@ -414,12 +446,12 @@ The statements are the same; only some proofs replace a cited theorem by a direc
 
 | The paper's citation | In the formalization |
 | --- | --- |
-| Tarski: truth is not definable, hence χ_TA is not computable | reduction to the halting problem (undefinability is also proved separately) |
+| Tarski: truth is not definable, hence χ_TA is not computable (early draft) | reduction to the halting problem; the published version (B.13) does the same (undefinability is also proved separately) |
 | Π⁰₂-completeness of Tot (H2, 4th column) | direct diagonalization with the recursion theorem |
 | Gödel–Rosser (H4) | a direct form of the Rosser argument |
 | de Leeuw–Moore–Shannon–Shapiro / Sacks (4(b)) | Sacks's proof |
-| Kreisel's basis theorem (14(b), earlier version of the paper) | the current version uses the same direct Σ¹₁ argument as the formalization (`hyperarithmetic_of_format`), together with the Suslin–Kleene theorem |
-| Sacks: W and O are not hyperarithmetic (15) | full proof, in a stronger form |
+| Kreisel's basis theorem (14(b), early draft) | the published version (B.14) uses the same direct Σ¹₁ argument as the formalization (`hyperarithmetic_of_format`), together with the Suslin–Kleene theorem |
+| Sacks: W and O are Π¹₁-complete (15) | full proof (`pi11_complete_W`, `pi11_complete_O`) |
 
 ---
 
@@ -476,7 +508,7 @@ the definitional choices with the textbook form (without an oracle). Not formali
   have.
 - **Oracle Turing machines (and Mathlib's `RecursiveIn`) ↔ use-principle functional, `Code` ↔ Turing
   machine.** A standard
-  choice of model; Section 2.2 of the paper also appeals to the Church–Turing thesis.
+  choice of model; A.1 of the paper also appeals to the Church–Turing thesis.
 - **The relativized Suslin–Kleene theorem.** "Hyperarithmetic in x" is used in its Δ¹₁(x) form; the
   equivalence with the hierarchy built over x is proved only without an oracle
   (`Hyper.suslin_kleene`).
@@ -485,6 +517,9 @@ the definitional choices with the textbook form (without an oracle). Not formali
 - **The quantum value of CHSH.** That entangled devices reach the rate cos²(π/8) ≈ 0.854, and no more,
   is cited (Tsirelson 1980; Cleve, Høyer, Toner & Watrous 2004). The statistical theorems only need a
   rate above 3/4.
+- **Two side remarks of the paper.** That the best test tells two laws apart with probability at most
+  (1 + d_TV)/2 (example in B.6), and the form of Theorem 2 for answers with witnesses (Table 9, row
+  "checkable witnesses"). The first is a standard fact, the second follows from `thm2`.
 - **Respondents with memory facing a random judge.** `RandomInteractive.lean` treats the memoryless
   respondent.
 
@@ -517,20 +552,31 @@ hypothesis, or a trivially true conclusion. The gaps found (five unnumbered stat
 comments) were filled. In Round 9 the claims of the documentation that had no proof (e.g. "only a
 renaming", "can be contracted to one quantifier", "Π¹₁-complete") were either proved or
 reworded. Sample instances confirm that the definitions are nonempty: for example W ≠ ∅, 2 ∈ O,
-H4 ≠ ∅, and the hypotheses of Theorem 9 can be satisfied together. These reviews predate the
-converse of Theorem 14, the three directions of Section 5.3 and the two open questions of Section
-5.8. The latter, and the results about K, were reviewed in Round 15 by three separate AI sessions:
-each translated the Lean statements, without comments, back into ordinary mathematics, and only then
-compared them with the documentation. They found no false or vacuous theorem, but two theorems that
+H4 ≠ ∅, and the hypotheses of Theorem 9 can be satisfied together. These reviews predate
+Theorem 14(a) in its present form, Theorems 16–21 and the results about K. The noisy Bell certification,
+the judge who uses randomness and the results about K were reviewed in Round 15 by three separate AI
+sessions: each translated the Lean statements, without comments, back into ordinary mathematics, and only
+then compared them with the documentation. They found no false or vacuous theorem, but two theorems that
 said less than their comments (stronger versions are now in `OracleSupplement.lean`) and several
-missing hypotheses in this README (corrected). In Round 16 all numbered statements, Tables 2–4 and
-Table A1 were compared with the text of the paper (English version 1.0), by the AI that wrote the
-formalization and by two separate AI sessions. All 122 Lean names of Table A1 exist. One
-difference of substance was found: Theorem 3 was proved for another measure of program length than the
-paper's (it is now proved for the usual one as well). Some sentences of the paper lack a hypothesis (listed
-under "Theorems 16–21" above), and what had no theorem of its own is now in `PaperSupplement.lean` and
-`ChaitinOptimal.lean`. All these reviews were done by AI. We do
-not claim that a human has checked the proofs or the fidelity of the Lean statements.
+missing hypotheses in this README (corrected).
+
+In Round 16 all numbered statements were compared with the text of an earlier, unpublished draft of the
+paper. One difference of substance was found: Theorem 3 was proved for another measure of program length
+than the paper's (it is now proved for the usual one as well). Eight conditions were missing from the
+draft (listed under "Hypotheses that the formalization brought to light"), and what had no theorem of its
+own is now in `PaperSupplement.lean` and `ChaitinOptimal.lean`.
+
+In Round 19 the published version 1.0 was compared with the Lean statements: Sections B.1–B.22 and
+C.1–C.3 of the English text, by the AI that wrote the formalization and by a separate AI session that did
+not know its findings; a third AI session compared the Hungarian text with the English one. No
+difference of substance was found in the lettered parts of the numbered statements. The probabilistic
+version added to Theorem 19 in B.19 lacks a condition: the questions must be drawn from the same
+distribution in every round. This and the imprecise sentences found, mostly in remarks and summaries,
+are listed in `REPORT.md` (Round 19, in Hungarian). All 155 theorem names in C.1 and C.3 were checked with the compiler under their full
+names.
+
+All these reviews and comparisons were done by AI. No human has checked the proofs or the fidelity of
+the Lean statements.
 
 ---
 
@@ -573,23 +619,23 @@ describability/
 │   ├── Prop12H2.lean         Proposition 12, H2
 │   ├── PA1.lean, PA2.lean, PA3.lean   Peano arithmetic: substitution, derivation, soundness, completeness
 │   ├── Prop12H4.lean         Rosser sentence; Proposition 12, H4
-│   ├── Prop13.lean           Proposition 13, certification format, 14(a)
+│   ├── Prop13.lean           Proposition 13, certification format, Theorem 14 for arithmetical f
 │   ├── Hyp1.lean             Σ¹₁, Δ¹₁, hyperarithmetic; 14(b)
-│   ├── Thm14Converse.lean    converse of 14(b): hyperarithmetic ⇔ eff. surely refutable format
-│   ├── Interactive.lean      5.3 A: interactive judge, respondents without and with memory
-│   ├── Oracle.lean           5.3 B: judges with an oracle; Theorems 2 and 9, {χ} relative to x
-│   ├── OracleThm14.lean      5.3 B: Theorem 14 relative to x; Baire space
-│   ├── Bell.lean             5.3 C: Bell-type assumptions, CHSH, GHZ
-│   ├── BellRandom.lean       5.3 C: random inputs
-│   ├── RandomJudge.lean      4.5, 5.8: the judge who uses randomness
-│   ├── RandomInteractive.lean   4.5, 5.8: the same with adaptive questions
-│   ├── BellStat.lean         4.7, 5.8: statistical Bell certification, exact condition
-│   ├── BellStatRandom.lean   4.7, 5.8: the same with random inputs; limits of the exactness
+│   ├── Thm14Converse.lean    14(a) and the characterization: hyperarithmetic ⇔ eff. surely refutable format
+│   ├── Interactive.lean      B.16–B.17: interactive judge, respondents without and with memory
+│   ├── Oracle.lean           B.18: judges with an oracle; Theorems 2 and 9, {χ} relative to x
+│   ├── OracleThm14.lean      B.18: Theorem 14 relative to x; Baire space
+│   ├── Bell.lean             B.19: Bell-type assumptions, CHSH, GHZ
+│   ├── BellRandom.lean       B.19: random inputs
+│   ├── RandomJudge.lean      B.21: the judge who uses randomness
+│   ├── RandomInteractive.lean   B.21: the same with adaptive questions
+│   ├── BellStat.lean         B.20: statistical Bell certification, exact condition
+│   ├── BellStatRandom.lean   B.20: the same with random inputs; limits of the exactness
 │   ├── RelTools.lean        tools for computability relative to an oracle
-│   ├── MachineSide.lean      the hypothesis K, "the respondent is a machine"
-│   ├── Gradual.lean          gradual verification = verification with probability 1
-│   ├── Lucas.lean            {χ_TA} with yes/no answers
-│   ├── HighOracle.lean       which oracles verify K in the limit: the high ones
+│   ├── MachineSide.lean      B.22: the hypothesis K, "the respondent is a machine"
+│   ├── Gradual.lean          B.21: gradual verification = verification with probability 1
+│   ├── Lucas.lean            B.22: {χ_TA} with yes/no answers
+│   ├── HighOracle.lean       B.22: which oracles verify K in the limit: the high ones
 │   ├── OracleSupplement.lean   Kleene's O and ℕ^ℕ versions of two oracle theorems
 │   ├── PaperSupplement.lean   parts of the paper's sentences that had no theorem of their own
 │   ├── ChaitinOptimal.lean   Theorem 3 for every additively optimal machine
@@ -598,11 +644,11 @@ describability/
 │   ├── Hyp3.lean             Kleene's O; Corollary 15 (O); W, O Π¹₁-hard
 │   ├── Pi11Complete.lean    W, O in Π¹₁, hence Π¹₁-complete
 │   ├── Remarks.lean     the paper's unnumbered statements
-│   ├── Background.lean           background claims of Sections 2.4–2.5, 4.4 (open sets, trees, ℕ^ℕ)
+│   ├── Background.lean           background claims of A.3, A.5, B.13 (open sets, trees, ℕ^ℕ)
 │   ├── Undefinability.lean   Tarski's undefinability theorem
 │   ├── FiniteAlphabet.lean       Lemma 8 and Theorem 9 for a finite alphabet
 │   ├── Enumerations.lean       Lemma 11, Proposition 12 H1–H3 for an arbitrary Π₁-enumeration
-│   ├── Reindexing.lean      H4, H5, 14(a) in the paper's σ-enumeration representation
+│   ├── Reindexing.lean      H4, H5 and formats from H5 in the paper's σ-enumeration representation
 │   ├── NormalForm1.lean, NormalForm2.lean   Kleene's normal form theorem (second-order arithmetic)
 │   ├── Hyperarithmetic1–5.lean   hyperarithmetic hierarchy, boundedness theorem, Suslin–Kleene
 │   └── PAEquiv1–5.lean         equivalence of the PA calculus with textbook Hilbert-style PA
