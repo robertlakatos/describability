@@ -1,5 +1,11 @@
 import Mathlib
 open MeasureTheory
+open scoped ENNReal
+/-- Technical addition (Claude Code, not the author of the specification): functions from a finite
+type have a `Primcodable` instance, needed to state `Computable` for answer tables. -/
+noncomputable instance primcodableFinArrow {α β : Type} [Fintype α] [DecidableEq α]
+    [Primcodable β] : Primcodable (α → β) :=
+  Primcodable.ofEquiv (Fin (Fintype.card α) → β) ((Fintype.equivFin α).arrowCongr (Equiv.refl β))
 /-!
 # Independent formal specification — first part, version 2
 Only the statements requested for the first part are included.  Proofs are
