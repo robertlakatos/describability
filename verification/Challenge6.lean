@@ -47,44 +47,36 @@ def runRegisterMachineFuel (oracle : ℕ → Option ℕ) :
     ℕ → RegisterProgram → RegisterMachineState → Option RegisterMachineState
   | 0, _, _ => none
   | fuel + 1, program, state =>
-      match program.get? state.pc with
+      match program[state.pc]? with
       | none => none
       | some .halt => some state
       | some (.jump target) =>
           runRegisterMachineFuel oracle fuel program {state with pc := target}
       | some (.increment register target) =>
           runRegisterMachineFuel oracle fuel program
-            {state with pc := target,
-              registers := updateRegister state.registers register
-                (state.registers register + 1)}
+            {state with pc := target, registers := updateRegister state.registers register (state.registers register + 1)}
       | some (.decrementJump register zeroTarget positiveTarget) =>
           if state.registers register = 0 then
             runRegisterMachineFuel oracle fuel program {state with pc := zeroTarget}
           else
             runRegisterMachineFuel oracle fuel program
-              {state with pc := positiveTarget,
-                registers := updateRegister state.registers register
-                  (state.registers register - 1)}
+              {state with pc := positiveTarget, registers := updateRegister state.registers register (state.registers register - 1)}
       | some (.readInput indexRegister targetRegister target) =>
           let bit := state.input.getD (state.registers indexRegister) false
           runRegisterMachineFuel oracle fuel program
-            {state with pc := target,
-              registers := updateRegister state.registers targetRegister
-                (if bit then 1 else 0)}
+            {state with pc := target, registers := updateRegister state.registers targetRegister (if bit then 1 else 0)}
       | some (.emitConstant bit target) =>
           runRegisterMachineFuel oracle fuel program
             {state with pc := target, output := state.output ++ [bit]}
       | some (.emitRegister register target) =>
           runRegisterMachineFuel oracle fuel program
-            {state with pc := target,
-              output := state.output ++ [decide (state.registers register ≠ 0)]}
+            {state with pc := target, output := state.output ++ [decide (state.registers register ≠ 0)]}
       | some (.readOracle indexRegister targetRegister target) =>
           match oracle (state.registers indexRegister) with
           | none => none
           | some value =>
               runRegisterMachineFuel oracle fuel program
-                {state with pc := target,
-                  registers := updateRegister state.registers targetRegister value}
+                {state with pc := target, registers := updateRegister state.registers targetRegister value}
 
 /-- “A natural-number program is decoded from its Gödel number.” (Appendix A.8; usual program enumeration) -/
 def registerProgramAt (e : ℕ) : RegisterProgram :=
