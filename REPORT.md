@@ -1194,6 +1194,8 @@ Az ok a sortöréseknél: a második mező kevésbé volt behúzva, mint az els�
 
 A `Pi11Definable`, a `ComputableManyOneReduces` és a `Pi11Complete` a `Challenge2c.lean`-ben maradt, mert a `Challenge6b.lean` használja. Annak a bizonyítása, hogy a régi szerkezeteknek nincs példánya, a `Refuted2.lean`-ben megmaradt, a definíciók szó szerinti másolatán. A megmaradt állítások szövege nem változott. A `spec-check.sh`-ban nincs többé megoldás nélküli vagy várakozó állítás.
 
+*Megjegyzés a commitokhoz.* A két `4c` fájl áthelyezése tévedésből már az elfogadás commitjába (`d4fc157`) bekerült, a `lakefile.toml` hozzá tartozó módosítása csak a következőbe (`47f225b`). Ezért a `d4fc157` önmagában nem fordul le. Az elfogadás ellenőrzése az áthelyezés előtti munkapéldányon futott; a `47f225b` állapota külön is ellenőrizve van.
+
 **A 22 számozott állítás.** 21-et teljesen fednek elfogadott specifikált állítások (eddig 18-at). A kivétel a 19. tétel: a valószínűségi változatnak azt a mondatát, hogy a közös eloszlás feltétele nem hagyható el, egyik specifikált állítás sem mondja ki. A tárhely bizonyítja (`Bell.b19_common_law_needed`). A táblázat a `differences.md` 6.8. pontjában van.
 
 **Végső számok.** Első rész: 16 elfogadott állítás, 25 ellenpróba. Második rész: 95 elfogadott állítás, 112 ellenpróba. Összesen 111 állítás és 137 ellenpróba. A 81 kért állításból 80 elfogadott, hét közülük az új változatában; a hamis `spec_21d` helyett három állítás áll.
