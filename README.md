@@ -695,10 +695,10 @@ describability/
 │   ├── spec-check.sh      the check of the independent specification
 │   ├── Challenge.lean, ambiguities.md   independently written specification (contains `sorry` on purpose)
 │   ├── blind-spec-input.md   the text the specification was written from
-│   ├── Challenge2.lean, Challenge3.lean, Challenge4.lean, Challenge4b.lean, ambiguities2.md, blind-spec-input-2.md
+│   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
 │   │                         part two of the specification, as received; it does not compile yet, nothing is checked
-│   ├── fordito-uzenetek.md   the compiler's messages on part two
-│   ├── Refuted3.lean         one statement of part two is false; the proof
+│   ├── fordito-uzenetek.md, fordito-uzenetek-2.md   the compiler's messages on the two versions of part two
+│   ├── Refuted2.lean, Refuted3.lean   the false and the empty statements of part two; the proofs
 │   ├── Bridge.lean           the definitions of the specification and of the repository are equivalent
 │   ├── Solution.lean, comparator.json   the specified statements proved; the settings of Comparator
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   examples: no notion is empty, no hypotheses contradict

@@ -120,20 +120,75 @@ az eloszlásból valók. A megjelent 1.0 változatban ez a kitétel nem szerepel
 
 ## 6. A második rész: előzetes megállapítások
 
-A második rész (`Challenge2.lean`, `Challenge3.lean`, `Challenge4.lean`, `Challenge4b.lean`) még nem fordul le, ezért hidak és
-megoldások nincsenek. Az alábbi két pont a befagyasztott szövegről szól, és a javított fájlokon újra meg kell nézni.
+A második rész második változata nyolc fájl (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `4c`), befagyasztva az
+`51f849d` commitban. A `Challenge2.lean` nem fordul le, és a többi mind erre épül, ezért hidak és megoldások még nincsenek.
+Az alábbi pontok a befagyasztott szövegről szólnak, és a következő változaton újra meg kell nézni őket.
+
+### 6.1. Eltérések
 
 | Állítás | Specifikáció | Tárhely | A cikk mondata | Osztály |
 | --- | --- | --- | --- | --- |
-| 17. utáni bekezdés, 9. tétel | `spec_17_thm9`: tetszőleges kérdés–válasz sorozatok; **hamis** | `memory_thm9_limit`, `memory_thm9_refutable`: egy kiszámítható kérdező szabály jegyzőkönyvei | „Part (a) of Theorem 1, Theorem 9 and Theorem 14 remain true for hypotheses about the transcript with respondents that have memory” | 1 |
-| 11. lemma, 12. állítás | `IsPiOneFormula`: ∀-kvantorok egy kvantormentes mag előtt | `IsPi1`: ∀ egy korlátos kvantorokat megengedő (Δ₀) mag előtt | „ψ₀, ψ₁, … of the Π₁ sentences” | 2 |
+| 12., H4 | `H4 E` üres, ezért `spec_12_nonempty` **hamis**, `spec_12_H4` pedig az üres hipotézisről szól | `H4`, `trueArith_mem_H4`: nem üres | „a complete, consistent extension of PA” | 1 |
+| 3. | `spec_3`, `spec_3_data`: `UniversalBinaryPrinter` **nem létezik**, az állítás üres | `Optimal`, `optimal_univ`: van ilyen gép | „a fixed universal machine” | 1 |
+| 15., 18(d) | `spec_15_W`, `spec_15_O`, `spec_18d_O`: `PartialComputableIndexing` **nem létezik**, az állítás üres | a Mathlib `Code` felsorolása: `W`, `KleeneO` | „the binary relation computed by φ_e” | 1 |
+| 22(d) | `spec_22d`, `spec_22d_halting`: `OracleProgramEnumeration` **nem létezik**, az állítás üres | `Jf`, `High`, `K_effLimitVerifiableRel_iff` | „x is high, that is, x′ ≥_T ∅″” | 1 |
+| 21(d) | `spec_21d` **hamis**: a biztos cáfolhatóság helyén „a komplementer határértékben p megbízhatósággal igazolható” áll | `random_thm9`: csak az igazolhatóság | „Theorem 9, Corollary 10 and Theorem 14 also hold for computable judges using randomness if their reliability is p > 1/2.” | 1 és 3 |
+| 15., W | `IsWellOrderingIndex`: nem kéri, hogy a ≤ b esetén a és b a mezőben legyen | `IsWellOrdering`: kéri | „the binary relation computed by φ_e is a well-ordering” | 2 |
 
-**`spec_17_thm9`.** A kérdések természetes számok, ezért az állítás a 9. tételt végtelen ábécére mondja ki, ahol a 18(e) szerint
-nem igaz. Az ellenpélda a 13. állítás viselkedése, kérdés–válasz párokként felírva: nem kiszámítható, de az egyelemű hipotézist
-kiszámítható módszer biztosan cáfolja. A bizonyítás a `Refuted3.lean` `spec_17_thm9_false` tétele. A cikkben a
-jegyzőkönyvet a q kérdező szabály állítja elő, ezért a cikk mondatát ez nem cáfolja.
+A bizonyítások a `Refuted2.lean` fájlban vannak, a definíciók szó szerinti másolatával:
+`no_completeConsistentExtension`, `isEmpty_universalBinaryPrinter`, `isEmpty_encodable_complexityClaim`,
+`isEmpty_partialComputableIndexing`, `isEmpty_oracleProgramEnumeration`, `spec_21d_false`. A táblázat utolsó sorát nem
+bizonyítottuk, az csak a két szöveg összevetése.
 
-**Π₁-mondatok.** A cikk A.1. pontja nem mondja meg, milyen alakú a Π₁-mondat. A két alak ugyanazokat a halmazokat írja le, de
-ez a Matyijaszevics–Robinson–Davis–Putnam-tétel. A specifikáció alakjával a 11. lemma eldönthetetlenségi része és a 12.
-állítás ráépülő cellái is ezt a tételt kívánják meg. A Mathlib v4.37.1 csak a hatványfüggvény diofantikus voltát tartalmazza,
-a befejezés ott teendőként szerepel, és a tárhelyen sincs meg.
+**H4.** A levezethetőség nyílt formulákat is ad (például x₀ = x₀), a definíció viszont azt kéri, hogy minden levezethető
+formula az elméletben legyen, és az elméletben csak mondat lehet. Ez a kettő együtt nem teljesülhet.
+
+**A három felsorolás.** Mindhárom definíció olyan teljes kiszámítható függvényt kér, amely az összes teljes kiszámítható
+függvényre univerzális. Ilyen az átlós eljárás szerint nincs; a szokásos felsorolás függvényei parciálisak. A specifikáció
+ürességvizsgálata ezt nem veszi észre (mind a nyolc fájlra 0 találatot ad), mert azt nem vizsgálja, hogy egy feltételként
+szereplő szerkezetnek van-e példánya. Ezt a nem üres példák fogják mérni.
+
+**`ComplexityClaim`.** A típus végtelen sorozatokat tartalmaz, ezért nem kódolható számokkal. A fordító itt példányt
+hiányol, de ilyen példány nem létezhet (`isEmpty_encodable_complexityClaim`).
+
+**`spec_21d`.** Az ellenpélda a 12. állítás H3 hipotézise: egyetlen, nem kiszámítható eleme van, és a komplementerét
+kiszámítható módszer érme nélkül is igazolja határértékben. A cikk A.6. pontja csak azt mondja meg, mit jelent, hogy a bíró p
+megbízhatósággal *igazol*; hogy mit jelent a biztos *cáfolás* véletlent használó bírónál, azt nem. A 21(d) mondata ezért ebben
+a részében pontatlan.
+
+**Ami az első változathoz képest megszűnt.** A `spec_17_thm9` már a kérdező szabály által előállított jegyzőkönyvekről szól,
+az első változat cáfolata (`Refuted3.lean`) nem vonatkozik rá. Az `IsPiOneFormula` magja korlátos kvantorokat enged, mint a
+tárhely `IsPi1` definíciója. A 2. osztályú eltérés ezzel megszűnt, és az MRDP-tétel már nem kell. Egy apró különbség maradt: a
+specifikáció több ∀-t is enged a mag előtt, a tárhely pontosan egyet; az összevonást a tárhely `pi1_block` tétele adja.
+
+### 6.2. A két változat állításonként
+
+Az első változatban 56 tétel volt, a másodikban 84. Mind a 27, korábban „Not done” tétel megvan, és van két új mérhetőségi segédállítás. A
+kért 81 név mind szerepel, egyik sem kétszer. Eltűnt: `spec_18c_limit` (nem kért név volt).
+
+| Változás | Állítások |
+| --- | --- |
+| **Hamissá vált** | `spec_21d` (átírták); `spec_12_nonempty` (szövege azonos, a `CompleteConsistentExtensionPA` definíciója más) |
+| **Üressé vált** | `spec_12_H4` (szövege azonos, ugyanazért) |
+| **Gyengült** | `spec_18c`: két ekvivalencia helyett egy, „vagy”-gyal; hogy {χ} biztosan cáfolható, ha χ ≤_T x, már nem szerepel benne. A cikk mondata is „vagy”-ot ír. `spec_B1`, első sor: a két „igen” már nem kéri, hogy a módszer kiszámítható legyen; a cáfolhatóságra a `spec_19e` ezt kimondja. `spec_17_thm9`: a 10. következmény kimaradt; a cikk mondata nem is említi |
+| **Erősödött** | `spec_12_H3` (H3 = {χ_T} is); `spec_17a_verdict`, `spec_17a_single` (a teljes jegyzőkönyvre is); `spec_19c` (ekvivalencia); `spec_21b_trivial` (megnevezett, egyetlen érmét használó bíró); `spec_B1`, a „nem” cellák (tetszőleges módszerre) |
+| **Más tárgyról szól** | `spec_17_thm1a`, `spec_17_thm9`: válaszolókról, nem kérdés–válasz sorozatokról |
+| **Csak felírás vagy típushiba javítása** | `spec_1b`, `spec_17a`, `spec_17b`, `spec_17c`, `spec_18a`, `spec_18b`, `spec_18c_thm9`, `spec_18d_every`, `spec_19_random`, `spec_19d`, `spec_19e`, `spec_20c`, `spec_20c_fixed`, `spec_20d`, `spec_20e`, `spec_22c` |
+| **Azonos szöveg, megváltozott definíció** | `spec_11`, `spec_12_H1`, `spec_12_H2`, `spec_22_truths` (korlátos mag; a Π₁-felsorolás ismételhet); `spec_16_thm14`, `spec_18d`; `spec_20a`, `spec_20b`, `spec_20b_other` (a szabály Bool-értékű függvény) |
+| **Változatlan** | `natSettledYesEvent_measurable`, `spec_1a`, `spec_16_certainty`, `spec_16_limit`, `spec_16_refutable`, `spec_16_thm1`, `spec_16_thm2`, `spec_16_thm9`, `spec_16_cor10`, `spec_19a_devices`, `spec_19c_necessary`, `spec_19c_nonlocal`, `spec_21b`, `spec_21c`, `spec_21c_general`, `spec_21d_fails`, `spec_21e`, `spec_22e` |
+
+### 6.3. Az A.8. pont és a tárhely: előzetes összevetés
+
+Az 1.1-es szöveg A.8. pontja nem érkezett meg a tárhelyhez. Az alábbi sorok azokból az idézetekből készültek, amelyeket a
+specifikáció docstringjei „Appendix A.8” jelzéssel közölnek; hogy ezek pontosak és teljesek-e, nem tudjuk. Az eredeti
+szöveggel az összevetést meg kell ismételni.
+
+| Fogalom | Az idézet szerint | A tárhelyen | Eltérés |
+| --- | --- | --- | --- |
+| Π₁-mondat | ∀x δ(x), δ minden kvantora korlátos | `IsPi1`, `IsD0` | nincs |
+| Peano-aritmetika | a rákövetkező, az összeadás, a szorzás és a rendezés axiómái, és indukció minden formulára | `baseAx` és az indukciós szabály; Hilbert-féle alak: `HProv` | a rendezés axiómái mások (`baseAx`) vagy a definíció (`hAx`); a kettő kapcsolata: `PAEquiv1`–`PAEquiv5` |
+| KC | rögzített univerzális gép, konstans többlet; a program véges bináris szó | `Optimal`, `KCof` | a tárhely gépe véges szót ír ki; a specifikációé végtelen sorozatot is. Hogy az A.8. melyiket mondja, az eredeti szövegből dől el |
+| φₑ | a parciális kiszámítható függvények szokásos felsorolása | Mathlib `Nat.Partrec.Code` | nincs |
+| Kleene O | 1, 2^a, 3·5^e, növekvő kiszámítható határértékek, a legszűkebb ilyen rendszer | `OK`, `KleeneO` | nincs |
+| ugrás | az x orákulummal megálló programok halmaza | `JumpSet`, `Jf`: program és bemenet párjai, ahol a kimenet 1 | más kódolás; az egyenértékűséget híd fogja kimondani |
+| kiszámítható törvény | minden kezdőszelet valószínűsége két egész szám hányadosa, kiszámíthatóan | `ComputableLaw`: két természetes szám hányadosa | nincs érdemi |

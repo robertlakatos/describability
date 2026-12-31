@@ -3,9 +3,11 @@ import Describability
 /-!
 # A false statement in part two of the independent specification
 
-`Challenge3.lean` (SHA-256 `b13c8afdbe5dd8660a4efed23a806ff7e7d96d300168a84e06b1fee072795555`) does not
-compile yet, so it cannot be imported. The four definitions below and the refuted statement are
-copied from it word for word; only the namespace is ours.
+This file is about the first version of `Challenge3.lean` (commit `33ff034`, SHA-256
+`b13c8afdbe5dd8660a4efed23a806ff7e7d96d300168a84e06b1fee072795555`), which does not compile, so it cannot be
+imported. The four definitions below and the refuted statement are copied from it word for word; only the
+namespace is ours. The second version (commit `51f849d`) states `spec_17_thm9` differently, for the
+transcripts of a questioning rule; the refutation does not apply to it.
 
 `spec_17_thm9` transfers Theorem 9 to arbitrary sequences of question–answer pairs. The questions are
 natural numbers, so this is Theorem 9 for an infinite alphabet, where it fails (Proposition 18(e)):

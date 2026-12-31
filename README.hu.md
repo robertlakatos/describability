@@ -686,10 +686,10 @@ describability/
 │   ├── spec-check.sh      a független specifikáció ellenőrzése
 │   ├── Challenge.lean, ambiguities.md   függetlenül írt specifikáció (szándékosan tartalmaz `sorry`-t)
 │   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
-│   ├── Challenge2.lean, Challenge3.lean, Challenge4.lean, Challenge4b.lean, ambiguities2.md, blind-spec-input-2.md
+│   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
 │   │                         a specifikáció második része, ahogy megérkezett; még nem fordul le, semmi sincs ellenőrizve
-│   ├── fordito-uzenetek.md   a fordító üzenetei a második részről
-│   ├── Refuted3.lean         a második rész egyik állítása hamis; a bizonyítás
+│   ├── fordito-uzenetek.md, fordito-uzenetek-2.md   a fordító üzenetei a második rész két változatáról
+│   ├── Refuted2.lean, Refuted3.lean   a második rész hamis és üres állításai; a bizonyítások
 │   ├── Bridge.lean           a specifikáció és a tárhely definíciói egyenértékűek
 │   ├── Solution.lean, comparator.json   a specifikált állítások bizonyítva; a Comparator beállításai
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   példák: egy fogalom sem üres, a feltételek nem ellentmondásosak

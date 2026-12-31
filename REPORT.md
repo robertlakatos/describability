@@ -945,6 +945,31 @@ A `comparator.json` sem felel meg változtatás nélkül: a Palomar az `external
 
 **Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED (1506 tétel, 4909 deklaráció, 63 modul, a nanoda 41 859 deklarációt ellenőrzött; az első rész 16 állítása és 25 ellenpróbája, valamint a `Refuted3.lean` 4 tétele rendben). A második rész négy fájlja ebben nincs benne.
 
+### Huszonötödik kör: a specifikáció második része, második változat
+
+**A feladat.** A javított és az új fájlok befagyasztása, fordítása, összevetése az első változattal, és hidak ahhoz, ami lefordul. A második változatot a szerző közlése szerint a GPT-6 írta, a fordító első üzenetei és a cikk 1.1-es, még meg nem jelent változatának részletei alapján. A fájlok saját közlésük szerint fordító nélkül készültek. A befagyasztás commitja: `51f849d`.
+
+| Fájl | SHA-256 | Állítás | Saját hiba |
+| --- | --- | --- | --- |
+| `Challenge2.lean` | `215b1e3d9dc47562b638c5097770eb2818a0132a29708a83aa3927e5c00aa145` | 8 | 2 |
+| `Challenge2b.lean` | `9312b4162006cbe615603276213b5945d08bd33ae2271a73c44de60d330c7719` | 14 | 10 |
+| `Challenge2c.lean` | `1741b3c6378d0525de39962c3420824d2d50f658f7319cd1692bce59247a5b08` | 10 | 4 |
+| `Challenge3.lean` | `c510b4edcafff813181896b4a870d8fd772faa0f25ed4c64a00201377089eecc` | 21 | 3 |
+| `Challenge3b.lean` | `73f8e02715e7c5aa450cd2b777e30c9ca005ae6def0bcf4d1742dcf5bb6e9818` | 3 | 1 |
+| `Challenge4.lean` | `ef456a8f4ab2ec56f867a682fc37be394fd4576c48f904ca242e27602e9649f7` | 15 | 2 |
+| `Challenge4b.lean` | `7900d0870e51ebbf30ee449188ff00ac678697809667737f012435d63a7a82ab` | 11 | 1 |
+| `Challenge4c.lean` | `78a4c4fab7a4ef9cdd90ef947275d6b91a70e786e0d99113caa287697d741904` | 2 | 0 |
+
+**Fordítás.** A `Challenge2.lean` nem fordul le, és a többi fájl mind erre épül, ezért egyik sem fordítható le. A `Challenge4c.lean` saját szövegében nincs hiba. A `Challenge2.lean`, `2b`, `3`, `4` és `4b` hibái között olyan is van, amely nem `import`, `open`, `noncomputable` vagy példány hiánya, ezért semmit nem javítottunk. A teljes üzenetek: `verification/fordito-uzenetek-2.md`.
+
+**Hamis és üres állítások.** A `Refuted2.lean` bizonyítja: a H4 a specifikáció definíciójával üres, ezért `spec_12_nonempty` hamis; `spec_21d` hamis; és három szerkezetnek (`UniversalBinaryPrinter`, `PartialComputableIndexing`, `OracleProgramEnumeration`) nincs példánya, ezért hét állítás (`spec_3`, `spec_3_data`, `spec_15_W`, `spec_15_O`, `spec_18d_O`, `spec_22d`, `spec_22d_halting`) semmiről sem szól. Az előzetes ürességvizsgálat ezeket nem találta meg: mind a nyolc fájlra 0 találatot adott. A részletek, a két változat állításonkénti összevetése és az A.8. pont előzetes összevetése a `differences.md` 6. szakaszában vannak.
+
+**Ami megszűnt.** A `spec_17_thm9` új alakjára a korábbi cáfolat nem vonatkozik. A Π₁-mondatok magja korlátos kvantorokat enged, ezért az MRDP-tétel már nem kell.
+
+**Ami nem készült el.** A `visszajelzes-2-resz.md` nem érkezett meg, ezért nincs a tárhelyen, és az A.8. pont definícióit csak a specifikáció idézetei alapján vetettük össze a tárhelyéivel. Hidak, megoldások, Comparator-beállítások, nem üres példák és ellenpróbák a második részhez: egy sem, mert egyik fájl sem fordul le.
+
+**Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED. A `Describability` könyvtár nem változott (1506 tétel, 4909 deklaráció, 63 modul); a `Refuted2.lean` 7 tétele és a `Refuted3.lean` 4 tétele rendben. A második rész nyolc fájlja ebben nincs benne.
+
 **README.** Az emberi ellenőrzésről szóló mondat a szerző szövegére változott. A CC BY 4.0 alá tartozó szövegek közé a `blind-spec-input-2.md` is bekerült, mert a cikkből való.
 
 ## Eltérések a cikk szövegétől
