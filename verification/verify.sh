@@ -54,9 +54,14 @@ grep -q 'FORBIDDEN AXIOMS: none' "$TMP/audit.log" && ! grep -q 'FORBIDDEN:' "$TM
 echo "[5] Kernel replay (leanchecker)"
 if [ -x "$TC/leanchecker" ]; then
   lcfail=0
+  # The modules are independent of each other; a few of them are replayed at the same time.
+  replay() { lake env "$TC/leanchecker" "Describability.$1" > "$TMP/lc.$1.log" 2>&1; echo $? > "$TMP/lc.$1.code"; }
+  export TC TMP; export -f replay
+  J=$(( $(nproc) / 4 )); J=$(( J < 1 ? 1 : J > 5 ? 5 : J ))
+  ls Describability/*.lean | xargs -n1 basename -s .lean | xargs -P "$J" -I{} bash -c 'replay {}'
   for f in Describability/*.lean; do
-    m="Describability.$(basename "$f" .lean)"
-    lake env "$TC/leanchecker" "$m" > "$TMP/lc.log" 2>&1 || { bad "leanchecker $m"; cat "$TMP/lc.log"; lcfail=1; }
+    m="$(basename "$f" .lean)"
+    [ "$(cat "$TMP/lc.$m.code" 2>/dev/null)" = 0 ] || { bad "leanchecker Describability.$m"; cat "$TMP/lc.$m.log"; lcfail=1; }
   done
   [ $lcfail = 0 ] && ok "all $(ls Describability/*.lean | wc -l) modules"
 else
