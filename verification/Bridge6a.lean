@@ -1,6 +1,6 @@
 import Bridge4b
 
-/-! The definition of `Challenge6a.lean`, copied word for word. -/
+/-! The definition of `Challenge6b.lean` that does not need the register machine, copied word for word. -/
 
 namespace Part6
 

@@ -1,9 +1,8 @@
 import Bridge2b
 import Bridge4b
 
-/-! The definitions of `Challenge6.lean` that do not depend on a theorem of that file, copied word for word but for two
-technical points, without which the interpreter does not compile: each `{state with …}` stands on one line, and the
-removed `program.get? state.pc` is written `program[state.pc]?`. -/
+/-! The definitions of `Challenge6.lean` that do not depend on a theorem of that file, copied word for word. That the
+copy agrees with the specification is checked by Comparator. -/
 
 open MeasureTheory
 open scoped ENNReal

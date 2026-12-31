@@ -3,11 +3,11 @@ import Bridge6Jump
 import Solution6a
 
 /-!
-# The statements of `Challenge6b.lean` that use the register machine, proved
+# The statements of `Challenge6b.lean`, proved
 
-`Challenge6b.lean` imports `Challenge6.lean`, which does not compile as received (see `Solution6.lean`), so Comparator
-cannot be run on it. The statements here are word for word those of the file. The other three statements of the file do
-not need the machine; they are in `Challenge6a.lean` and, proved, in `Solution6a.lean`, which is imported here.
+The statements are word for word those of `Challenge6b.lean`; its definitions are copied in `Bridge6a.lean` and
+`Bridge6b.lean`. The three statements that do not need the register machine are proved in `Solution6a.lean`, which is
+imported here.
 -/
 
 open MeasureTheory

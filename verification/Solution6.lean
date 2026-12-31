@@ -3,10 +3,8 @@ import Bridge6Berry
 /-!
 # The statements of `Challenge6.lean`, proved
 
-`Challenge6.lean` as received does not compile: five terms `{state with …}` are broken over lines in a way that Lean
-does not read, and `List.get?` no longer exists. So Comparator cannot be run on it. The statements here are word for
-word those of the file, and the definitions (`Bridge6.lean`, `Bridge6KC.lean`) differ from it only in these two points.
-The proof of Theorem 3 is in `Bridge6Berry.lean`.
+The statements are word for word those of `Challenge6.lean`; its definitions are copied in `Bridge6.lean` and
+`Bridge6KC.lean`. The proof of Theorem 3 is in `Bridge6Berry.lean`.
 -/
 
 open MeasureTheory

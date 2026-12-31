@@ -3,7 +3,7 @@ import Bridge3Oracle
 import NonVacuity4b
 
 /-!
-# The notions of `Challenge6a.lean` are not empty
+# The notions of `Challenge6b.lean` that do not need the register machine are not empty
 
 There are questioning judges that are computable in the sense of the specification and ones that are not, so the
 hypothesis of `spec_21e_computable` can be satisfied and says something. Both sides of the statements of 18(c) hold for

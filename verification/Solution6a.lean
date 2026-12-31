@@ -4,7 +4,7 @@ import Bridge3Oracle
 /-!
 # The specified statements of 18(c) and 21(e), proved
 
-The statements are word for word those of `Challenge6a.lean`. The proofs go through the bridges to
+The statements are word for word those of `Challenge6b.lean`. The proofs go through the bridges to
 `Oracle.singleton_refutable_iff` and `Oracle.singleton_limit_iff`, and to `RandomJudge.effJudge_sim` (in
 `Bridge6aProofs.lean`).
 -/

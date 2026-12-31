@@ -3,7 +3,7 @@ import Bridge6a
 import PaperB
 
 /-!
-# Computable questioning judges of `Challenge6a.lean`
+# Computable questioning judges of `Challenge6b.lean`
 
 The passive judge of the repository, for a questioning judge that is computable in the sense of the specification. A
 judge that no computable passive judge can replace shows that the computability is needed.
