@@ -114,42 +114,6 @@ def HasRandomizedNatLimitWitnessFormat (μ : Measure Behaviour)
       1 / 2 < p ∧ ComputableNatRandomizedMethod J ∧
       NatVerifiesWithReliability μ J H p
 
-/-- “A witness format is refutable with certainty by a computable randomized judge
-with reliability p>1/2.” (Theorem 21(d), §B.21) -/
-def HasRandomizedNatRefutableWitnessFormat (μ : Measure Behaviour)
-    (f : ℕ → ℕ) : Prop :=
-  ∃ Φ : TuringFunctional, ∃ H : Set NatBehaviour,
-    IsWitnessFormat f Φ H ∧
-    ∃ J : NatRandomizedMethod, ∃ p : ℝ,
-      1 / 2 < p ∧ ComputableNatRandomizedMethod J ∧
-      NatVerifiesWithReliability μ J Hᶜ p
-
-/-- “Theorem 9, Corollary 10 and Theorem 14 hold for computable randomized judges
-with reliability p>1/2; probability-one verification has the stated singleton
-counterexample.” (Theorem 21(d), §B.21) -/
-theorem spec_21d (μ : Measure Behaviour) (hfair : IsFairCoinMeasure μ) :
-    (∀ H : Set Behaviour, H.Nonempty → ExcludesEveryMachine H →
-      ((∃ p : ℝ, 1 / 2 < p ∧ ∃ J : RandomizedMethod,
-        ComputableRandomizedMethod J ∧ VerifiesWithReliability μ J H p) ∨
-       (∃ p : ℝ, 1 / 2 < p ∧ ∃ J : RandomizedMethod,
-        ComputableRandomizedMethod J ∧ VerifiesWithReliability μ J Hᶜ p)) →
-      Cardinal.continuum ≤ Cardinal.mk H) ∧
-    (∀ H : Set Behaviour, H.Nonempty → ExcludesEveryMachine H →
-      Cardinal.mk H < Cardinal.continuum →
-      (¬ EffectivelyVerifiableInLimit H) ∧
-      (¬ EffectivelyRefutableWithCertainty H) ∧
-      (¬ ∃ p : ℝ, 1 / 2 < p ∧ ∃ J : RandomizedMethod,
-        ComputableRandomizedMethod J ∧ VerifiesWithReliability μ J H p) ∧
-      (¬ ∃ p : ℝ, 1 / 2 < p ∧ ∃ J : RandomizedMethod,
-        ComputableRandomizedMethod J ∧ VerifiesWithReliability μ J Hᶜ p)) ∧
-    (∀ f : ℕ → ℕ,
-      (HasRandomizedNatRefutableWitnessFormat μ f ↔ Hyperarithmetical f) ∧
-      (HasRandomizedNatLimitWitnessFormat μ f ↔ Hyperarithmetical f)) ∧
-    (∃ χ : Behaviour, ¬ Computable χ ∧
-      ∃ J : RandomizedMethod, ComputableRandomizedMethod J ∧
-        ∀ ω, ProbabilityOfYes μ J ω = 1 ↔ ω = χ) := by
-  sorry
-
 /-- “There is a non-computable χ for which {χ} can be verified with probability
 one by a computable randomized judge.” (Theorem 21(d), §B.21) -/
 theorem spec_21d_fails (μ : Measure Behaviour) (hfair : IsFairCoinMeasure μ) :

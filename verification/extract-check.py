@@ -13,7 +13,7 @@ import re
 import sys
 
 EXTRACTS = [
-    ("Challenge5a.lean", "Challenge5.lean", "Part5",
+    ("Challenge5a.lean", "history/Challenge5.lean", "Part5",
      "d8940f33fac7747af0e85ee2cdccf2dc5a339e9a3cc8f39719aff31136e5d8b7",
      ["spec_21d_thm9", "spec_21d_cor10", "spec_21d_thm14"], []),
     ("Challenge6a.lean", "Challenge6b.lean", "Part6",

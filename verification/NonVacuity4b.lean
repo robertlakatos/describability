@@ -7,8 +7,8 @@ import NonVacuity2
 For every structure and every hypothesis that is a parameter of a statement of `Challenge4b.lean`
 there is an instance here (the fair coin is `Negative.fair`, the enumeration of the sentences is
 `NonVacuity2.arithmeticEnumeration_nonempty`), and for every definition an example that has the property
-and one that does not. The two notions of a randomized witness format occur only in `spec_21d`; that they hold
-exactly for the hyperarithmetical functions is proved here, so the third part of that false statement is true.
+and one that does not. The notion of a randomized witness format is used by `Challenge5a.lean`; that it holds exactly
+for the hyperarithmetical functions is proved here.
 -/
 
 open MeasureTheory
@@ -238,34 +238,17 @@ theorem limitFormat_iff (f : ℕ → ℕ) :
 
 #print axioms NonVacuity4b.limitFormat_iff
 
-/-- The same for the formats whose complement is verified in the limit. -/
-theorem refutableFormat_iff (f : ℕ → ℕ) :
-    HasRandomizedNatRefutableWitnessFormat (coin half) f ↔ Hyperarithmetical f := by
-  rw [Bridge.spec_hyperarithmetical_iff]
-  constructor
-  · rintro ⟨Φ, H, hF, h⟩
-    have h1 := (Bridge.spec_isWitnessFormat_iff f Φ H).1 hF
-    exact hyperarithmetic_of_format h1 (sigma11Cl_of_compl ((reliability_iff h1.2.1 (Or.inr rfl)).1 h))
-  · intro hf
-    obtain ⟨Φ, H, h1, M, hM, h2⟩ := thm14_iff.1 hf
-    obtain ⟨Φ', h'⟩ := (Bridge.spec_exists_witnessFormat_iff f H).2 ⟨Φ, h1⟩
-    refine ⟨Φ', H, h', (reliability_iff h1.2.1 (Or.inr rfl)).2 (effLimit_of_surely hM h2)⟩
-
-#print axioms NonVacuity4b.refutableFormat_iff
-
-/-- Some function has both kinds of format, some function has neither. -/
+/-- Some function has such a format, some function has none. -/
 theorem randomizedFormat_examples :
-    (∃ f, HasRandomizedNatLimitWitnessFormat (coin half) f ∧
-      HasRandomizedNatRefutableWitnessFormat (coin half) f) ∧
-    ∃ f, ¬ HasRandomizedNatLimitWitnessFormat (coin half) f ∧
-      ¬ HasRandomizedNatRefutableWitnessFormat (coin half) f := by
+    (∃ f, HasRandomizedNatLimitWitnessFormat (coin half) f) ∧
+    ∃ f, ¬ HasRandomizedNatLimitWitnessFormat (coin half) f := by
   have h0 : HasRandomizedNatLimitWitnessFormat (coin half) fun _ => 0 :=
     ⟨⟨fun _ => some 0, Computable.const _, fun _ _ _ _ _ h => h⟩, Set.univ,
       ⟨⟨fun _ => 0, trivial⟩, fun _ _ _ => ⟨0, rfl⟩⟩, natJudge fun _ => true, 1, by norm_num,
       ⟨fun _ => some true, Computable.const _, fun _ _ _ _ _ h => h, fun _ _ => ⟨0, rfl⟩⟩,
       natVerifiesWithReliability_examples.1⟩
-  refine ⟨⟨_, h0, (refutableFormat_iff _).2 ((limitFormat_iff _).1 h0)⟩, ?_⟩
-  simp only [limitFormat_iff, refutableFormat_iff, and_self]
+  refine ⟨⟨_, h0⟩, ?_⟩
+  simp only [limitFormat_iff]
   exact Negative.exists_not_hyp
 
 #print axioms NonVacuity4b.randomizedFormat_examples

@@ -6,7 +6,7 @@ import Describability
 
 `Challenge2.lean`, `Challenge2b.lean`, `Challenge2c.lean`, `Challenge3b.lean` and `Challenge4b.lean`, as frozen
 in commit `51f849d`, do not compile, so this file does not import them. For the repaired files the same is proved
-in `NonVacuity2c.lean`, `NonVacuity3b.lean`, `Empty4c.lean` and `Refuted4b.lean`. The definitions marked "Copied from" are copied
+in `NonVacuity2c.lean`, `NonVacuity3b.lean`, `Empty4c.lean` and `history/Refuted4b.lean`. The definitions marked "Copied from" are copied
 from them word for word; only the namespace is ours. There is one exception: `ArithDerivable`,
 `SyntacticallyConsistent` and `CompleteConsistentExtensionPA` take the set `PA` as a parameter, because the
 definition of `PA` contains the substitution that does not compile. The result holds for every set `PA`.

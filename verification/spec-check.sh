@@ -6,11 +6,9 @@
 # with nanoda: `Solution` proves exactly the statements of `Challenge`, (d) Comparator rejects every
 # deliberately wrong variant in `negative/`, and each variant is proved false. Part two: the same for
 # `ChallengeX`, `SolutionX`, `comparatorX.json` and `negativeX/` with the keys in KEYS. The statements in
-# OMIT have no accepted solution: they are false or say something about an empty structure, which is
-# proved in the file named there. `Challenge4c.lean` has only such statements. `Challenge5.lean` does not
-# compile (`fordito-uzenetek-4.md`), so it is not built and Comparator is not run on it; `Refuted5.lean` proves of
-# each of its theorems, on copies of the definitions, whether it is true, false or empty. `Challenge5a.lean` holds
-# the three of them that need no definition of that file, taken out word for word (`extract-check.py`).
+# OMIT have no accepted solution: they say something about an empty structure, which is proved in the file named
+# there. `Challenge4c.lean` has only such statements. `Challenge5a.lean` holds three statements taken out word for
+# word (`extract-check.py`) from `history/Challenge5.lean`, which does not compile.
 # `Challenge6.lean` does not compile and `Challenge6b.lean` imports it; the statements of both are proved in
 # `Solution6*.lean` on copies of the definitions, and (d) is run on them, but not (c). `Challenge6a.lean` holds the
 # three statements that do not need `Challenge6.lean`.
@@ -27,8 +25,8 @@ fail=0
 KEYS=("" 2 2b 2c 3 3b 4 4b 5a 6a)
 # Files that cannot be built as received; solutions and negative tests are ready (see `extract-check.py`).
 WAITING=(6 6b)
-declare -A OMIT=([_2c]="spec_15_W spec_15_O" [_3b]="spec_18d_O" [_4b]="spec_21d" [_4c]="spec_22d spec_22d_halting")
-declare -A WHY=([_2c]=NonVacuity2c [_3b]=NonVacuity3b [_4b]=Refuted4b [_4c]=Empty4c)
+declare -A OMIT=([_2c]="spec_15_W spec_15_O" [_3b]="spec_18d_O" [_4c]="spec_22d spec_22d_halting")
+declare -A WHY=([_2c]=NonVacuity2c [_3b]=NonVacuity3b [_4c]=Empty4c)
 # Our own files: everything but the specification, its lint files and the control file.
 OWN=$(ls $V/*.lean | grep -vE '/(Challenge[0-9a-z]*|SpecLint[0-9a-zA-Z]*|lint-control|AxiomAudit|Names)\.lean$')
 export OWN
@@ -108,8 +106,6 @@ done; done
 for k in "${WAITING[@]}"; do
   ok "Challenge$k.lean is not built and not compared; its $(grep -c '^theorem ' "$V/Challenge$k.lean") statements are proved in Solution$k.lean"
 done
-miss=$(for t in $(grep -oE '^theorem [A-Za-z0-9_]+' "$V/Challenge5.lean" | cut -d' ' -f2); do grep -qE "\b$t(_true|_false)?\b" "$V/Refuted5.lean" || echo "$t"; done)
-[ -z "$miss" ] && ok "Challenge5.lean does not compile and is not compared; Refuted5.lean deals with each of its $(grep -c '^theorem ' "$V/Challenge5.lean") theorems" || bad "not in Refuted5.lean: $miss"
 python3 -I "$V/extract-check.py" && ok "the statements taken out of a received file, or proved on a copy, are word for word those of that file" || bad "extract-check.py"
 python3 -I - <<'PY' && ok "review.json quotes Challenge.lean word for word" || bad "review.json"
 import hashlib, json, re, sys

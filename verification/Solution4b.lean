@@ -5,8 +5,8 @@ import Bridge4bTruth
 
 The statements are word for word those of `Challenge4b.lean` (Theorems 21 and 22); its definitions
 are copied in `Bridge4b.lean`. The proofs go through the bridges of `Bridge.lean`, `Bridge4bJudges.lean`
-and `Bridge4bTruth.lean` to the theorems of the repository. `spec_21d` is missing here: it is false,
-see `Refuted4b.lean`.
+and `Bridge4bTruth.lean` to the theorems of the repository. Theorem 21(d) is specified in `Challenge5a.lean`, but for
+its last sentence, which is `spec_21d_fails` here.
 -/
 
 open MeasureTheory

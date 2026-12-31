@@ -80,16 +80,6 @@ def HasRandomizedNatLimitWitnessFormat (μ : Measure Behaviour)
       1 / 2 < p ∧ ComputableNatRandomizedMethod J ∧
       NatVerifiesWithReliability μ J H p
 
-/-- “A witness format is refutable with certainty by a computable randomized judge
-with reliability p>1/2.” (Theorem 21(d), §B.21) -/
-def HasRandomizedNatRefutableWitnessFormat (μ : Measure Behaviour)
-    (f : ℕ → ℕ) : Prop :=
-  ∃ Φ : TuringFunctional, ∃ H : Set NatBehaviour,
-    IsWitnessFormat f Φ H ∧
-    ∃ J : NatRandomizedMethod, ∃ p : ℝ,
-      1 / 2 < p ∧ ComputableNatRandomizedMethod J ∧
-      NatVerifiesWithReliability μ J Hᶜ p
-
 /-- “A randomized questioning judge uses measurable questions and verdicts of
 the coin sequence.” (Appendix A.6; Theorem 21(e), §B.21) -/
 structure RandomizedQuestioningJudge where
