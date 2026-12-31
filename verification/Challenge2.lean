@@ -128,7 +128,7 @@ def ArithFormula.subst (φ : ArithFormula) (x : ℕ) (r : ArithTerm) : ArithForm
   | .and ψ χ => .and (ψ.subst x r) (χ.subst x r)
   | .exists y ψ =>
       if y = x then .exists y ψ else .exists y (ψ.subst x r)
-termination_by φ => sizeOf φ
+termination_by sizeOf φ
 decreasing_by all_goals simp_wf
 
 /-- “The numeral denoting a natural number.” (Appendix B.13) -/
@@ -252,7 +252,7 @@ def CompleteConsistentExtensionPA (T : Set ArithFormula) : Prop :=
   PA ⊆ T ∧
   (∀ φ, φ ∈ T → IsArithSentence φ) ∧
   (∀ φ, IsArithSentence φ → φ ∈ T ∨ .neg φ ∈ T) ∧
-  (∀ φ, ArithDerivable T φ → φ ∈ T) ∧
+  (∀ φ, IsArithSentence φ → ArithDerivable T φ → φ ∈ T) ∧
   SyntacticallyConsistent T
 
 /-- “A quantifier-free arithmetic formula.” (Appendix A.8) -/
@@ -301,6 +301,10 @@ structure ArithmeticEnumeration where
   piOne_is_piOne : ∀ n, IsPiOneFormula (piOne n)
   piOne_complete : ∀ φ, IsArithSentence φ → IsPiOneFormula φ → ∃ n, piOne n = φ
 
+/-- An arithmetic enumeration exists: the syntax is countable and effectively coded. -/
+theorem nonempty_ArithmeticEnumeration : Nonempty ArithmeticEnumeration := by
+  sorry
+
 /-- “The set of indices of true Π₁ sentences.” (Lemma 11, §B.11) -/
 def TruePiOneIndices (E : ArithmeticEnumeration) : Set ℕ :=
   {n | TrueInNat (E.piOne n)}
@@ -339,8 +343,9 @@ def H2 (E : ArithmeticEnumeration) : Set Behaviour :=
   {ω | ∀ n, TrueInNat (E.piOne n) → ω n = true}
 
 /-- “The characteristic sequence of the set of true Π₁ sentences.” (Definition of H3, §B.12) -/
-def TruePiOneCharacteristic (E : ArithmeticEnumeration) : Behaviour :=
-  fun n => decide (TrueInNat (E.piOne n))
+noncomputable def TruePiOneCharacteristic (E : ArithmeticEnumeration) : Behaviour := by
+  classical
+  exact fun n => decide (TrueInNat (E.piOne n))
 
 /-- H3: “H1 ∩ H2 = {χ_T}.” (§B.12) -/
 def H3 (E : ArithmeticEnumeration) : Set Behaviour := H1 E ∩ H2 E
