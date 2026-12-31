@@ -585,10 +585,11 @@ names.
 | text of the paper, task descriptions | Claude, Claude Opus 5.6 | the author |
 | Lean code | Claude Code, automatic model choice: Claude Opus 5.5 on 22 December 2026, Claude Opus 5.6 from 27 to 30 December 2026 | session log |
 | search for prior work | Gemini Deep Research, model Gemini Helium, high thinking level | the author |
-| independent specification, version 2 (`Challenge.lean`, `ambiguities.md`) | GPT-6, without a Lean compiler and without knowledge of this repository | `ambiguities.md` |
+| independent specification, version 2 (`Challenge.lean`, `ambiguities.md`) | GPT-6, without a Lean compiler and without knowledge of this repository | `ambiguities.md` and the author |
 | the two technical additions that make version 2 compile | Claude Code, Claude Opus 5.6 | session log |
 | bridges, solution, negative tests, comparison | Claude Code, Claude Opus 5.6 | session log |
 | back-translation of the specification into English (`review.json`) | a separate session of Claude Opus 5.6 that saw only the Lean text | session log |
+| plain-language description of the specification, for the author's comparison (`author-check.hu.md`) | Claude, Claude Opus 5.6 | `author-check.hu.md` |
 | rejected version 3 of the specification (`history/`) | Gemini 3.1 Pro in Google Colab, with a Lean compiler | the author |
 
 **Independent specification.** GPT-6 wrote a Lean specification of nine statements of the paper (Theorems 2, 9,
@@ -603,9 +604,12 @@ earlier questions in the repository; the theorem of the repository is the more g
 definitions were empty, and the check caught it.
 
 This certifies that the repository proves what the specification says. It does not certify that the
-specification says the same as the paper. The author has not yet examined that agreement.
+specification says the same as the paper. On 30 December 2026 the author compared the paper item by item with a
+plain-language description of the specification, and judged all nine statements to agree
+(`verification/author-check.hu.md`, in Hungarian). The author did not check the Lean code and is not an independent
+reviewer.
 
-All these reviews and comparisons were done by AI. No human has checked the proofs or the fidelity of
+All the other reviews and comparisons were done by AI. No human has checked the proofs or the fidelity of
 the Lean statements.
 
 ---
@@ -697,6 +701,7 @@ describability/
 │   ├── SpecLintCore.lean, SpecLint.lean, lint-control.lean   automatic vacuity check, with a control file
 │   ├── negative/, NegativeLemmas.lean   25 deliberately wrong variants, each proved false
 │   ├── differences.md        specification, repository and paper compared (in Hungarian)
+│   ├── author-check.hu.md    the author's comparison of the paper with the specification (in Hungarian)
 │   ├── review.json           every specified statement with its definitions and a back-translation
 │   └── history/              the rejected version 3 of the specification; not checked any more
 ├── .github/workflows/        CI: build and full machine verification on every push
@@ -704,6 +709,7 @@ describability/
 ├── GameCoreMain.lean         the printing program
 ├── assets/                   cover images of the game for the two READMEs
 ├── CITATION.cff              how to cite the paper
+├── LICENSE                   Apache License 2.0
 ├── lakefile.toml
 └── lean-toolchain
 ```
@@ -713,6 +719,10 @@ describability/
 Lakatos, R. (2026). *Shadows and Objects: Observational Limits on Producibility by Turing Machines* (version 1.0). Preprint, Zenodo. https://doi.org/10.5281/zenodo.25763883
 
 The record contains the paper in Hungarian and English, the LaTeX sources, and a shared work log of who contributed what. The preprint has not been peer reviewed.
+
+## Licence
+
+Copyright 2026 Róbert Lakatos. The code is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE)); the text taken from the paper (`verification/blind-spec-input.md`, `verification/author-check.hu.md` and the quoted sentences) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## References
 

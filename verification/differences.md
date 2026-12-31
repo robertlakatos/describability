@@ -10,7 +10,9 @@ technikai kiegészítésével. „Tárhely”: a `Describability` könyvtár. A 
 3. szakasz írja le.
 
 **Amit ez nem mutat meg.** Azt, hogy a specifikáció ugyanazt mondja-e, mint a cikk, gép nem ellenőrzi. Az alábbi táblázatot
-a Claude Code írta, amely a tárhely bizonyításait is; a szerző még nem vizsgálta meg.
+a Claude Code írta, amely a tárhely bizonyításait is. A szerző 2026. december 30-án tételenként összevetette a cikket a
+specifikáció köznyelvi leírásával, és mind a kilenc állítást egyezőnek ítélte (`verification/author-check.hu.md`). A
+Lean-kódot nem ellenőrizte, és nem független értékelő.
 
 ## 1. A definíciók és a hidak
 
@@ -75,6 +77,12 @@ A specifikációban az i-edik eszköz a saját eddigi kérdéseit és a mostani 
 következik a tárhelyéből (`spec_ghzDevicesWin_iff` és `computable_ghzDevice`), fordítva viszont ez nem adódik közvetlenül.
 A cikk mondata („three separate devices”) mindkét olvasatot megengedi. Az A.7. rész a helyi modellről azt mondja, hogy
 táblázatát „on the basis of the earlier questions” rögzíti; ez a tárhely olvasata.
+
+**A cikk 1.1-es változata** a 19(a) tételt így egészíti ki: „Mindegyik eszköz ismerheti az összes korábbi kérdést, a
+mostaniból azonban csak a sajátját.” Ez a `ghz_certifies` olvasata, a cikk ezzel egyértelmű, és a 2. osztályú eltérés az
+1.1-es változatban megszűnik. Az 1.1 még nem jelent meg; a fenti táblázat az 1.0-s változatra vonatkozik. A specifikáció
+nem változott: a `spec_19a_GHZ` az 1.1-es mondatnak csak azt az esetét mondja ki, amelyben az eszköz a saját korábbi
+kérdéseit használja. Az általánosabb állítást a tárhely `ghz_certifies` tétele bizonyítja.
 
 A 19(b) GHZ-re vonatkozó alakja (`spec_19b_GHZ`) a specifikációban is a közös előzményt használja. Saját előzményű
 eszközökre ezt az ekvivalenciát sem a specifikáció, sem a tárhely `ghz_iff` tétele nem mondja ki.

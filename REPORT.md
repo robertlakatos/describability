@@ -884,6 +884,34 @@ A kódolás megválasztása nem számít: véges típuson bármely két kódolá
 | a visszafordítás | a Claude Opus 5.6 külön munkamenete | a munkamenet naplója |
 | a specifikáció elvetett 3. változata | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
 
+### Huszonharmadik kör: a szerző összevetése, licenc, Palomar
+
+Lean-fájl ebben a körben nem változott. A korábbi körök szövege sem; ahol a huszonkettedik kör azt írja, hogy a szerző az egyezést még nem vizsgálta, ott ez a kör az irányadó.
+
+**A szerző összevetése.** A szerző 2026. december 30-án tételenként összevetette a cikket a specifikáció köznyelvi leírásával, és mind a tíz fogalmat és mind a kilenc állítást egyezőnek ítélte. A lap változtatás nélkül bekerült: `verification/author-check.hu.md` (SHA-256 `6c5e95c6a4c5c9837dfc7fa6214e5a48d55cc74d1ebc2966b43aeb9353898be2`). A szerző a Lean-kódot nem ellenőrizte, és nem független értékelő; a leírást, amellyel a cikket összevetette, a Claude Opus 5.6 írta. A bizonyításokat és a Lean-állítások hűségét ember továbbra sem ellenőrizte. A két README és a `differences.md` megfelelő mondata ennek megfelelően változott.
+
+**A specifikáció szerzője.** A szerző megerősítette, hogy a 2. változatot a GPT-6 írta. A README-k táblázatában a forrás: `ambiguities.md` és a szerző közlése.
+
+**Licenc.** A szerző döntése szerint a kód licence Apache 2.0, a jogosult Lakatos Róbert, 2026. A `LICENSE` a hivatalos szöveg, változtatás nélkül (apache.org, SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`). Mivel a szöveg nem változhat, a jogosult neve és az évszám a README-k „Licenc” szakaszában áll. A cikkből átvett szöveg CC BY 4.0. A `CITATION.cff` legfelső szintjén `license: Apache-2.0` áll, a cikk saját `CC-BY-4.0` sora megmaradt.
+
+Más forrásból átvett fájlok a tárhelyen:
+
+- `.github/workflows/create-release.yml` és `update.yml`: a Lean projektsablonjából valók. A sablon licence szintén Apache 2.0, jogosultjai a Lean szerzői. Eltérő licencű átvett fájlt nem találtunk.
+- `assets/cover-hu.png`, `assets/cover-en.png`: a játék borítóképei. Nem kód, és a licencmondat nem nevezi meg őket; a licencükről a szerző dönt.
+- `Challenge.lean`, `ambiguities.md` (GPT-6) és a `history/` specifikációja (Gemini): MI által a szerző megbízásából írt szövegek, saját licencmegjelölésük nincs.
+
+**A GHZ-eszközök.** A cikk 1.1-es változatában a 19(a) kiegészül: „Mindegyik eszköz ismerheti az összes korábbi kérdést, a mostaniból azonban csak a sajátját.” Ez a `ghz_certifies` olvasata, a 2. osztályú eltérés tehát az 1.1-ben megszűnik (`differences.md`, 3.1.). Az 1.1 még nem jelent meg. A specifikáció `spec_19a_GHZ` állítása változatlan, és az 1.1-es mondatnál szűkebb: csak a saját korábbi kérdéseit használó eszközökről szól.
+
+**Palomar.** A követelményeket 2026. december 31-én újraolvastuk (palomar-registry.org/how-to-submit és az onnan hivatkozott szabályzat, sablon és verziólista). Semmit nem nyújtottunk be.
+
+1. *Verziók.* Támogatott. A legkisebb elfogadott Lean-verzió a v4.35.0-rc2, kizárva csak a v4.38.0-rc1 van. A 4.37.1 a megjelenítéshez támogatott verziók (v4.37.0, v4.37.1, v4.38.0-rc2) között is szerepel. A Palomar sablonja ugyanezt a Leant és a Mathlib v4.37.1-et használja.
+2. *`module` fejléc.* A Palomar szerint a tárhely minden `.lean` fájljának modulnak kell lennie. `module` fejlécű fájl a mostaniakat nem importálhatja; a fordító válasza: „cannot import non-`module` Describability.Arith from `module`”. Vékony burkoló tárhely nem segít, mert a Palomar a mögötte álló tárhelyet is ugyanígy ellenőrzi. Az olcsóbb út az összes fájl átállítása. Ideiglenes másolatban mind a 103 Lean-fájlt átírtuk (`module`, `public import`, `@[expose] public section`, négy `private` elhagyása, a `SpecLintCore.lean`-ben `public meta section`). A három lefordított cél (`Describability`, `Specification`, `gamecore`) hibátlan, és a Comparator a Lean kerneljével és a nanodával is elfogadta a megoldást. Tétel állítása és bizonyítása nem változott. Az ürességvizsgálat és mind a 25 ellenpróba is rendben lefutott; a `spec-check.sh` egyetlen hibája a `review.json`-ban rögzített SHA-256 érték volt, amelyet az átírás után frissíteni kell. A teljes `verify.sh` a másolatban nem futott le. Az átírás megváltoztatja a `Challenge.lean` SHA-256 értékét, ezért a szerző engedélye kell hozzá.
+3. *`formalization.yaml` és méretkorlát.* A `Challenge.lean` 294 sor és 16 729 bájt, a kötelező korlát 1000 sor és 100 KiB, a figyelmeztetési határ 300 sor és 32 KiB; a `module` fejléccel 299 sor. A `formalization.yaml` egyetlen rövid fájl. Kötelező: a projekt neve, leírása, szerzői, felelős karbantartói és licence, legalább egy arXiv-kód, a források, az MI-használat módja és az átnézés állapota. A vázlat néhány perces munka, a felelős karbantartóról, a besorolásról, valamint az MI-használat és az átnézés leírásáról a szerző dönt.
+
+A `comparator.json` sem felel meg változtatás nélkül: a Palomar az `external_kernels` kulcsot nem fogadja el, helyette `enable_nanoda` írható. A fenti próba már ezzel a beállítással futott. A gépi követelményeken túl a Palomar szerkesztőségi szempontból is bírál: érdekes-e az eredmény kutatók számára.
+
+**Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED (1506 tétel, 4909 deklaráció, 63 modul, a nanoda 41 859 deklarációt ellenőrzött; a specifikáció 16 állítása és 25 ellenpróbája rendben).
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

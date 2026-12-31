@@ -578,10 +578,11 @@ tételnevét fordítóval, a teljes nevén ellenőriztük.
 | a cikk szövege, a feladatleírások | Claude, Claude Opus 5.6 | a szerző közlése |
 | a Lean-kód | Claude Code, automatikus modellválasztással: 2026. december 22-én Claude Opus 5.5, december 27. és 30. között Claude Opus 5.6 | a munkamenet naplója |
 | az előzmények keresése | Gemini Deep Research, Gemini Helium modell, magas gondolkodási szint | a szerző közlése |
-| a független specifikáció 2. változata (`Challenge.lean`, `ambiguities.md`) | GPT-6, Lean-fordító és a tárhely ismerete nélkül | `ambiguities.md` |
+| a független specifikáció 2. változata (`Challenge.lean`, `ambiguities.md`) | GPT-6, Lean-fordító és a tárhely ismerete nélkül | `ambiguities.md` és a szerző közlése |
 | a két technikai kiegészítés, amellyel a 2. változat lefordul | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
 | hidak, megoldás, ellenpróbák, összevetés | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
 | a specifikáció visszafordítása angolra (`review.json`) | a Claude Opus 5.6 külön munkamenete, amely csak a Lean-szöveget látta | a munkamenet naplója |
+| a specifikáció köznyelvi leírása a szerző összevetéséhez (`author-check.hu.md`) | Claude, Claude Opus 5.6 | `author-check.hu.md` |
 | a specifikáció elvetett 3. változata (`history/`) | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
 
 **Független specifikáció.** A GPT-6 a cikk függelékeinek szövegéből, a tárhely ismerete nélkül Lean-specifikációt
@@ -595,9 +596,11 @@ korábbi kérdéseit látja, a tárhelyen az összes korábbi kérdést; a tárh
 definíciói, és ezt az ellenőrzés kiszűrte.
 
 Ez azt tanúsítja, hogy a tárhely bizonyítja, amit a specifikáció mond. Azt nem tanúsítja, hogy a specifikáció ugyanazt
-mondja, mint a cikk. Ezt az egyezést a szerző még nem vizsgálta.
+mondja, mint a cikk. A szerző 2026. december 30-án tételenként összevetette a cikket a specifikáció köznyelvi
+leírásával, és mind a kilenc állítást egyezőnek ítélte (`verification/author-check.hu.md`). A Lean-kódot nem
+ellenőrizte, és nem független értékelő.
 
-Ezeket az átnézéseket és összevetéseket mind MI végezte. A bizonyításokat és a Lean-állítások hűségét
+A többi átnézést és összevetést mind MI végezte. A bizonyításokat és a Lean-állítások hűségét
 ember nem ellenőrizte.
 
 ---
@@ -689,6 +692,7 @@ describability/
 │   ├── SpecLintCore.lean, SpecLint.lean, lint-control.lean   automatikus ürességvizsgálat, kontrollfájllal
 │   ├── negative/, NegativeLemmas.lean   25 szándékosan elrontott változat, mindegyik cáfolva
 │   ├── differences.md        a specifikáció, a tárhely és a cikk összevetése
+│   ├── author-check.hu.md    a szerző összevetése a cikk és a specifikáció között
 │   ├── review.json           minden specifikált állítás a definícióival és visszafordítással (angolul)
 │   └── history/              a specifikáció elvetett 3. változata; már nem ellenőrizzük
 ├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
@@ -696,6 +700,7 @@ describability/
 ├── GameCoreMain.lean         a kiíró program
 ├── assets/                   a játék borítóképei a két README-hez
 ├── CITATION.cff              hogyan kell hivatkozni a cikkre
+├── LICENSE                   Apache License 2.0
 ├── lakefile.toml
 └── lean-toolchain
 ```
@@ -705,6 +710,10 @@ describability/
 Lakatos, R. (2026). *Shadows and Objects: Observational Limits on Producibility by Turing Machines* (1.0. változat). Preprint, Zenodo. https://doi.org/10.5281/zenodo.25763883
 
 A rekordban a cikk magyarul és angolul, a LaTeX-forrás és a közreműködést rögzítő közös munkanapló található. A preprintet szakmai bírálók még nem értékelték.
+
+## Licenc
+
+Copyright 2026 Lakatos Róbert. A kód licence Apache 2.0 ([`LICENSE`](LICENSE)); a cikkből átvett szöveg (`verification/blind-spec-input.md`, `verification/author-check.hu.md` és az idézett mondatok) licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Hivatkozások
 

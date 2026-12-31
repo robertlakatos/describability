@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0003-9349-3077"
 repository-code: "https://github.com/robertlakatos/describability"
 url: "https://describability.netlify.app"
+license: Apache-2.0
 preferred-citation:
   type: generic
   title: "Shadows and Objects: Observational Limits on Producibility by Turing Machines"
