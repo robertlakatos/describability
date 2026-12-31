@@ -1006,6 +1006,58 @@ A részletek a `differences.md` 6.3. és 6.4. pontjában vannak. A B.3., a B.18(
 
 **Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED. A `Describability` könyvtár nem változott (1506 tétel, 4909 deklaráció, 63 modul, a `nanoda` 41 859 deklarációt fogadott el). Az új fájlokban 192 tétel van (`Bridge2Syntax` 22, `Bridge2Arith` 55, `Bridge2Models` 29, `Bridge2Diagram` 44, `Solution2` 9, `NonVacuity2` 17, `PaperA8` 16), mind csak a három szokásos axiómával. A `spec-check.sh` az első rész 16 állítása és 25 ellenpróbája mellett a `Challenge2.lean` 9 állítását és 11 ellenpróbáját is ellenőrzi. A második rész másik hét fájlja ebben nincs benne.
 
+### Huszonhetedik kör: a specifikáció második része, a többi hét fájl
+
+**A feladat.** A 25. feladat folytatása. A szerző közölte, hogy a hét fájl tárhelyen lévő második változata a végleges, és két, a technikai listán túlmenő változtatásra engedélyt adott. A `visszajelzes-3-kor.md` a szerző döntése szerint most kimarad.
+
+**Helyesbítés.** A huszonhatodik kör azt írja, hogy a többi hat fájl a `Challenge2b.lean`-re épül, ezért nem javítható. Ez téves volt: a hat fájl csak importálja, egyetlen definícióját sem használja.
+
+**Javítások.** A változatlan szöveg az `51f849d` commitban van, a javított az `e84c4ff` commitban. A javításokat a Claude Code írta, nem a specifikáció szerzője. A sorszámok az `51f849d` szerinti fájlokra vonatkoznak.
+
+| Fájl, sor | Régi szöveg | Új szöveg | Indok |
+| --- | --- | --- | --- |
+| `2b` (két helyen: `totalVariationPrefix`, `PrefixEventProbability`) | `∑ s in` | `∑ s ∈` | elavult jelölés |
+| `2b`, 22–94 | `UniversalBinaryPrinter`, `KCExceeds`, `PrintsFiniteString`, `FiniteKCExceeds`, `ComplexityClaim`, `ComplexityFormalSystem`, `ProvesKC`, `ProvesObservedKC`, `spec_3`, `spec_3_data` | törölve | **a szerző engedélyével.** A `ComplexityClaim` nem kódolható számokkal, ezért a `ComplexityFormalSystem` nem fordul le; az univerzális gép definíciója üres |
+| `2c`, 5. sor elé | – | `open Classical` | eldönthetőségi példány |
+| `2c`, 14 és 75 | `def TarskiTruthBit`, `def TrueArithmeticCharacteristic` | `noncomputable def …` | a fordító kéri |
+| `3`, 273–274 és 279–280 | `(J : QuestioningJudge Bool) (H : Set (MemoryRespondent Bool))` | `{A : Type} (J : QuestioningJudge A) (H : Set (MemoryRespondent A))` | **a szerző engedélyével.** A `MemoryQuestioningVerifiesWithCertainty` és a `MemoryQuestioningVerifiesInLimit` definícióját a `3b` természetes számú válaszokra is használja |
+| `3b`, 5. sor elé | – | `open Classical` | eldönthetőségi példány |
+| `4`, 196 és 202 | `∑ k in Finset.range n` | `∑ k ∈ Finset.range n` | elavult jelölés |
+| `4b`, 39 | `exact (measurable_pi_apply 0) (measurableSet_singleton b)` | `exact measurableSet_eq_fun (measurable_pi_apply 0) measurable_const` | mérhetőségi bizonyítás egy definíción belül; az állítás szövege nem változott |
+| `4c` | – | – | javítás nélkül lefordul |
+
+| Fájl a javítás után | SHA-256 |
+| --- | --- |
+| `Challenge2b.lean` | `b8012f5bc02e82f02a86a362d5987f95df1dceb23e541bbaaea56b4f41810a76` |
+| `Challenge2c.lean` | `07b863c693ca7cfa15e08e68424d482fa99e19a0c02f6eb9abb707a2fc0593c0` |
+| `Challenge3.lean` | `5158c37204de65e45dcdcd0daed8971d7d118a29b88ef58db851dc8f53b89d09` |
+| `Challenge3b.lean` | `4bc44e323fd70855bd9e701bc7d838bb87447aed61cdacd9296e6529f9829193` |
+| `Challenge4.lean` | `20e61249e20d17efe9a052d8250c1d69b1ca67f643d5c20e3691f010561dc49b` |
+| `Challenge4b.lean` | `dec149d69c942376cd6afb870297e1cecbd7181d4ba38fb0229208e5109492f0` |
+| `Challenge4c.lean` | `78a4c4fab7a4ef9cdd90ef947275d6b91a70e786e0d99113caa287697d741904` |
+
+**Eredmény.** A kért 81 állításból 73 bizonyítva van, a Comparator és a `nanoda` elfogadja. Ebből 8 a `Challenge2.lean` már korábban elfogadott állítása, 65 most készült el. Rajtuk kívül négy segédállítás is el van fogadva.
+
+| Fájl | Állítás | Elfogadva | Megoldás nélkül | Ellenpróba |
+| --- | --- | --- | --- | --- |
+| `Challenge2b` | 12 | 12 | – | 14 |
+| `Challenge2c` | 10 | 8 | `spec_15_W`, `spec_15_O` (üres) | 8 |
+| `Challenge3` | 21 | 21 | – | 23 |
+| `Challenge3b` | 3 | 2 | `spec_18d_O` (üres) | 3 |
+| `Challenge4` | 15 | 15 | – | 21 |
+| `Challenge4b` | 11 | 10 | `spec_21d` (hamis) | 14 |
+| `Challenge4c` | 2 | 0 | `spec_22d`, `spec_22d_halting` (üres) | – |
+
+Mind a 83 új ellenpróbát a Comparator elutasítja, és mind a 83 bizonyítottan hamis. Az elfogadott állítások mindegyikéhez van legalább egy.
+
+**Hamis állítás.** `spec_21d`: a 9. tételt olyan hipotézisekre is kimondja, amelyeknek a komplementere p megbízhatósággal igazolható határértékben. Ellenpélda a 12. állítás H3 hipotézise. A cáfolat most a lefordult definíciókra szól (`Refuted4b.lean`), nem másolatra. A `spec_21d_fails`, a tétel utolsó mondata, igaz és bizonyított.
+
+**Üres állítások.** A `PartialComputableIndexing` és az `OracleProgramEnumeration` szerkezetnek nincs példánya, ezért az öt állítás bizonyítása semmit nem tanúsítana. Az ürességet bizonyítottuk (`NonVacuity2c.lean`, `NonVacuity3b.lean`, `Empty4c.lean`), a megoldások közé nem vettük fel őket. A `spec_3` és a `spec_3_data` ugyanilyen okból üres (`Refuted2.lean`). Minden más paraméterként szereplő szerkezetnek van példánya, és a feltételek kielégíthetők.
+
+**Amit ez a cikkről mutat.** A 3. tételről, a 15. következményről, a 18(d) állítás Kleene O-ra vonatkozó részéről és a 22(d) tételről a specifikáció nem mond semmit; ezek a tárhelyen bizonyítva vannak. A 19(c) tételnél a specifikáció is hozzáteszi a hiányzó feltételt, és bizonyított, hogy szükséges (lásd a 17. észrevételt). A 17. tétel utáni bekezdés második pontját a szerző időközben pontosította (`blind-spec-feedback-3b.md`); az új mondat egyezik a tárhely tételével.
+
+**Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED. A `Describability` könyvtár nem változott (1506 tétel, 4909 deklaráció, 63 modul, a `nanoda` 41 859 deklarációt fogadott el). Az új fájlokban 369 tétel van, mind csak a három szokásos axiómával; ehhez jön a 83 cáfolat. A `spec-check.sh` mostantól a specifikáció mind a nyolc, definíciókat tartalmazó fájlját ellenőrzi, és külön felsorolja a megoldás nélküli állításokat. Az állításonkénti táblázat a `differences.md` 6.5. pontjában van. A bizonyításokat és az összevetést a Claude Code készítette; a szerző a második részt nem vetette össze a cikkel.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

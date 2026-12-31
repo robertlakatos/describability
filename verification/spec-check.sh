@@ -5,8 +5,9 @@
 # (b) vacuity check of the specification, with a control file that must fail, (c) Lean Comparator
 # with nanoda: `Solution` proves exactly the statements of `Challenge`, (d) Comparator rejects every
 # deliberately wrong variant in `negative/`, and each variant is proved false. Part two: the same for
-# `Challenge2`, `Solution2` and `negative2/`; its other files are not checked, because they do not
-# compile yet (see `differences.md`, section 6).
+# `ChallengeX`, `SolutionX`, `comparatorX.json` and `negativeX/` with the keys in KEYS. The statements in
+# OMIT have no accepted solution: they are false or say something about an empty structure, which is
+# proved in the file named there. `Challenge4c.lean` has only such statements.
 # It does not show that the specification says the same as the paper: a person has to read that.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -17,33 +18,38 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 V=verification
 fail=0
+KEYS=("" 2 2b 2c 3 3b 4 4b)
+declare -A OMIT=([_2c]="spec_15_W spec_15_O" [_3b]="spec_18d_O" [_4b]="spec_21d" [_4c]="spec_22d spec_22d_halting")
+declare -A WHY=([_2c]=NonVacuity2c [_3b]=NonVacuity3b [_4b]=Refuted4b [_4c]=Empty4c)
+# Our own files: everything but the specification, its lint files and the control file.
+OWN=$(ls $V/*.lean | grep -vE '/(Challenge[0-9a-z]*|SpecLint[0-9a-zA-Z]*|lint-control|AxiomAudit|Names)\.lean$')
+export OWN
 ok()  { echo "  OK  $*"; }
 bad() { echo "  ERROR $*"; fail=1; }
 
 echo "[a] Build of the specification, the bridges, the solution and the tests"
 if lake build Specification > "$TMP/build.log" 2>&1; then ok "lake build Specification"
 else bad "lake build Specification"; grep -A12 '^error' "$TMP/build.log" | head -40; fi
-hits=$(grep -nE '\bsorry\b|\badmit\b|^axiom |native_decide|implemented_by|\bunsafe\b|^opaque|@\[extern|debug\.skipKernelTC|ofReduceBool' \
-  $V/Bridge.lean $V/Solution.lean $V/NonVacuity.lean $V/HypothesesSatisfiable.lean $V/NegativeLemmas.lean $V/Refuted2.lean $V/Refuted3.lean \
-  $V/PrivateNames.lean $V/Bridge2*.lean $V/Solution2.lean $V/NonVacuity2.lean $V/PaperA8.lean)
+hits=$(grep -nE '\bsorry\b|\badmit\b|^axiom |native_decide|implemented_by|\bunsafe\b|^opaque|@\[extern|debug\.skipKernelTC|ofReduceBool' $OWN)
 [ -z "$hits" ] && ok "no sorry/admit/axiom/native_decide in the bridges, the solution and the examples" || bad "$hits"
 # Every theorem of these files, and the refutation in every negative test, has a clean axiom list.
 python3 -I - "$TMP/build.log" <<'PY' && ok "axioms" || bad "axioms"
-import glob, re, sys
+import glob, os, re, sys
 log = open(sys.argv[1], encoding='utf-8').read()
 out = {}
-for m in re.finditer(r"'([\w.₀-₉]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log):
+for m in re.finditer(r"'(\S+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log):
     out[m[1]] = set(re.split(r',\s*', m[2])) if m[2] else set()
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 bad = 0
-for f in ['Bridge', 'Solution', 'NonVacuity', 'HypothesesSatisfiable', 'NegativeLemmas', 'Refuted2', 'Refuted3',
-          'Bridge2Syntax', 'Bridge2Arith', 'Bridge2Models', 'Bridge2Diagram', 'Solution2', 'NonVacuity2', 'PaperA8'] + \
-        sorted(p[len('verification/'):-len('.lean')] for p in glob.glob('verification/negative*/*.lean')):
+own = [p.split('/')[-1][:-len('.lean')] for p in os.environ['OWN'].split()]
+for f in own + sorted(p[len('verification/'):-len('.lean')] for p in glob.glob('verification/negative*/*.lean')):
     text = open(f'verification/{f}.lean', encoding='utf-8').read()
     names = re.findall(r'^#print axioms (\S+)', text, re.M)
     thms = re.findall(r'^(?:@\[simp\] )?theorem (\S+)', text, re.M)
     want = 1 if f.startswith('negative') else len(thms)
     wrong = [n for n in names if n not in out or not out[n] <= allowed]
+    if not thms:
+        continue  # a copy of definitions
     if len(names) != want or not names or wrong:
         print(f'      {f}: {len(thms)} theorems, {len(names)} #print axioms, not clean: {wrong}'); bad = 1
     elif not f.startswith('negative'):
@@ -54,8 +60,8 @@ PY
 echo "[b] Vacuity check"
 # A broken specification fails already at (a); here the summary line is checked, and the control.
 grep -o 'VACUITY LINT: .*' "$TMP/build.log" | sed 's/^/      /'
-[ "$(grep -c 'VACUITY LINT: [1-9][0-9]* definitions, [1-9][0-9]* statements.* 0 findings' "$TMP/build.log")" = 2 ] \
-  && ok "no empty definition or statement in Challenge.lean and Challenge2.lean" || bad "vacuity check"
+[ "$(grep -c 'VACUITY LINT: [1-9][0-9]* definitions, [1-9][0-9]* statements.* 0 findings' "$TMP/build.log")" = ${#KEYS[@]} ] \
+  && ok "no empty definition or statement found in the ${#KEYS[@]} files of the specification that have definitions" || bad "vacuity check"
 if lake env lean $V/lint-control.lean > "$TMP/control.log" 2>&1; then bad "the control file passed"; else
   miss=""; for n in A B C D "E'" F t1 t2 t3 t4 t9; do grep -q "VACUOUS $n:" "$TMP/control.log" || miss="$miss $n"; done
   extra=$(grep -cE 'VACUOUS (ok|okS):' "$TMP/control.log")
@@ -63,22 +69,32 @@ if lake env lean $V/lint-control.lean > "$TMP/control.log" 2>&1; then bad "the c
 fi
 
 echo "[c] Comparator with nanoda"
-compare() { # specification, configuration
-  code=$(cat "$TMP/$2.code")
-  n=$(python3 -I -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["theorem_names"]))' "$V/$2.json")
-  specs=$(grep -cE '^theorem ' "$V/$1.lean")
-  [ "$n" = "$specs" ] && ok "$2.json lists all $n theorems of $1.lean" || bad "$2.json: $n names, $1.lean: $specs theorems"
-  if [ $code = 0 ] && grep -q 'nanoda kernel accepts the solution' "$TMP/$2.log" \
-    && grep -q 'Lean default kernel accepts the solution' "$TMP/$2.log"; then
-    ok "Comparator accepts the solution of $1.lean (Lean kernel and nanoda)"
-  else bad "Comparator on $1.lean, exit code $code"; tail -5 "$TMP/$2.log" | cut -c1-500; fi
+compare() { # key
+  code=$(cat "$TMP/comparator$1.code")
+  n=$(python3 -I - "$V/comparator$1.json" "$V/Challenge$1.lean" ${OMIT[_$1]:-} <<'PY'
+import json, re, sys
+names = json.load(open(sys.argv[1]))["theorem_names"]
+specs = re.findall(r'^theorem (\S+)', open(sys.argv[2], encoding='utf-8').read(), re.M)
+print(len(names) if sorted(names + sys.argv[3:]) == sorted(specs) else "wrong list")
+PY
+)
+  [ "$n" -gt 0 ] 2>/dev/null && ok "comparator$1.json lists $n theorems of Challenge$1.lean${OMIT[_$1]:+; without a solution: ${OMIT[_$1]}}" \
+    || bad "comparator$1.json does not list the theorems of Challenge$1.lean"
+  if [ "$code" = 0 ] && grep -q 'nanoda kernel accepts the solution' "$TMP/comparator$1.log" \
+    && grep -q 'Lean default kernel accepts the solution' "$TMP/comparator$1.log"; then
+    ok "Comparator accepts the solution of Challenge$1.lean (Lean kernel and nanoda)"
+  else bad "Comparator on Challenge$1.lean, exit code $code"; tail -5 "$TMP/comparator$1.log" | cut -c1-500; fi
 }
-for c in comparator comparator2; do
-  (lake comparator --config "$V/$c.json" > "$TMP/$c.log" 2>&1; echo $? > "$TMP/$c.code") &
-done
-wait
-compare Challenge comparator
-compare Challenge2 comparator2
+export TMP V
+runcomp() { lake comparator --config "$V/comparator$1.json" > "$TMP/comparator$1.log" 2>&1; echo $? > "$TMP/comparator$1.code"; }
+export -f runcomp
+J=$(( $(nproc) / 2 )); J=$(( J < 2 ? 2 : J > 8 ? 8 : J ))
+printf '%s\0' "${KEYS[@]}" | xargs -0 -P "$J" -I{} bash -c 'runcomp "{}"'
+for k in "${KEYS[@]}"; do compare "$k"; done
+for k in "${!OMIT[@]}"; do for t in ${OMIT[$k]}; do
+  grep -qE "^theorem $t\b" "$V/Challenge${k#_}.lean" && grep -q "$t" "$V/${WHY[$k]}.lean" \
+    && ok "$t (Challenge${k#_}.lean) has no solution: see ${WHY[$k]}.lean" || bad "$t: no explanation in ${WHY[$k]}.lean"
+done; done
 python3 -I - <<'PY' && ok "review.json quotes Challenge.lean word for word" || bad "review.json"
 import hashlib, json, re, sys
 c = open('verification/Challenge.lean', encoding='utf-8').read()
@@ -92,7 +108,6 @@ sys.exit(not (r['sha256'] == hashlib.sha256(c.encode()).hexdigest()
 PY
 
 echo "[d] Negative tests"
-export TMP V
 one() { # file, solution
   d=$(basename "$(dirname "$1")"); m=$(basename "$1" .lean)
   t=$(grep -oE '^theorem [A-Za-z0-9_]+' "$1" | head -1 | cut -d' ' -f2)
@@ -104,17 +119,18 @@ one() { # file, solution
   else echo "PROBLEM $m: exit code $c: $(grep '^error' "$TMP/$d.$m.log" | head -2 | cut -c1-300)"; fi
 }
 export -f one
-negatives() { # specification, solution, configuration, folder
-  lake env leanexport "$2" -- $(python3 -I -c 'import json,sys; print(*json.load(open(sys.argv[1]))["theorem_names"])' "$V/$3.json") > "$TMP/$2.export"
-  ls "$V/$4"/*.lean | xargs -P "$(( $(nproc) < 6 ? $(nproc) : 6 ))" -I{} bash -c "one {} $2" | sort > "$TMP/neg.log"
+N=$(nproc); [ "$N" -gt 6 ] && N=$(( N / 2 < 6 ? 6 : N / 2 > 10 ? 10 : N / 2 ))
+negatives() { # key
+  lake env leanexport "Solution$1" -- $(python3 -I -c 'import json,sys; print(*json.load(open(sys.argv[1]))["theorem_names"])' "$V/comparator$1.json") > "$TMP/Solution$1.export"
+  ls "$V/negative$1"/*.lean | xargs -P "$N" -I{} bash -c "one {} Solution$1" | sort > "$TMP/neg.log"
+  rm -f "$TMP/Solution$1.export"
   sed 's/^/      /' "$TMP/neg.log"
-  total=$(ls "$V/$4"/*.lean | wc -l); rej=$(grep -c '^REJECTED' "$TMP/neg.log")
-  [ "$total" = "$rej" ] && ok "Comparator rejects all $total wrong variants of $1.lean; all $total are proved false" || bad "$rej of $total rejected"
-  miss=$(for t in $(grep -oE '^theorem [A-Za-z0-9_]+' "$V/$1.lean" | cut -d' ' -f2); do grep -qE "^theorem $t\b" "$V/$4"/*.lean || echo "$t"; done)
-  [ -z "$miss" ] && ok "every theorem of $1.lean has a wrong variant" || bad "no wrong variant for: $miss"
+  total=$(ls "$V/negative$1"/*.lean | wc -l); rej=$(grep -c '^REJECTED' "$TMP/neg.log")
+  [ "$total" = "$rej" ] && ok "Comparator rejects all $total wrong variants of Challenge$1.lean; all $total are proved false" || bad "$rej of $total rejected"
+  miss=$(for t in $(python3 -I -c 'import json,sys; print(*json.load(open(sys.argv[1]))["theorem_names"])' "$V/comparator$1.json"); do grep -qE "^theorem $t\b" "$V/negative$1"/*.lean || echo "$t"; done)
+  [ -z "$miss" ] && ok "every proved theorem of Challenge$1.lean has a wrong variant" || bad "no wrong variant for: $miss"
 }
-negatives Challenge Solution comparator negative
-negatives Challenge2 Solution2 comparator2 negative2
+for k in "${KEYS[@]}"; do negatives "$k"; done
 
 echo
 [ $fail = 0 ] && echo "SPECIFICATION CHECKS PASSED" || echo "THERE WERE ERRORS (specification)"

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge2c",
+  "solution_module": "Solution2c",
+  "theorem_names": [
+    "spec_13_element",
+    "spec_13_excludes",
+    "spec_13_refutable",
+    "spec_13_format",
+    "spec_14a",
+    "spec_14b",
+    "spec_14_limit",
+    "spec_14_sigma"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

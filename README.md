@@ -534,7 +534,7 @@ the definitional choices with the textbook form (without an oracle). Not formali
 - above every theorem a comment states its counterpart in the paper and the deviation;
 - no statement is weakened silently.
 
-**Machine verification** (`verification/verify.sh`, a single command, about 8 minutes):
+**Machine verification** (`verification/verify.sh`, a single command, about 5 minutes):
 
 | Step | Result |
 | --- | --- |
@@ -547,7 +547,8 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Independent specification (`spec-check.sh`): Comparator with `nanoda` on its 16 statements | accepted |
 | The same: deliberately wrong variants of these statements | all 25 rejected by Comparator, and all 25 proved false |
 | The same: vacuity check of its 41 definitions and 16 statements | no findings |
-| The same for the first file of part two (`Challenge2.lean`): 9 statements | accepted; all 11 wrong variants rejected and proved false |
+| The same for part two (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`): 77 statements | accepted; all 94 wrong variants rejected and proved false |
+| Statements of part two without a solution | 1 false (`spec_21d`), 5 empty; both proved. Two more (`spec_3`, `spec_3_data`) were left out, because they are empty and a definition they use does not compile |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -610,6 +611,16 @@ plain-language description of the specification, and judged all nine statements 
 (`verification/author-check.hu.md`, in Hungarian). The author did not check the Lean code and is not an independent
 reviewer.
 
+**Part two.** A second set of files, also by GPT-6, covers the other numbered statements: 81 requested statements
+in eight files. After technical repairs by Claude Code, listed line by line in `REPORT.md`, all eight files compile. Two
+repairs went beyond notation and were made with the author's permission: the answer type of one definition is now
+general, and the part on Theorem 3 is left out. 73 of the 81 statements are proved and accepted by Comparator. One is
+false, because it reads Theorem 21(d) too broadly, and seven are empty: they speak about a universal machine or an
+enumeration that cannot exist as defined there. So part two says nothing about Theorem 3, Corollary 15, the
+part of Proposition 18(d) on Kleene's O, and Theorem 22(d); these are proved in the repository, but not checked against an
+independent specification. The author has not compared part two with the paper. Details:
+`verification/differences.md`, section 6 (in Hungarian).
+
 All the other reviews and comparisons were done by AI. No human has checked the proofs. For nine statements the
 author, too, has compared the Lean statements with the paper, on the basis of a plain-language description.
 
@@ -626,7 +637,7 @@ cd describability
 lake exe cache get          # precompiled Mathlib (instead of building from source)
 lake build                  # build the project, with the #print axioms outputs
 ./verification/verify.sh   # the full machine verification (7 steps)
-./verification/spec-check.sh   # only the independent specification (step 7, about 2 minutes)
+./verification/spec-check.sh   # only the independent specification (step 7, about 5 minutes)
 ```
 
 Checking a single file on its own: `lake env lean Describability/Hyp1.lean`.
@@ -697,12 +708,13 @@ describability/
 │   ├── Challenge.lean, ambiguities.md   independently written specification (contains `sorry` on purpose)
 │   ├── blind-spec-input.md   the text the specification was written from
 │   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
-│   │                         part two of the specification; so far only `Challenge2.lean` compiles and is checked
+│   │                         part two of the specification
 │   ├── fordito-uzenetek.md, -2, -3   the compiler's messages on the three versions of part two
 │   ├── blind-spec-feedback-2.md   the first feedback to the writer of the specification, with the clarified sentences of the paper
-│   ├── Refuted2.lean, Refuted3.lean   the false and the empty statements of part two; the proofs
-│   ├── Bridge2*.lean, PrivateNames.lean   bridges for the definitions of `Challenge2.lean`
-│   ├── Solution2.lean, comparator2.json, NonVacuity2.lean, SpecLint2.lean, negative2/   for `Challenge2.lean`, the same as below for part one
+│   ├── blind-spec-feedback-3b.md  the feedback on `Challenge2.lean`, with one more clarified sentence
+│   ├── Refuted2.lean, Refuted3.lean, Refuted4b.lean, Empty4c.lean   the false and the empty statements of part two; the proofs
+│   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, PrivateNames.lean   bridges for the definitions of part two
+│   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   for `ChallengeX.lean` (X = 2, 2b, 2c, 3, 3b, 4, 4b), the same as below for part one
 │   ├── PaperA8.lean          the definitions of Appendix A.8 of the paper and of the repository are equivalent
 │   ├── Bridge.lean           the definitions of the specification and of the repository are equivalent
 │   ├── Solution.lean, comparator.json   the specified statements proved; the settings of Comparator

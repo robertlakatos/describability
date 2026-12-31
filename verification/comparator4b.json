@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge4b",
+  "solution_module": "Solution4b",
+  "theorem_names": [
+    "spec_21b",
+    "spec_21b_trivial",
+    "spec_21c",
+    "spec_21c_general",
+    "natSettledYesEvent_measurable",
+    "spec_21d_fails",
+    "spec_21e",
+    "spec_22c",
+    "spec_22e",
+    "spec_22_truths"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

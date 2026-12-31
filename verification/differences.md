@@ -120,10 +120,10 @@ az eloszlásból valók. A megjelent 1.0 változatban ez a kitétel nem szerepel
 
 ## 6. A második rész
 
-A második rész nyolc fájl (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `4c`). A `Challenge2.lean` harmadik változata
-(`0f6184d`) két technikai sor törlése után lefordul (`7dd3536`); erről a 6.4. pont szól. A többi hét fájlnak a tárhelyen a második
-változata van (`51f849d`), és egyik sem fordul le. A 6.1. és a 6.2. pont a második változatról szól, a H4 sora kivételével ma is
-érvényes; a következő változaton újra meg kell nézni.
+A második rész nyolc fájl (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `4c`). A `Challenge2.lean` a harmadik változat, a
+többi hét a második; a szerző 2026. december 31-i közlése szerint ezek a végleges fájlok. Technikai javítások után mind a nyolc
+lefordul. A kért 81 állításból 73 bizonyítva van, és a Comparator elfogadja; 1 hamis, 7 üres. Az állításonkénti eredmény a 6.5.
+pontban van. A 6.1. és a 6.2. pont a javítás előtti második változatról szól.
 
 ### 6.1. Eltérések
 
@@ -214,8 +214,13 @@ ugyanaz (`W_ne_WField`), de a 15. következmény mindkettőre igaz (`cor15`, ill
   bizonyítja; ha az A.6. tetszőleges A halmazát érti alatta, akkor többet állít, mint ami igaz.
 - A harmadik pont mindkét fele a tárhely tétele: `memory_thm14_iff`, `memory_thm14_iff_limit`.
 
-**Ami nem vethető össze.** A B.3., a B.18(c) és a B.21(d) pontosított mondata a `visszajelzes-3-kor.md` fájlban van, és ez nem
-érkezett meg.
+A szerző a mondatot ezután pontosította (`blind-spec-feedback-3b.md`): „With yes–no answers: if H is non-empty, has no computable
+element, and a computable judge verifies it in the limit or refutes it with certainty, then this judge can receive continuum many
+different answer sequences from the elements of H (Theorem 9).” Ez az alak igaz, és a tárhely bizonyítja (`memory_thm9_limit`,
+`memory_thm9_refutable`, `after_thm17`); a specifikáció `spec_17_thm9` állítása ugyanezt mondja.
+
+**Ami nincs összevetve.** A B.3., a B.18(c) és a B.21(d) pontosított mondata a `visszajelzes-3-kor.md` fájlban lenne. A szerző
+döntése szerint ezt most kihagyjuk.
 
 ### 6.4. A `Challenge2.lean` harmadik változata
 
@@ -246,3 +251,124 @@ Mind a kilenc tétele bizonyítva van (`Solution2.lean`), a Comparator és a nan
 
 **Üresség.** Az állítások egyetlen paraméterként szereplő szerkezete az `ArithmeticEnumeration`; van példánya. A `spec_1a` feltételei
 kielégíthetők (`NonVacuity2.hyp_spec_1a`). A többi definícióra a `NonVacuity2.lean` ad példát és ellenpéldát.
+
+### 6.5. A többi hét fájl és a teljes táblázat
+
+A technikai javításokat a REPORT 27. köre sorolja fel. A megoldások: `Solution2b.lean`, `2c`, `3`, `3b`, `4`, `4b`. A `Challenge4c.lean`
+két állítása üres, ezért ahhoz nincs megoldás és Comparator-beállítás sem.
+
+**Hol más a specifikáció, mint a cikk vagy a tárhely.** Osztályok, mint a 2. pontban.
+
+| Állítás | Eltérés | Osztály |
+| --- | --- | --- |
+| 3. (`spec_3`, `spec_3_data`) | Az univerzális gép definíciója teljes kiszámítható függvényt kér, ilyen gép nincs. A formális rendszer definíciója a típusa miatt nem is fordítható. A szerző engedélyével kimaradtak. A 3. tételről a specifikáció így semmit nem mond; a tárhelyen bizonyítva van. | 1 |
+| 15., 18(d) O-ra (`spec_15_W`, `spec_15_O`, `spec_18d_O`) | A φₑ-felsorolás teljes függvény, ilyen felsorolás nincs. A specifikáció `Pi11Complete` fogalma viszont jó: a tárhely W-je és O-ja teljesíti (`NonVacuity2c.pi11Complete_examples`). | 1 |
+| 22(d) (`spec_22d`, `spec_22d_halting`) | Az orákulumos programok felsorolása ugyanígy üres. A tárhelyen: `K_effLimitVerifiableRel_iff`, `K_verifiable_from_halting`. | 1 |
+| 21(d) (`spec_21d`) | Hamis, mert a 9. tételnél „H biztosan cáfolható” helyett azt teszi fel, hogy H komplementere p megbízhatósággal igazolható határértékben. A `spec_21d_fails` igaz. | 1 és 3 |
+| 6. | A specifikációban a törvény a véges szavakon értelmezett függvény, a tárhelyen mérték. A 6. tétel bizonyítása nem használja a kettő közötti megfeleltetést (`Bridge2b.exists_computable_law`). Az n = 0 eset is igaz. | – |
+| 4., 13., 14., 18. | A Turing-funkcionál a specifikációban megtartja a kimenetet hosszabb szeleten; a tárhely az első kimenetet veszi. Egyenértékű. | – |
+| 13., 14. | A mondatok nevesített változókkal vannak felsorolva, ezért ugyanaz a mondat több néven is szerepelhet. Híd: `Bridge2c.canonical_eq`. | – |
+| 14., Σ¹₁ (`spec_16_thm14`) | A harmadik sorban nincs kérdező bíró, tehát a 14. tételt ismétli. | – |
+| 17(a) | Az `spec_17a_verdict` és az `spec_17a_single` a teljes végtelen jegyzőkönyvből ítélő bírót is kizárja; ez több a cikk mondatánál. | – |
+| 18(d) (`spec_18d_every`) | A docstring említi Kleene O-t, az állítás nem. A tárhelyen O-ra külön: `oracle_goes_beyond_chiO`. | 1, enyhe |
+| 19(c) | A cikk feltétel nélkül mondja; a specifikáció hozzáteszi, hogy minden kérdést nyerjen meg valamelyik táblázat, és bizonyítva van, hogy ez szükséges. Ugyanez a REPORT 17. észrevétele (`local_wins_iff`). | 3 |
+| 19(e), 20(e), B1 | A hipotézis a nyert–vesztett sorozatról szól, nem a kérdések és válaszok jegyzőkönyvéről; a tárhely a jegyzőkönyvre is kimondja. A 20(e) és a B1 „nyerni és veszteni is lehet” feltétele nem kell a bizonyításhoz. | – |
+| 19(a), eszközök | Itt minden eszköz az összes korábbi kérdéspárt látja, mint a tárhelyen; az első rész modellje szűkebb volt (3.1). | – |
+| 21(b), 22(e) | A 0 ≤ p és a p ≤ 1 feltételre nincs szükség. | – |
+
+**Nem használt definíciók.** `BinaryPrinter`, `PrintsSequence` (a 3. tétel elhagyása óta), `MemoryConversation`, `memoryConversationPrefix`,
+`EffectivelyQuestionVerifiableInLimit`, `EffectivelyQuestionRefutableWithCertainty`.
+
+**Üresség.** A hat megoldott fájl minden paraméterként szereplő szerkezetének van példánya, a feltételek kielégíthetők, és a fontosabb
+definíciókra van példa és ellenpélda is (`NonVacuity2b.lean`, `2c`, `3`, `3b`, `4`, `4b`). Két szerkezetnek nincs példánya:
+`PartialComputableIndexing`, `OracleProgramEnumeration`. Az automatikus vizsgálat (`SpecLint*.lean`) ezt nem veszi észre: mind a
+nyolc fájlra 0 találatot ad. `nonempty_…` nevű állítás csak a `Challenge2.lean` fájlban van.
+
+**A 81 állítás.** A táblázat a kért neveket tartalmazza. Ezeken felül bizonyított és elfogadott négy segédállítás:
+`nonempty_ArithmeticEnumeration`, `randomMachineOutputEvent_measurable`, `randomMachineAbilityEvent_measurable`,
+`natSettledYesEvent_measurable`. „Híd: igen” azt jelenti, hogy a használt definíciókat a `Bridge*.lean` fájlok tételei kötik a
+tárhelyhez, vagy a bizonyítás közvetlenül a definíciókból indul.
+
+| Állítás | Fájl | Lefordul | Híd | Bizonyítás | Comparator | A hamisság vagy az üresség bizonyítása |
+| --- | --- | --- | --- | --- | --- | --- |
+| `spec_1a` | `2` | igen | igen | igen | igen | – |
+| `spec_1b` | `2` | igen | igen | igen | igen | – |
+| `spec_11` | `2` | igen | igen | igen | igen | – |
+| `spec_12_H1` | `2` | igen | igen | igen | igen | – |
+| `spec_12_H2` | `2` | igen | igen | igen | igen | – |
+| `spec_12_H3` | `2` | igen | igen | igen | igen | – |
+| `spec_12_H4` | `2` | igen | igen | igen | igen | – |
+| `spec_12_nonempty` | `2` | igen | igen | igen | igen | – |
+| `spec_4a` | `2b` | igen | igen | igen | igen | – |
+| `spec_4b` | `2b` | igen | igen | igen | igen | – |
+| `spec_4b_converse` | `2b` | igen | igen | igen | igen | – |
+| `spec_4c` | `2b` | igen | igen | igen | igen | – |
+| `spec_5` | `2b` | igen | igen | igen | igen | – |
+| `spec_6` | `2b` | igen | igen | igen | igen | – |
+| `spec_6_events` | `2b` | igen | igen | igen | igen | – |
+| `spec_7a` | `2b` | igen | igen | igen | igen | – |
+| `spec_7b` | `2b` | igen | igen | igen | igen | – |
+| `spec_8` | `2b` | igen | igen | igen | igen | – |
+| `spec_3` | `2b` | nem, kihagyva | – | nem: **üres** | – | `Refuted2.isEmpty_universalBinaryPrinter` |
+| `spec_3_data` | `2b` | nem, kihagyva | – | nem: **üres** | – | `Refuted2.isEmpty_universalBinaryPrinter` |
+| `spec_13_element` | `2c` | igen | igen | igen | igen | – |
+| `spec_13_excludes` | `2c` | igen | igen | igen | igen | – |
+| `spec_13_refutable` | `2c` | igen | igen | igen | igen | – |
+| `spec_13_format` | `2c` | igen | igen | igen | igen | – |
+| `spec_14a` | `2c` | igen | igen | igen | igen | – |
+| `spec_14b` | `2c` | igen | igen | igen | igen | – |
+| `spec_14_limit` | `2c` | igen | igen | igen | igen | – |
+| `spec_14_sigma` | `2c` | igen | igen | igen | igen | – |
+| `spec_15_W` | `2c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `NonVacuity2c.partialComputableIndexing_isEmpty` |
+| `spec_15_O` | `2c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `NonVacuity2c.partialComputableIndexing_isEmpty` |
+| `spec_16_certainty` | `3` | igen | igen | igen | igen | – |
+| `spec_16_limit` | `3` | igen | igen | igen | igen | – |
+| `spec_16_refutable` | `3` | igen | igen | igen | igen | – |
+| `spec_16_thm1` | `3` | igen | igen | igen | igen | – |
+| `spec_16_thm2` | `3` | igen | igen | igen | igen | – |
+| `spec_16_thm9` | `3` | igen | igen | igen | igen | – |
+| `spec_16_cor10` | `3` | igen | igen | igen | igen | – |
+| `spec_16_thm14` | `3` | igen | igen | igen | igen | – |
+| `spec_17a` | `3` | igen | igen | igen | igen | – |
+| `spec_17a_verdict` | `3` | igen | igen | igen | igen | – |
+| `spec_17a_single` | `3` | igen | igen | igen | igen | – |
+| `spec_17b` | `3` | igen | igen | igen | igen | – |
+| `spec_17c` | `3` | igen | igen | igen | igen | – |
+| `spec_17_thm1a` | `3` | igen | igen | igen | igen | – |
+| `spec_17_thm9` | `3` | igen | igen | igen | igen | – |
+| `spec_18a` | `3` | igen | igen | igen | igen | – |
+| `spec_18b` | `3` | igen | igen | igen | igen | – |
+| `spec_18c` | `3` | igen | igen | igen | igen | – |
+| `spec_18c_thm9` | `3` | igen | igen | igen | igen | – |
+| `spec_18d` | `3` | igen | igen | igen | igen | – |
+| `spec_18d_every` | `3` | igen | igen | igen | igen | – |
+| `spec_17_thm14` | `3b` | igen | igen | igen | igen | – |
+| `spec_18d_O` | `3b` | igen | nincs értelme | nem: **üres** | nem adtuk be | `NonVacuity3b.oracleProgramEnumeration_isEmpty`, `partialComputableIndexing_isEmpty` |
+| `spec_18e` | `3b` | igen | igen | igen | igen | – |
+| `spec_19a_devices` | `4` | igen | igen | igen | igen | – |
+| `spec_19c` | `4` | igen | igen | igen | igen | – |
+| `spec_19c_necessary` | `4` | igen | igen | igen | igen | – |
+| `spec_19c_nonlocal` | `4` | igen | igen | igen | igen | – |
+| `spec_19d` | `4` | igen | igen | igen | igen | – |
+| `spec_19e` | `4` | igen | igen | igen | igen | – |
+| `spec_20a` | `4` | igen | igen | igen | igen | – |
+| `spec_20b` | `4` | igen | igen | igen | igen | – |
+| `spec_20b_other` | `4` | igen | igen | igen | igen | – |
+| `spec_20c` | `4` | igen | igen | igen | igen | – |
+| `spec_20c_fixed` | `4` | igen | igen | igen | igen | – |
+| `spec_20d` | `4` | igen | igen | igen | igen | – |
+| `spec_20e` | `4` | igen | igen | igen | igen | – |
+| `spec_19_random` | `4` | igen | igen | igen | igen | – |
+| `spec_B1` | `4` | igen | igen | igen | igen | – |
+| `spec_21b` | `4b` | igen | igen | igen | igen | – |
+| `spec_21b_trivial` | `4b` | igen | igen | igen | igen | – |
+| `spec_21c` | `4b` | igen | igen | igen | igen | – |
+| `spec_21c_general` | `4b` | igen | igen | igen | igen | – |
+| `spec_21d` | `4b` | igen | igen | nem: **hamis** | nem adtuk be | `Refuted4b.spec_21d_false` |
+| `spec_21d_fails` | `4b` | igen | igen | igen | igen | – |
+| `spec_21e` | `4b` | igen | igen | igen | igen | – |
+| `spec_22c` | `4b` | igen | igen | igen | igen | – |
+| `spec_22e` | `4b` | igen | igen | igen | igen | – |
+| `spec_22_truths` | `4b` | igen | igen | igen | igen | – |
+| `spec_22d` | `4c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Empty4c.isEmpty_oracleProgramEnumeration` |
+| `spec_22d_halting` | `4c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Empty4c.isEmpty_oracleProgramEnumeration` |

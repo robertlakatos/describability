@@ -527,7 +527,7 @@ formalizálva:
 - minden tétel fölött komment mondja meg a cikkbeli megfelelőt és az eltérést;
 - egyetlen állítás sincs szó nélkül gyengítve.
 
-**Gépi ellenőrzés** (`verification/verify.sh`, egy paranccsal, kb. 8 perc):
+**Gépi ellenőrzés** (`verification/verify.sh`, egy paranccsal, kb. 5 perc):
 
 | Lépés | Eredmény |
 | --- | --- |
@@ -540,7 +540,8 @@ formalizálva:
 | Független specifikáció (`spec-check.sh`): Comparator és `nanoda` a 16 állításán | elfogadva |
 | Ugyanott: az állítások szándékosan elrontott változatai | a Comparator mind a 25-öt elutasítja, és mind a 25 bizonyítottan hamis |
 | Ugyanott: a 41 definíció és a 16 állítás ürességvizsgálata | nincs lelet |
-| Ugyanez a második rész első fájljára (`Challenge2.lean`): 9 állítás | elfogadva; mind a 11 elrontott változat elutasítva és cáfolva |
+| Ugyanez a második részre (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`): 77 állítás | elfogadva; mind a 94 elrontott változat elutasítva és cáfolva |
+| A második rész megoldás nélküli állításai | 1 hamis (`spec_21d`), 5 üres; mindkettő bizonyítva. További kettő (`spec_3`, `spec_3_data`) kimaradt, mert üres, és egy definíció, amelyet használnak, le sem fordul |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -601,6 +602,15 @@ mondja, mint a cikk. A szerző 2026. december 30-án tételenként összevetette
 leírásával, és mind a kilenc állítást egyezőnek ítélte (`verification/author-check.hu.md`). A Lean-kódot nem
 ellenőrizte, és nem független értékelő.
 
+**A második rész.** A többi számozott állításról szintén a GPT-6 írt fájlokat: 81 kért állítás, nyolc fájlban. A Claude Code
+technikai javításai után mind a nyolc lefordul; a javításokat a `REPORT.md` soronként felsorolja. Két javítás több volt
+jelölésnél, ezekre a szerző engedélyt adott: egy definíció válaszhalmaza általános lett, és a 3. tételről szóló rész kimaradt. A
+81 állításból 73 bizonyítva van, és a Comparator elfogadja. Egy hamis, mert a 21(d) tételt túl tágan olvassa, hét
+pedig üres: olyan univerzális gépről vagy felsorolásról szól, amilyen az ottani definícióval nem létezhet. A második rész ezért
+semmit nem mond a 3. tételről, a 15. következményről, a 18(d) állítás Kleene O-ra vonatkozó részéről és a 22(d) tételről. Ezek a
+tárhelyen bizonyítva vannak, de független specifikációval nincsenek összevetve. A második részt a szerző nem vetette össze a
+cikkel. Részletek: `verification/differences.md`, 6. pont.
+
 A többi átnézést és összevetést mind MI végezte. A bizonyításokat ember nem ellenőrizte. A
 Lean-állítások és a cikk egyezését kilenc állításnál a szerző is összevetette, köznyelvi leírás alapján.
 
@@ -617,7 +627,7 @@ cd describability
 lake exe cache get          # a Mathlib előfordított változata (forrásból fordítás helyett)
 lake build                  # a projekt fordítása, a #print axioms kimenetekkel
 ./verification/verify.sh   # a teljes gépi ellenőrzés (7 lépés)
-./verification/spec-check.sh   # csak a független specifikáció (a 7. lépés, kb. 2 perc)
+./verification/spec-check.sh   # csak a független specifikáció (a 7. lépés, kb. 5 perc)
 ```
 
 Egy fájl önálló ellenőrzése: `lake env lean Describability/Hyp1.lean`.
@@ -688,12 +698,13 @@ describability/
 │   ├── Challenge.lean, ambiguities.md   függetlenül írt specifikáció (szándékosan tartalmaz `sorry`-t)
 │   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
 │   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
-│   │                         a specifikáció második része; egyelőre csak a `Challenge2.lean` fordul le, és azt ellenőrizzük
+│   │                         a specifikáció második része
 │   ├── fordito-uzenetek.md, -2, -3   a fordító üzenetei a második rész három változatáról
 │   ├── blind-spec-feedback-2.md   az első visszajelzés a specifikáció írójának, a cikk pontosított mondataival
-│   ├── Refuted2.lean, Refuted3.lean   a második rész hamis és üres állításai; a bizonyítások
-│   ├── Bridge2*.lean, PrivateNames.lean   hidak a `Challenge2.lean` definícióihoz
-│   ├── Solution2.lean, comparator2.json, NonVacuity2.lean, SpecLint2.lean, negative2/   ugyanaz a `Challenge2.lean`-hez, mint lent az első részhez
+│   ├── blind-spec-feedback-3b.md  visszajelzés a `Challenge2.lean`-ről, még egy pontosított mondattal
+│   ├── Refuted2.lean, Refuted3.lean, Refuted4b.lean, Empty4c.lean   a második rész hamis és üres állításai; a bizonyítások
+│   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, PrivateNames.lean   hidak a második rész definícióihoz
+│   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   ugyanaz a `ChallengeX.lean`-hez (X = 2, 2b, 2c, 3, 3b, 4, 4b), mint lent az első részhez
 │   ├── PaperA8.lean          a cikk A.8. pontjának definíciói és a tárhelyéi egyenértékűek
 │   ├── Bridge.lean           a specifikáció és a tárhely definíciói egyenértékűek
 │   ├── Solution.lean, comparator.json   a specifikált állítások bizonyítva; a Comparator beállításai

@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge3",
+  "solution_module": "Solution3",
+  "theorem_names": [
+    "spec_16_certainty",
+    "spec_16_limit",
+    "spec_16_refutable",
+    "spec_16_thm1",
+    "spec_16_thm2",
+    "spec_16_thm9",
+    "spec_16_cor10",
+    "spec_16_thm14",
+    "spec_17a",
+    "spec_17a_verdict",
+    "spec_17a_single",
+    "spec_17b",
+    "spec_17c",
+    "spec_17_thm1a",
+    "spec_17_thm9",
+    "spec_18a",
+    "spec_18b",
+    "spec_18c",
+    "spec_18c_thm9",
+    "spec_18d",
+    "spec_18d_every"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

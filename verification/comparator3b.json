@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge3b",
+  "solution_module": "Solution3b",
+  "theorem_names": [
+    "spec_17_thm14",
+    "spec_18e"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge4",
+  "solution_module": "Solution4",
+  "theorem_names": [
+    "spec_19a_devices",
+    "spec_19c",
+    "spec_19c_necessary",
+    "spec_19c_nonlocal",
+    "spec_19d",
+    "spec_19e",
+    "spec_20a",
+    "spec_20b",
+    "spec_20b_other",
+    "spec_20c",
+    "spec_20c_fixed",
+    "spec_20d",
+    "spec_20e",
+    "spec_19_random",
+    "spec_B1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

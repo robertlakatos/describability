@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge2b",
+  "solution_module": "Solution2b",
+  "theorem_names": [
+    "randomMachineOutputEvent_measurable",
+    "randomMachineAbilityEvent_measurable",
+    "spec_4a",
+    "spec_4b",
+    "spec_4b_converse",
+    "spec_4c",
+    "spec_5",
+    "spec_6",
+    "spec_6_events",
+    "spec_7a",
+    "spec_7b",
+    "spec_8"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}
