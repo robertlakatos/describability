@@ -120,13 +120,17 @@ az eloszlásból valók. A megjelent 1.0 változatban ez a kitétel nem szerepel
 
 ## 6. A második rész
 
-A második rész nyolc fájl (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `4c`). A `Challenge2.lean` a harmadik változat, a
-többi hét a második; a szerző 2026. december 31-i közlése szerint ezek a végleges fájlok. Technikai javítások után mind a nyolc
-lefordul. A kért 81 állításból 73 bizonyítva volt, és a Comparator elfogadta; 1 hamis, 7 üres. Az állításonkénti eredmény a 6.5.
-pontban van. A 6.1. és a 6.2. pont a javítás előtti második változatról szól. A hiányzó állításokat pótló `Challenge5.lean` nem
-fordul le (6.6. pont), a tíz utolsó állítást tartalmazó `Challenge6.lean` sem (6.9. pont). A kettőből hat állítás a hibás részektől
-független: ezeket szó szerint kiemeltük (`Challenge5a.lean`, `Challenge6a.lean`), és a Comparator elfogadja őket. Azt, hogy a cikk
-melyik mondatát fedi specifikált állítás, a 6.8. pont mutatja.
+A második rész tíz fájl: `Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `5a`, `6`, `6b`. Mind lefordul, és mind a 95 állításuk
+bizonyítva van, a Comparator elfogadta. Hogyan jutottunk ide:
+
+- Az első nyolc fájl (`4c` is) a kért 81 állítást írta le. Ebből 73 igaz és nem üres volt, 1 hamis, 7 üres. A 6.1. és a 6.2. pont a
+  javítás előtti második változatról szól; az állításonkénti eredmény a 6.5. pontban van, az akkori állapot szerint.
+- A `Challenge5.lean` nem fordul le (6.6. pont). Három állítását szó szerint kiemeltük: `Challenge5a.lean`.
+- A `Challenge6.lean` és a `Challenge6b.lean` a hátralévő tíz állítás (6.9. pont). Az elsőben a szerző engedélyével öt sortörést és egy
+  elavult jelölést javítottunk.
+- A hamis `spec_21d` és az öt üres állítás, amely még a fájlokban volt, a csak általuk használt definíciókkal együtt kikerült.
+
+Azt, hogy a cikk melyik mondatát fedi specifikált állítás, a 6.8. pont mutatja.
 
 ### 6.1. Eltérések
 
@@ -257,8 +261,12 @@ kielégíthetők (`NonVacuity2.hyp_spec_1a`). A többi definícióra a `NonVacui
 
 ### 6.5. A többi hét fájl és a teljes táblázat
 
+*Ez a pont a 27. kör állapotát írja le. Azóta a hamis `spec_21d` és az üres `spec_15_W`, `spec_15_O`, `spec_18d_O`, `spec_22d`,
+`spec_22d_halting` kikerült a fájlokból; az új változatuk a `Challenge5a.lean`-ben, illetve a `Challenge6b.lean`-ben elfogadott (6.6. és 6.9.
+pont). Ugyanígy a `spec_3` és a `spec_3_data`: `Challenge6.lean`.*
+
 A technikai javításokat a REPORT 27. köre sorolja fel. A megoldások: `Solution2b.lean`, `2c`, `3`, `3b`, `4`, `4b`. A `Challenge4c.lean`
-két állítása üres, ezért ahhoz nincs megoldás és Comparator-beállítás sem.
+(ma: `history`) két állítása üres, ezért ahhoz nem készült megoldás.
 
 **Hol más a specifikáció, mint a cikk vagy a tárhely.** Osztályok, mint a 2. pontban.
 
@@ -322,8 +330,8 @@ tárhelyhez, vagy a bizonyítás közvetlenül a definíciókból indul.
 | `spec_14b` | `2c` | igen | igen | igen | igen | – |
 | `spec_14_limit` | `2c` | igen | igen | igen | igen | – |
 | `spec_14_sigma` | `2c` | igen | igen | igen | igen | – |
-| `spec_15_W` | `2c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `NonVacuity2c.partialComputableIndexing_isEmpty` |
-| `spec_15_O` | `2c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `NonVacuity2c.partialComputableIndexing_isEmpty` |
+| `spec_15_W` | `2c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Refuted2.isEmpty_partialComputableIndexing` |
+| `spec_15_O` | `2c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Refuted2.isEmpty_partialComputableIndexing` |
 | `spec_16_certainty` | `3` | igen | igen | igen | igen | – |
 | `spec_16_limit` | `3` | igen | igen | igen | igen | – |
 | `spec_16_refutable` | `3` | igen | igen | igen | igen | – |
@@ -346,7 +354,7 @@ tárhelyhez, vagy a bizonyítás közvetlenül a definíciókból indul.
 | `spec_18d` | `3` | igen | igen | igen | igen | – |
 | `spec_18d_every` | `3` | igen | igen | igen | igen | – |
 | `spec_17_thm14` | `3b` | igen | igen | igen | igen | – |
-| `spec_18d_O` | `3b` | igen | nincs értelme | nem: **üres** | nem adtuk be | `NonVacuity3b.oracleProgramEnumeration_isEmpty`, `partialComputableIndexing_isEmpty` |
+| `spec_18d_O` | `3b` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Refuted2.isEmpty_partialComputableIndexing` |
 | `spec_18e` | `3b` | igen | igen | igen | igen | – |
 | `spec_19a_devices` | `4` | igen | igen | igen | igen | – |
 | `spec_19c` | `4` | igen | igen | igen | igen | – |
@@ -373,8 +381,8 @@ tárhelyhez, vagy a bizonyítás közvetlenül a definíciókból indul.
 | `spec_22c` | `4b` | igen | igen | igen | igen | – |
 | `spec_22e` | `4b` | igen | igen | igen | igen | – |
 | `spec_22_truths` | `4b` | igen | igen | igen | igen | – |
-| `spec_22d` | `4c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Empty4c.isEmpty_oracleProgramEnumeration` |
-| `spec_22d_halting` | `4c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Empty4c.isEmpty_oracleProgramEnumeration` |
+| `spec_22d` | `4c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Refuted2.isEmpty_oracleProgramEnumeration` |
+| `spec_22d_halting` | `4c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Refuted2.isEmpty_oracleProgramEnumeration` |
 
 ### 6.6. A `Challenge5.lean`
 
@@ -434,8 +442,8 @@ A `spec_21d_…` három állítása csak olyan definíciót használ, amely a ko
 
 A régi állítások közül a hamis `spec_21d`-t a 29. körben kivettük a `Challenge4b.lean`-ből, a csak általa használt
 `HasRandomizedNatRefutableWitnessFormat` definícióval együtt: helyette a `Challenge5a.lean` három állítása és a `spec_21d_fails` áll.
-Az üresek (`spec_15_W`, `spec_15_O`, `spec_18d_O`, `spec_22d`, `spec_22d_halting`) a helyükön maradtak, mert az új változatukat a
-Comparator még nem fogadhatta el (6.9. pont).
+Az üresek (`spec_15_W`, `spec_15_O`, `spec_18d_O`, `spec_22d`, `spec_22d_halting`) a 30. körben kerültek ki, miután a Comparator az új
+változatukat elfogadta (6.9. pont).
 
 ### 6.7. A végleges mondatok és a tárhely
 
@@ -473,7 +481,7 @@ elől a `spec_` elmaradt.
 | --- | --- | --- | --- |
 | 1. tétel | (a), (b) | `1a`; `1b` | igen |
 | 2. tétel | – | `2` | igen |
-| 3. tétel | mindkét mondat | nincs elfogadott; a `Challenge6.lean` `3` és `3_data` állítása bizonyítva, de a fájl nem fordul le | **nem** |
+| 3. tétel | mindkét mondat | `Part6.3`, `Part6.3_data` | igen |
 | 4. tétel | (a), (b), a (b) megfordítása, (c) | `4a`; `4b`; `4b_converse`; `4c` | igen |
 | 5. tétel | – | `5` | igen |
 | 6. tétel | az állítás; az eseményekre | `6`; `6_events` | igen |
@@ -485,13 +493,13 @@ elől a `spec_` elmaradt.
 | 12. állítás | H1–H4, a 4. táblázat; H4 nem üres | `12_H1`, `12_H2`, `12_H3`, `12_H4`; `12_nonempty` | igen |
 | 13. állítás | egy elem; gépek kizárása; cáfolható; formátum | `13_element`; `13_excludes`; `13_refutable`; `13_format` | igen |
 | 14. tétel | (a), (b), a jellemzés három alakja | `14a`; `14b`; `14`, `14_limit`, `14_sigma` | igen |
-| 15. következmény | W; O | nincs elfogadott; a `Challenge6b.lean` `15_W` és `15_O` állítása bizonyítva, de a fájl a `Challenge6.lean`-re épül | **nem** |
+| 15. következmény | W; O | `Part6.15_W`, `Part6.15_O` | igen |
 | 16. tétel | három fogalom; a következmények | `16_certainty`, `16_limit`, `16_refutable`; `16_thm1`, `16_thm2`, `16_thm9`, `16_cor10`, `16_thm14` | igen |
 | 17. tétel | (a), (b), (c); a tétel utáni bekezdés | `17a`, `17a_verdict`, `17a_single`; `17b`; `17c`; `17_thm1a`, `17_thm9`, `17_thm14` | igen |
 | 18. állítás | (a), (b) | `18a`; `18b` | igen |
 | | (c), {χ} | `18c`; `Part6.18c_refutable`, `Part6.18c_limit` | igen |
 | | (c), a 9. tétel x-re | `18c_thm9` | igen |
-| | (d) | `18d`; `18d_every` | igen; Kleene O-t név szerint csak a `Challenge6b.lean` mondja ki (`18d_O`, bizonyítva, nem elfogadott), de a `18d_every` minden f-ről szól |
+| | (d), Kleene O is | `18d`; `18d_every`; `Part6.18d_O` | igen |
 | | (e) | `18e` | igen |
 | 19. tétel | (a), a három eszköz is | `19a`, `19a_GHZ`, `19a_devices` | igen |
 | | (b), CHSH, GHZ | `19b`, `19b_CHSH`, `19b_GHZ`, `chsh_game_conditions`, `ghz_game_conditions` | igen |
@@ -505,18 +513,14 @@ elől a `spec_` elmaradt.
 | | (e), tetszőleges bíró | `21e` | igen |
 | | (e), kiszámítható bíró | `Part6.21e_computable` | igen |
 | 22. tétel | (a), (b), (c), (e) | `22a`; `22b`; `22c`; `22e` | igen |
-| | (d), mindkét mondat | nincs elfogadott; a `Challenge6b.lean` `22d` és `22d_halting` állítása bizonyítva, de a fájl a `Challenge6.lean`-re épül | **nem** |
+| | (d), mindkét mondat | `Part6.22d`; `Part6.22d_halting` | igen |
 | | az igaz mondatok sorozata | `22_truths` | igen |
 
-**Összegzés.** A 22 számozott állításból 18 teljesen fedve van. Kettőt semmi nem fed: a 3. tételt és a 15. következményt. Kettőt csak
-részben: a 19. és a 22. tételt. Ha a `Challenge6.lean` lefordulna, csak a 19. tétel egy mondata maradna ki.
+**Összegzés.** A 22 számozott állításból 21 teljesen fedve van. A kivétel a 19. tétel.
 
-**Amit egyetlen elfogadott specifikált állítás sem mond ki:** a 3. tétel; a 15. következmény; a 19. tétel valószínűségi változatának a
-közös eloszlásról szóló mondata; a 22(d). Kleene O felismerése a 18(d)-ben csak közvetve szerepel.
-
-A közös eloszlásról szóló mondatot a feladatleírás (`blind-spec-input-2.md`) kifejezetten kivette a kért állítások közül. A tárhelyen
-sem volt meg; most bizonyítva van (`Bell.b19_never_hits`, `Bell.b19_common_law_needed` a `BellRandom.lean`-ben). A többi felsorolt mondatot a tárhely bizonyítja
-(6.7. pont), csak független specifikáció nem szól róluk.
+**Amit egyetlen elfogadott specifikált állítás sem mond ki:** a 19. tétel valószínűségi változatának az a mondata, hogy a közös eloszlás
+feltétele nem hagyható el. Ezt a feladatleírás (`blind-spec-input-2.md`) kifejezetten kivette a kért állítások közül. A tárhelyen
+bizonyítva van: `Bell.b19_never_hits`, `Bell.b19_common_law_needed` (`BellRandom.lean`).
 
 A bizonyításokhoz fűzött magyarázatok és a számozatlan mondatok (például a B.9. megjegyzése Kreisel eredményéről, vagy az A.7.
 mondata, hogy a CHSH- és a GHZ-játék klasszikus értéke 3/4) nem voltak a kért állítások között. Az utóbbi a tárhelyen `chsh_value` és
@@ -527,37 +531,32 @@ mondata, hogy a CHSH- és a GHZ-játék klasszikus értéke 3/4) nem voltak a k�
 A két fájl együtt a hátralévő tíz állítást adja. **Mind a tíz név pontosan egyszer szerepel**: `spec_3` és `spec_3_data` a
 `Challenge6.lean`-ben, a másik nyolc a `Challenge6b.lean`-ben. Ugyanazt a fogalmat egyik sem definiálja másodszor.
 
-**A `Challenge6.lean` nem fordul le** (`fordito-uzenetek-5.md`). Két oka van, mindkettő a `runRegisterMachineFuel` definícióban.
+**A javítás.** A `Challenge6.lean` a beérkezett alakjában nem fordult le (`fordito-uzenetek-5.md`). Két oka volt, mindkettő a
+`runRegisterMachineFuel` definícióban.
 
-1. Öt helyen a `{state with pc := …, registers := …}` kifejezés több sorba van törve, és a második mező kevésbé van behúzva, mint
-   az első. A Lean ezt nem olvassa el. A jelek helyesek, csak a sortörés rossz.
+1. Öt helyen a `{state with pc := …, registers := …}` kifejezés több sorba volt törve, és a második mező kevésbé volt behúzva, mint
+   az első. A Lean ezt nem olvassa el. A szerző engedélyével ezek egy sorba kerültek; jel nem változott.
 2. A `program.get? state.pc` jelölés megszűnt; a mai alakja `program[state.pc]?`.
 
-A második az engedélyezett javítások közé tartozik, a sortörés nincs a listán. Egymagában a második nem elég, ezért a fájlhoz nem
-nyúltunk. A `Challenge6b.lean`-nek saját hibája nincs, csak a `Challenge6.lean` importja akad el.
+Az `extract-check.py` ellenőrzi, hogy a fájl a térközöktől és ettől az egy jelöléstől eltekintve a beérkezett. A `Challenge6b.lean`
+változatlan. A régi és az új sorok a REPORT 30. körében vannak.
 
-**A két pont javítása után mindkét fájl hibátlan.** Ezt egy munkapéldányon néztük meg, amely nincs a tárhelyen: a fordító hibát nem
-ad, az ürességvizsgálatnak nincs lelete, és a Comparator a `nanoda` kernellel mindkét megoldást elfogadja (7 és 8 állítás).
-
-A tárhelyen ez van belőle:
-
-- `Challenge6a.lean`: a `Challenge6b.lean` három állítása és egy definíciója, amely a `Challenge6.lean`-t nem használja, szó szerint. Ezek
-  teljes értékű, elfogadott állítások.
-- `Bridge6*.lean`, `Solution6.lean`, `Solution6b.lean`: a többi állítás bizonyítása a definíciók másolatán. Az `extract-check.py` ellenőrzi,
-  hogy az állítások és a definíciók a fenti két ponttól eltekintve szó szerintiek.
-
-| Állítás | Fájl | Lefordul | Hozzánk kötve | Eredmény | Comparator | Amire a bizonyítás épül |
+| Állítás | Fájl | Lefordul | Híd | Eredmény | Comparator | Amire a bizonyítás épül |
 | --- | --- | --- | --- | --- | --- | --- |
-| `spec_3` | `6` | nem | igen | igaz | csak a munkapéldányon | `Machine6.exists_printer`, `Bridge6.berry` |
-| `spec_3_data` | `6` | nem | igen | igaz | csak a munkapéldányon | `spec_3` |
-| `spec_15_W` | `6b` | nem | igen | igaz | csak a munkapéldányon | `Bridge6.complete_W` |
-| `spec_15_O` | `6b` | nem | igen | igaz | csak a munkapéldányon | `Bridge6.complete_O` |
-| `spec_18c_refutable` | `6b`, `6a` | `6a`: igen | igen | igaz | elfogadta | `Oracle.singleton_refutable_iff` |
-| `spec_18c_limit` | `6b`, `6a` | `6a`: igen | igen | igaz | elfogadta | `Oracle.singleton_limit_iff` |
-| `spec_18d_O` | `6b` | nem | igen | igaz | csak a munkapéldányon | `Bridge3.rel_format_refutable_iff`, `rel_format_limit_iff` |
-| `spec_21e_computable` | `6b`, `6a` | `6a`: igen | igen | igaz | elfogadta | `PaperB.b21e_computable` |
-| `spec_22d` | `6b` | nem | igen | igaz | csak a munkapéldányon | `HighOracle.K_effLimitVerifiableRel_iff`, `Machine6.jump_equiv` |
-| `spec_22d_halting` | `6b` | nem | igen | igaz | csak a munkapéldányon | `Machine6.high_halting` |
+| `spec_3` | `6` | igen | igen | igaz, bizonyítva | elfogadta | `Machine6.exists_printer`, `Bridge6.berry` |
+| `spec_3_data` | `6` | igen | igen | igaz, bizonyítva | elfogadta | `spec_3` |
+| `spec_15_W` | `6b` | igen | igen | igaz, bizonyítva | elfogadta | `Bridge6.complete_W` |
+| `spec_15_O` | `6b` | igen | igen | igaz, bizonyítva | elfogadta | `Bridge6.complete_O` |
+| `spec_18c_refutable` | `6b` | igen | igen | igaz, bizonyítva | elfogadta | `Oracle.singleton_refutable_iff` |
+| `spec_18c_limit` | `6b` | igen | igen | igaz, bizonyítva | elfogadta | `Oracle.singleton_limit_iff` |
+| `spec_18d_O` | `6b` | igen | igen | igaz, bizonyítva | elfogadta | `Bridge3.rel_format_refutable_iff`, `rel_format_limit_iff` |
+| `spec_21e_computable` | `6b` | igen | igen | igaz, bizonyítva | elfogadta | `Bridge6a.exists_computable_passive` |
+| `spec_22d` | `6b` | igen | igen | igaz, bizonyítva | elfogadta | `HighOracle.K_effLimitVerifiableRel_iff`, `Machine6.jump_equiv` |
+| `spec_22d_halting` | `6b` | igen | igen | igaz, bizonyítva | elfogadta | `Machine6.high_halting` |
+
+A `Challenge6.lean` további öt segédállítása is bizonyítva van és elfogadott: `usualPhi_enumerates_registerPrograms`,
+`universalBinaryMachine_simulates`, `universalBinaryProgram_length`, `exists_universal_program_for_string`,
+`nonempty_ComplexityFormalSystem`.
 
 Hamis vagy üres állítás a tíz között nincs.
 

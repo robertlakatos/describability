@@ -1127,6 +1127,79 @@ A kilenc `nonempty_…` állításból hét igaz, a `nonempty_UniversalBinaryPri
 
 **Ellenőrzés.** A `verification/verify.sh` könyvtári része: ALL CHECKS PASSED (1508 tétel, 4911 deklaráció, 63 modul, a `nanoda` 41 869 deklarációt fogadott el). A `spec-check.sh`: SPECIFICATION CHECKS PASSED. A kettő két másolaton, egyszerre futott, a C. és a D. rész állapotán is. A `verify.sh` a modulokat mostantól több szálon játssza újra; az ellenőrzött modulok ugyanazok. A bizonyításokat és az összevetést a Claude Code készítette.
 
+### Harmincadik kör: a `Challenge6.lean` javítása, a `Challenge6.lean` és a `Challenge6b.lean` elfogadása, a régi üres állítások kivezetése
+
+**A feladat.** A szerző pótolta a `visszajelzes-5.md` fájlt, és engedélyezte a `Challenge6.lean` sortöréseinek javítását: „javíthatod a sortöréseket az csak formai”. Ezzel a 27. feladat két nyitva maradt része lezárható.
+
+**Befagyasztás** (`589e753`). A `visszajelzes-5.md` változtatás nélkül a `verification/blind-spec-feedback-5.md` helyre került. SHA-256: `bdf7f010bad6c61a0d65ccb2b5d0e2cc43633d14ac1fc4e37461c86528f8c78f`.
+
+**A javítás** (`b1c8abb`). Csak a `runRegisterMachineFuel` definíció változott, öt sortörés és egy jelölés. A sorszámok a befagyasztott fájléi (`9faade0`).
+
+- 50. sor, az új fájlban 50. sor (megszűnt jelölés; ugyanaz a lista-hozzáférés):
+
+  ```diff
+  -       match program.get? state.pc with
+  +       match program[state.pc]? with
+  ```
+- 57–59. sor, az új fájlban 57. sor (sortörés):
+
+  ```diff
+  -             {state with pc := target,
+  -               registers := updateRegister state.registers register
+  -                 (state.registers register + 1)}
+  +             {state with pc := target, registers := updateRegister state.registers register (state.registers register + 1)}
+  ```
+- 65–67. sor, az új fájlban 63. sor (sortörés):
+
+  ```diff
+  -               {state with pc := positiveTarget,
+  -                 registers := updateRegister state.registers register
+  -                   (state.registers register - 1)}
+  +               {state with pc := positiveTarget, registers := updateRegister state.registers register (state.registers register - 1)}
+  ```
+- 71–73. sor, az új fájlban 67. sor (sortörés):
+
+  ```diff
+  -             {state with pc := target,
+  -               registers := updateRegister state.registers targetRegister
+  -                 (if bit then 1 else 0)}
+  +             {state with pc := target, registers := updateRegister state.registers targetRegister (if bit then 1 else 0)}
+  ```
+- 79–80. sor, az új fájlban 73. sor (sortörés):
+
+  ```diff
+  -             {state with pc := target,
+  -               output := state.output ++ [decide (state.registers register ≠ 0)]}
+  +             {state with pc := target, output := state.output ++ [decide (state.registers register ≠ 0)]}
+  ```
+- 86–87. sor, az új fájlban 79. sor (sortörés):
+
+  ```diff
+  -                 {state with pc := target,
+  -                   registers := updateRegister state.registers targetRegister value}
+  +                 {state with pc := target, registers := updateRegister state.registers targetRegister value}
+  ```
+
+Az ok a sortöréseknél: a második mező kevésbé volt behúzva, mint az első, és a Lean az ilyen `{state with …}` kifejezést nem olvassa el. Jel nem változott. Az `extract-check.py` ellenőrzi, hogy a fájl a térközöktől és a `program[state.pc]?` jelöléstől eltekintve a beérkezett; egy szándékosan megváltoztatott példányt elutasított. A `Challenge6b.lean` változatlan. A javított `Challenge6.lean` SHA-256 összege `e124fdbba5673be8bbbe3423c3910e53e71efc7e7009420cd0f88e86bdb4395d`.
+
+**Az elfogadás** (`d4fc157`). Mindkét fájl lefordul. A Comparator a Lean kernelével és a `nanoda` kernellel elfogadja a `Challenge6.lean` 7 és a `Challenge6b.lean` 8 állításának megoldását. Az ürességvizsgálat (28 definíció és 7 állítás, illetve 6 definíció és 8 állítás) nem talált semmit. A 15 ellenpróbát a Comparator elutasítja, és mind bizonyítottan hamis. A bizonyítások a 29. körben készültek; most csak a fejlécük változott. A `Challenge6a.lean` megszűnt: csak azért készült, mert a `Challenge6b.lean` akkor nem fordult le. Három állítása a `Challenge6b.lean`-ben elfogadott, a három ellenpróbája a `negative6b` mappába került.
+
+**A kivezetés** (`47f225b`). Kikerült az öt régi, üres állítás, mert az új változatukat a Comparator elfogadta, és velük a csak általuk használt definíciók:
+
+| Fájl | Állítás | Definíciók |
+| --- | --- | --- |
+| `Challenge2c.lean` | `spec_15_W`, `spec_15_O` | `PartialComputableIndexing`, `IndexedLe`, `IndexedField`, `IndexedLt`, `IsWellOrderingIndex`, `WellOrderingIndices`, `SetCharacteristic`, `KleeneNotationSystem`, `KleeneO`, `KleeneLt`, `KleeneOCharacteristic` |
+| `Challenge3b.lean` | `spec_18d_O` | `OracleProgramEnumeration`, `OracleProgramHalts`, `OracleJump`, `EmptyOracle`, `IsHighOracle` |
+| `Challenge4c.lean` | `spec_22d`, `spec_22d_halting` | a fájl egésze a `history` mappába került, az `Empty4c.lean`-nel együtt |
+
+A `Pi11Definable`, a `ComputableManyOneReduces` és a `Pi11Complete` a `Challenge2c.lean`-ben maradt, mert a `Challenge6b.lean` használja. Annak a bizonyítása, hogy a régi szerkezeteknek nincs példánya, a `Refuted2.lean`-ben megmaradt, a definíciók szó szerinti másolatán. A megmaradt állítások szövege nem változott. A `spec-check.sh`-ban nincs többé megoldás nélküli vagy várakozó állítás.
+
+**A 22 számozott állítás.** 21-et teljesen fednek elfogadott specifikált állítások (eddig 18-at). A kivétel a 19. tétel: a valószínűségi változatnak azt a mondatát, hogy a közös eloszlás feltétele nem hagyható el, egyik specifikált állítás sem mondja ki. A tárhely bizonyítja (`Bell.b19_common_law_needed`). A táblázat a `differences.md` 6.8. pontjában van.
+
+**Végső számok.** Első rész: 16 elfogadott állítás, 25 ellenpróba. Második rész: 95 elfogadott állítás, 112 ellenpróba. Összesen 111 állítás és 137 ellenpróba. A 81 kért állításból 80 elfogadott, hét közülük az új változatában; a hamis `spec_21d` helyett három állítás áll.
+
+**Ellenőrzés.** A `verification/verify.sh` könyvtári része: ALL CHECKS PASSED (1508 tétel, 4911 deklaráció, 63 modul, a `nanoda` 41 869 deklarációt fogadott el). A `spec-check.sh`: SPECIFICATION CHECKS PASSED, az elfogadás és a kivezetés állapotán is. A könyvtár fájljai ebben a körben nem változtak. A javításokat és az összevetést a Claude Code készítette; a második részt a szerző nem vetette össze a cikkel.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).
