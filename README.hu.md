@@ -600,8 +600,8 @@ mondja, mint a cikk. A szerző 2026. december 30-án tételenként összevetette
 leírásával, és mind a kilenc állítást egyezőnek ítélte (`verification/author-check.hu.md`). A Lean-kódot nem
 ellenőrizte, és nem független értékelő.
 
-A többi átnézést és összevetést mind MI végezte. A bizonyításokat és a Lean-állítások hűségét
-ember nem ellenőrizte.
+A többi átnézést és összevetést mind MI végezte. A bizonyításokat ember nem ellenőrizte. A
+Lean-állítások és a cikk egyezését kilenc állításnál a szerző is összevetette, köznyelvi leírás alapján.
 
 ---
 
@@ -686,6 +686,10 @@ describability/
 │   ├── spec-check.sh      a független specifikáció ellenőrzése
 │   ├── Challenge.lean, ambiguities.md   függetlenül írt specifikáció (szándékosan tartalmaz `sorry`-t)
 │   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
+│   ├── Challenge2.lean, Challenge3.lean, Challenge4.lean, Challenge4b.lean, ambiguities2.md, blind-spec-input-2.md
+│   │                         a specifikáció második része, ahogy megérkezett; még nem fordul le, semmi sincs ellenőrizve
+│   ├── fordito-uzenetek.md   a fordító üzenetei a második részről
+│   ├── Refuted3.lean         a második rész egyik állítása hamis; a bizonyítás
 │   ├── Bridge.lean           a specifikáció és a tárhely definíciói egyenértékűek
 │   ├── Solution.lean, comparator.json   a specifikált állítások bizonyítva; a Comparator beállításai
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   példák: egy fogalom sem üres, a feltételek nem ellentmondásosak
@@ -713,7 +717,7 @@ A rekordban a cikk magyarul és angolul, a LaTeX-forrás és a közreműködést
 
 ## Licenc
 
-Copyright 2026 Lakatos Róbert. A kód licence Apache 2.0 ([`LICENSE`](LICENSE)); a cikkből átvett szöveg (`verification/blind-spec-input.md`, `verification/author-check.hu.md` és az idézett mondatok) licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Copyright 2026 Lakatos Róbert. A kód licence Apache 2.0 ([`LICENSE`](LICENSE)); a cikkből átvett szöveg (`verification/blind-spec-input.md`, `verification/blind-spec-input-2.md`, `verification/author-check.hu.md` és az idézett mondatok) licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Hivatkozások
 

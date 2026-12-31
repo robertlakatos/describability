@@ -117,3 +117,23 @@ részt írja le. A többi (köztük a 14(b) teljes alakja, a 19(c), a 19. valós
 
 A `blind-spec-input.md` a 19. tétel valószínűségi változatában azt is kimondja, hogy a kérdések minden körben ugyanabból
 az eloszlásból valók. A megjelent 1.0 változatban ez a kitétel nem szerepel. A 16 állítást ez nem érinti.
+
+## 6. A második rész: előzetes megállapítások
+
+A második rész (`Challenge2.lean`, `Challenge3.lean`, `Challenge4.lean`, `Challenge4b.lean`) még nem fordul le, ezért hidak és
+megoldások nincsenek. Az alábbi két pont a befagyasztott szövegről szól, és a javított fájlokon újra meg kell nézni.
+
+| Állítás | Specifikáció | Tárhely | A cikk mondata | Osztály |
+| --- | --- | --- | --- | --- |
+| 17. utáni bekezdés, 9. tétel | `spec_17_thm9`: tetszőleges kérdés–válasz sorozatok; **hamis** | `memory_thm9_limit`, `memory_thm9_refutable`: egy kiszámítható kérdező szabály jegyzőkönyvei | „Part (a) of Theorem 1, Theorem 9 and Theorem 14 remain true for hypotheses about the transcript with respondents that have memory” | 1 |
+| 11. lemma, 12. állítás | `IsPiOneFormula`: ∀-kvantorok egy kvantormentes mag előtt | `IsPi1`: ∀ egy korlátos kvantorokat megengedő (Δ₀) mag előtt | „ψ₀, ψ₁, … of the Π₁ sentences” | 2 |
+
+**`spec_17_thm9`.** A kérdések természetes számok, ezért az állítás a 9. tételt végtelen ábécére mondja ki, ahol a 18(e) szerint
+nem igaz. Az ellenpélda a 13. állítás viselkedése, kérdés–válasz párokként felírva: nem kiszámítható, de az egyelemű hipotézist
+kiszámítható módszer biztosan cáfolja. A bizonyítás a `Refuted3.lean` `spec_17_thm9_false` tétele. A cikkben a
+jegyzőkönyvet a q kérdező szabály állítja elő, ezért a cikk mondatát ez nem cáfolja.
+
+**Π₁-mondatok.** A cikk A.1. pontja nem mondja meg, milyen alakú a Π₁-mondat. A két alak ugyanazokat a halmazokat írja le, de
+ez a Matyijaszevics–Robinson–Davis–Putnam-tétel. A specifikáció alakjával a 11. lemma eldönthetetlenségi része és a 12.
+állítás ráépülő cellái is ezt a tételt kívánják meg. A Mathlib v4.37.1 csak a hatványfüggvény diofantikus voltát tartalmazza,
+a befejezés ott teendőként szerepel, és a tárhelyen sincs meg.

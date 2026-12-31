@@ -912,6 +912,41 @@ A `comparator.json` sem felel meg változtatás nélkül: a Palomar az `external
 
 **Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED (1506 tétel, 4909 deklaráció, 63 modul, a nanoda 41 859 deklarációt ellenőrzött; a specifikáció 16 állítása és 25 ellenpróbája rendben).
 
+### Huszonnegyedik kör: a specifikáció második része, első fordítás
+
+**A feladat.** A cikk többi számozott állításához is független specifikáció és híd készüljön. A második részt a szerző közlése szerint a GPT-6 írta, a `blind-spec-input-2.md` alapján, a tárhely ismerete nélkül. A fájlok saját közlése szerint Lean-fordító nem állt rendelkezésére.
+
+**Befagyasztás.** Változtatás nélkül, külön commitban (`33ff034`):
+
+| Fájl | SHA-256 | Állítás | Hiba |
+| --- | --- | --- | --- |
+| `Challenge2.lean` | `e79d143f37523e14ba5bf498b2be51c1b507007d4eeb912b17c554326b08e81d` | 8 | 9 |
+| `Challenge3.lean` | `b13c8afdbe5dd8660a4efed23a806ff7e7d96d300168a84e06b1fee072795555` | 22 | 1 |
+| `Challenge4.lean` | `060e2231ccaf007df50c4c611a7bee0f4461619c0f6dd6be4f7d26c4aaf8f50c` | 15 | 19 |
+| `Challenge4b.lean` | `4ab4307257f79dcfce1efc5571bf70795304255bd62199992de3f8fb18420848` | 11 | 2 |
+| `ambiguities2.md` | `8c5fc04226fdea87073a3ab04e066bb12835b04eb3baf9a29bebee3c462a980c` | | |
+| `blind-spec-input-2.md` | `483d3f28926e1cb4b367b6ebaa8aa96ae6156ba5e412c6088f7c9f731542cb66` | | |
+
+**Fordítás.** Egyik fájl sem fordul le, és egyiknél sem csak `import`, `open`, `noncomputable` vagy típusosztály-példány hiányzik. Ezért egyiket sem javítottuk ki. A fordító teljes üzenetei a `fordito-uzenetek.md` fájlban vannak, értelmezés nélkül. A három későbbi fájl hibás fájlt importál; a saját üzeneteikhez a Lean az importált fájlokból mindent betöltött, amit fel tudott dolgozni. A javítás után újabb hibák is előkerülhetnek, mert a hibás definíciókra épülő helyeket a fordító most nem tudta teljesen ellenőrizni.
+
+**Ürességvizsgálat, előzetesen.** A feldolgozható részeken 0 találat. Ez a hibás definíciókra nem mond semmit, ezért a javított fájlokon meg kell ismételni.
+
+**Névlista.** A kért 81 névből 54 van a fájlokban és 27 a „Not done” listában. Egyik sem hiányzik mindkét helyről, és két fájlban egyik sem szerepel. Két további tétel is van: `spec_18c_limit`, `natSettledYesEvent_measurable`. A „Not done” lista:
+
+- 2. fájl (22): `spec_3`, `spec_3_data`, `spec_4a`, `spec_4b`, `spec_4b_converse`, `spec_4c`, `spec_5`, `spec_6`, `spec_6_events`, `spec_7a`, `spec_7b`, `spec_8`, `spec_13_element`, `spec_13_excludes`, `spec_13_refutable`, `spec_13_format`, `spec_14a`, `spec_14b`, `spec_14_limit`, `spec_14_sigma`, `spec_15_W`, `spec_15_O`
+- 3. fájl (3): `spec_17_thm14`, `spec_18d_O`, `spec_18e`
+- 4. és 4b. fájl (2): `spec_22d`, `spec_22d_halting`
+
+Így a 3–8., a 13. és a 15. ponthoz egyáltalán nincs specifikáció. A `Challenge4b.lean` egy megjegyzése az `ambiguities4.md` fájlra hivatkozik, ilyen nem érkezett. A `Challenge4.lean` és a `Challenge4b.lean` egyetlen fogalmat sem definiál kétszer.
+
+**Hamis állítás.** A `spec_17_thm9` a befagyasztott alakjában hamis, mert a 9. tételt végtelen kérdésábécére mondja ki. A cáfolat: `Refuted3.lean`, `spec_17_thm9_false`. A tárhely tétele és a cikk mondata más: ott a jegyzőkönyvet egy kérdező szabály állítja elő. A Π₁-mondatok eltérő alakjával együtt a `differences.md` 6. szakasza írja le.
+
+**Ami nem készült el.** Hidak, megoldások, Comparator-beállítások, üresség elleni példák és ellenpróbák a második részhez: ezek csak lefordult fájlhoz készülhetnek.
+
+**Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED (1506 tétel, 4909 deklaráció, 63 modul, a nanoda 41 859 deklarációt ellenőrzött; az első rész 16 állítása és 25 ellenpróbája, valamint a `Refuted3.lean` 4 tétele rendben). A második rész négy fájlja ebben nincs benne.
+
+**README.** Az emberi ellenőrzésről szóló mondat a szerző szövegére változott. A CC BY 4.0 alá tartozó szövegek közé a `blind-spec-input-2.md` is bekerült, mert a cikkből való.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

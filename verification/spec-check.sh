@@ -22,7 +22,7 @@ echo "[a] Build of the specification, the bridges, the solution and the tests"
 if lake build Specification > "$TMP/build.log" 2>&1; then ok "lake build Specification"
 else bad "lake build Specification"; grep -A12 '^error' "$TMP/build.log" | head -40; fi
 hits=$(grep -nE '\bsorry\b|\badmit\b|^axiom |native_decide|implemented_by|\bunsafe\b|^opaque|@\[extern|debug\.skipKernelTC|ofReduceBool' \
-  $V/Bridge.lean $V/Solution.lean $V/NonVacuity.lean $V/HypothesesSatisfiable.lean $V/NegativeLemmas.lean)
+  $V/Bridge.lean $V/Solution.lean $V/NonVacuity.lean $V/HypothesesSatisfiable.lean $V/NegativeLemmas.lean $V/Refuted3.lean)
 [ -z "$hits" ] && ok "no sorry/admit/axiom/native_decide in the bridges, the solution and the examples" || bad "$hits"
 # Every theorem of these files, and the refutation in every negative test, has a clean axiom list.
 python3 -I - "$TMP/build.log" <<'PY' && ok "axioms" || bad "axioms"
@@ -33,7 +33,7 @@ for m in re.finditer(r"'([\w.₀-₉]+)' (?:depends on axioms: \[([^\]]*)\]|does
     out[m[1]] = set(re.split(r',\s*', m[2])) if m[2] else set()
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 bad = 0
-for f in ['Bridge', 'Solution', 'NonVacuity', 'HypothesesSatisfiable', 'NegativeLemmas'] + \
+for f in ['Bridge', 'Solution', 'NonVacuity', 'HypothesesSatisfiable', 'NegativeLemmas', 'Refuted3'] + \
         sorted(p[len('verification/'):-len('.lean')] for p in glob.glob('verification/negative/*.lean')):
     text = open(f'verification/{f}.lean', encoding='utf-8').read()
     names = re.findall(r'^#print axioms (\S+)', text, re.M)

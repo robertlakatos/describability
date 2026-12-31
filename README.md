@@ -609,8 +609,8 @@ plain-language description of the specification, and judged all nine statements 
 (`verification/author-check.hu.md`, in Hungarian). The author did not check the Lean code and is not an independent
 reviewer.
 
-All the other reviews and comparisons were done by AI. No human has checked the proofs or the fidelity of
-the Lean statements.
+All the other reviews and comparisons were done by AI. No human has checked the proofs. For nine statements the
+author, too, has compared the Lean statements with the paper, on the basis of a plain-language description.
 
 ---
 
@@ -695,6 +695,10 @@ describability/
 │   ├── spec-check.sh      the check of the independent specification
 │   ├── Challenge.lean, ambiguities.md   independently written specification (contains `sorry` on purpose)
 │   ├── blind-spec-input.md   the text the specification was written from
+│   ├── Challenge2.lean, Challenge3.lean, Challenge4.lean, Challenge4b.lean, ambiguities2.md, blind-spec-input-2.md
+│   │                         part two of the specification, as received; it does not compile yet, nothing is checked
+│   ├── fordito-uzenetek.md   the compiler's messages on part two
+│   ├── Refuted3.lean         one statement of part two is false; the proof
 │   ├── Bridge.lean           the definitions of the specification and of the repository are equivalent
 │   ├── Solution.lean, comparator.json   the specified statements proved; the settings of Comparator
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   examples: no notion is empty, no hypotheses contradict
@@ -722,7 +726,7 @@ The record contains the paper in Hungarian and English, the LaTeX sources, and a
 
 ## Licence
 
-Copyright 2026 Róbert Lakatos. The code is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE)); the text taken from the paper (`verification/blind-spec-input.md`, `verification/author-check.hu.md` and the quoted sentences) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Copyright 2026 Róbert Lakatos. The code is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE)); the text taken from the paper (`verification/blind-spec-input.md`, `verification/blind-spec-input-2.md`, `verification/author-check.hu.md` and the quoted sentences) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## References
 

@@ -32,7 +32,7 @@ root = "GameCoreMain"
 [[lean_lib]]
 name = "Specification"
 srcDir = "verification"
-roots = ["Challenge", "Bridge", "Solution", "NonVacuity", "NegativeLemmas", "HypothesesSatisfiable", "SpecLintCore", "SpecLint"]
-globs = ["Challenge", "Bridge", "Solution", "NonVacuity", "NegativeLemmas", "HypothesesSatisfiable", "SpecLintCore", "SpecLint", "negative.+"]
+roots = ["Challenge", "Bridge", "Solution", "NonVacuity", "NegativeLemmas", "HypothesesSatisfiable", "SpecLintCore", "SpecLint", "Refuted3"]
+globs = ["Challenge", "Bridge", "Solution", "NonVacuity", "NegativeLemmas", "HypothesesSatisfiable", "SpecLintCore", "SpecLint", "Refuted3", "negative.+"]
 # The lines of the specification are not ours to wrap, and its statements not ours to trim.
 leanOptions = { weak.linter.style.longLine = false, weak.linter.unusedDecidableInType = false, weak.linter.unusedFintypeInType = false, weak.linter.unusedVariables = false }
