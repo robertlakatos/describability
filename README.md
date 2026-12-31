@@ -185,10 +185,8 @@ The table of Proposition 12 (Table 4 of the paper), as the Lean theorems state i
 | Theorem 22 | The "machine" direction: K and the hypothesis "computable from x"; after the theorem, the sequence of true sentences: `Lucas.lucas` | `K_limitVerifiable`, `exists_cone`, `K_not_effLimitVerifiable`, `same_kind`, `effTwoSided_K_iff`, `K_not_effAlmostSure`, `almostSure_asymmetry`, `HighOracle.K_effLimitVerifiableRel_iff`, `HighOracle.K_verifiable_from_halting` |
 | Table B1 | The cells not covered by Theorems 19–20 | `wins_not_surelyVerifiable`, `wins_effLimitVerifiable`, `rateSup_not_surely`, `unguessable_not_surely`, `stochastic_not_surely` |
 
-**Hypotheses that the formalization brought to light.** Eight conditions were missing from an earlier,
-unpublished draft of the paper; the comparison with the Lean statements showed that they are needed,
-because without them the sentence is false in a degenerate case. The published version 1.0 states all
-eight.
+**Hypotheses that the formalization brought to light.** The formalization showed that eight conditions are
+needed: without them the sentence is false in a degenerate case. The paper states all eight.
 
 | Statement | Hypothesis | Where the published paper states it | Why it is needed |
 | --- | --- | --- | --- |
@@ -273,8 +271,7 @@ rule is right at least once.
 
 ### Theorems 20 and 21: noisy Bell certification, and the judge who uses randomness (Sections 3.5–3.6)
 
-Two questions that an earlier draft of the paper left open. As above, every row is machine-proved, and
-"no precedent found" does not mean that the statement is new.
+As above, every row is machine-proved, and "no precedent found" does not mean that the statement is new.
 
 **D. The judge who uses randomness** (Theorem 21, B.21; `RandomJudge.lean`, `RandomInteractive.lean`). The judge tosses
 coins; every verdict is an event. "Two-sided p-verification": on H the judge settles on "yes" with
@@ -426,10 +423,9 @@ up to the extent needed.
   - Density lemma from the outer regularity of the measure: a set of positive measure has a
     cylinder in which its relative measure is > 1/2.
   - x(n) is then computable by search.
-- **Theorem 14(b)** (`Hyp1.lean`). An early draft of the paper used Kreisel's basis
-  theorem; the published version uses the same direct Σ¹₁ argument as the formalization
-  (`hyperarithmetic_of_format`), together with the Suslin–Kleene theorem. Since Φ^y = f for every y ∈ H, both the graph of f and its complement are directly Σ¹₁, so f
-  is hyperarithmetic (Δ¹₁).
+- **Theorem 14(b)** (`Hyp1.lean`). A direct Σ¹₁ argument (`hyperarithmetic_of_format`), as in the paper,
+  together with the Suslin–Kleene theorem. Since Φ^y = f for every y ∈ H, both the graph of f and its
+  complement are directly Σ¹₁, so f is hyperarithmetic (Δ¹₁).
 - **Theorem 14(a) and the full characterization** (`Thm14Converse.lean`). The graph of f is Σ¹₁:
   f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A behaviour carries a value for every n together with a
   witness z; H = "every value has a valid witness" is a Π⁰₁ class, nonempty (true values with
@@ -447,11 +443,9 @@ The statements are the same; only some proofs replace a cited theorem by a direc
 
 | The paper's citation | In the formalization |
 | --- | --- |
-| Tarski: truth is not definable, hence χ_TA is not computable (early draft) | reduction to the halting problem; the published version (B.13) does the same (undefinability is also proved separately) |
 | Π⁰₂-completeness of Tot (H2, 4th column) | direct diagonalization with the recursion theorem |
 | Gödel–Rosser (H4) | a direct form of the Rosser argument |
 | de Leeuw–Moore–Shannon–Shapiro / Sacks (4(b)) | Sacks's proof |
-| Kreisel's basis theorem (14(b), early draft) | the published version (B.14) uses the same direct Σ¹₁ argument as the formalization (`hyperarithmetic_of_format`), together with the Suslin–Kleene theorem |
 | Sacks: W and O are Π¹₁-complete (15) | full proof (`pi11_complete_W`, `pi11_complete_O`) |
 
 ---
@@ -535,7 +529,7 @@ the definitional choices with the textbook form (without an oracle). Not formali
 - above every theorem a comment states its counterpart in the paper and the deviation;
 - no statement is weakened silently.
 
-**Machine verification** (`verification/verify.sh`, a single command, about 5 minutes):
+**Machine verification** (`verification/verify.sh`, a single command; about 10 minutes on a 20-core computer):
 
 | Step | Result |
 | --- | --- |
@@ -545,88 +539,51 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Axiom audit on all 4911 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
 | Kernel replay (`leanchecker`), all 63 modules | no errors |
 | Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 869 declarations | no errors |
-| Independent specification (`spec-check.sh`): Comparator with `nanoda` on its 16 statements | accepted |
-| The same: deliberately wrong variants of these statements | all 25 rejected by Comparator, and all 25 proved false |
-| The same: vacuity check of its 41 definitions and 16 statements | no findings |
-| The same for part two (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `5a`, `6`, `6b`): 95 statements | accepted; all 112 wrong variants rejected and proved false |
+| Independent specification (`spec-check.sh`), 111 statements in 11 files: Comparator with the Lean kernel and `nanoda` | accepted |
+| Deliberately wrong variants of these statements | all 137 rejected by Comparator, and all 137 proved false |
+| Vacuity check of the definitions and statements of the specification | no findings |
 
-**Content review.** Machine verification guarantees the correctness of the proofs, not that the
-Lean statement says what the paper says. Three independent reviews compared this against the text
-of the paper. None found a statement weaker than or different from the paper's, a contradictory
-hypothesis, or a trivially true conclusion. The gaps found (five unnumbered statements, outdated
-comments) were filled. In Round 9 the claims of the documentation that had no proof (e.g. "only a
-renaming", "can be contracted to one quantifier", "Π¹₁-complete") were either proved or
-reworded. Sample instances confirm that the definitions are nonempty: for example W ≠ ∅, 2 ∈ O,
-H4 ≠ ∅, and the hypotheses of Theorem 9 can be satisfied together. These reviews predate
-Theorem 14(a) in its present form, Theorems 16–21 and the results about K. The noisy Bell certification,
-the judge who uses randomness and the results about K were reviewed in Round 15 by three separate AI
-sessions: each translated the Lean statements, without comments, back into ordinary mathematics, and only
-then compared them with the documentation. They found no false or vacuous theorem, but two theorems that
-said less than their comments (stronger versions are now in `OracleSupplement.lean`) and several
-missing hypotheses in this README (corrected).
+**Content review.** Machine verification guarantees the correctness of the proofs, not that the Lean statement says
+what the paper says. The published version 1.0 was therefore compared with the Lean statements (Sections B.1–B.22 and
+C.1–C.3), by the AI that wrote the formalization and by a separate AI session that did not know its findings. No
+difference of substance was found in the lettered parts of the numbered statements. The probabilistic version that
+follows Theorem 19 in B.19 lacks a condition: the questions must be drawn from the same distribution in every round.
+Sample instances confirm that the definitions are nonempty: for example W ≠ ∅, 2 ∈ O, H4 ≠ ∅, and the hypotheses of
+Theorem 9 can be satisfied together. The earlier reviews, the imprecise sentences found and the corrections are in
+[`REPORT.md`](REPORT.md) (Rounds 8, 9, 15, 16, 19 and 31, in Hungarian).
 
-In Round 16 all numbered statements were compared with the text of an earlier, unpublished draft of the
-paper. One difference of substance was found: Theorem 3 was proved for another measure of program length
-than the paper's (it is now proved for the usual one as well). Eight conditions were missing from the
-draft (listed under "Hypotheses that the formalization brought to light"), and what had no theorem of its
-own is now in `PaperSupplement.lean` and `ChaitinOptimal.lean`.
+**Independent specification.** GPT-6 wrote a second, separate Lean formulation of the statements, from the text of the
+paper's appendices and without seeing this repository: 16 statements in `Challenge.lean`, and 95 in `Challenge2.lean` …
+`Challenge6b.lean`. The proofs of this repository were then connected to it. The bridge files relate the definitions of
+the specification to those of the repository, the solution files derive all 111 statements, and Lean Comparator accepts
+the result.
 
-In Round 19 the published version 1.0 was compared with the Lean statements: Sections B.1–B.22 and
-C.1–C.3 of the English text, by the AI that wrote the formalization and by a separate AI session that did
-not know its findings; a third AI session compared the Hungarian text with the English one. No
-difference of substance was found in the lettered parts of the numbered statements. The probabilistic
-version added to Theorem 19 in B.19 lacks a condition: the questions must be drawn from the same
-distribution in every round. This and the imprecise sentences found, mostly in remarks and summaries,
-are listed in `REPORT.md` (Round 19, in Hungarian). All 155 theorem names in C.1 and C.3 were checked with the compiler under their full
-names.
+- *Coverage.* The specification covers all 22 numbered statements of the paper. It does not cover every sentence of the
+  accompanying text; for example, no specified statement says that the condition of a common distribution cannot be dropped in
+  the probabilistic version after Theorem 19. The repository proves this too (`Bell.b19_common_law_needed`).
+- *Changes to the files of GPT-6.* Claude Code repaired them so that they compile. Changes that went beyond notation
+  were made with the author's permission. The history, including the versions that were rejected or replaced, is in
+  `REPORT.md` (Rounds 20–30) and in [`verification/differences.md`](verification/differences.md) (both in Hungarian).
+- *Limits.* This certifies that the repository proves what the specification says, not that the specification says
+  the same as the paper. On 30 December 2026 the author compared nine numbered statements of the paper with a
+  plain-language description of `Challenge.lean`, and judged all nine to agree
+  ([`verification/author-check.hu.md`](verification/author-check.hu.md), in Hungarian). The author did not check the Lean
+  code and is not an independent reviewer.
+
+No human has checked the proofs, and there has been no independent expert review.
 
 **Which model did what.**
 
 | Work | Tool and model | Source |
 | --- | --- | --- |
 | text of the paper, task descriptions | Claude, Claude Opus 5.6 | the author |
-| Lean code | Claude Code, automatic model choice: Claude Opus 5.5 on 22 December 2026, Claude Opus 5.6 from 27 to 30 December 2026 | session log |
+| Lean code | Claude Code, automatic model choice: Claude Opus 5.5 on 22 December 2026, Claude Opus 5.6 from 27 to 31 December 2026 | session log |
 | search for prior work | Gemini Deep Research, model Gemini Helium, high thinking level | the author |
-| independent specification, version 2 (`Challenge.lean`, `ambiguities.md`) | GPT-6, without a Lean compiler and without knowledge of this repository | `ambiguities.md` and the author |
-| the two technical additions that make version 2 compile | Claude Code, Claude Opus 5.6 | session log |
+| independent specification (`Challenge*.lean`, `ambiguities*.md`) | GPT-6, without knowledge of this repository; `Challenge.lean` without a Lean compiler | `ambiguities.md`, `ambiguities2.md` and the author |
+| technical repairs that make the specification compile | Claude Code, Claude Opus 5.6 | session log |
 | bridges, solution, negative tests, comparison | Claude Code, Claude Opus 5.6 | session log |
-| back-translation of the specification into English (`review.json`) | a separate session of Claude Opus 5.6 that saw only the Lean text | session log |
-| plain-language description of the specification, for the author's comparison (`author-check.hu.md`) | Claude, Claude Opus 5.6 | `author-check.hu.md` |
-| rejected version 3 of the specification (`history/`) | Gemini 3.1 Pro in Google Colab, with a Lean compiler | the author |
-
-**Independent specification.** GPT-6 wrote a Lean specification of nine statements of the paper (Theorems 2, 9,
-14, 19(a), 19(b), 21(a), 22(a), 22(b) and Corollary 10), in 16 Lean statements, from the text of the paper's
-appendices and without seeing this repository. It had no compiler, so Claude Code added one `open` line and one
-type class instance; no definition and no statement was changed. `Bridge.lean` proves that the definitions of the
-specification are equivalent to those of the repository, `Solution.lean` derives the 16 statements from the
-theorems of the repository, and Lean Comparator accepts the result with the Lean kernel and `nanoda`. In one
-place the two models differ: a GHZ device sees only its own earlier questions in the specification, and all
-earlier questions in the repository; the theorem of the repository is the more general one
-(`verification/differences.md`, in Hungarian). An earlier version of the specification failed because its
-definitions were empty, and the check caught it.
-
-This certifies that the repository proves what the specification says. It does not certify that the
-specification says the same as the paper. On 30 December 2026 the author compared the paper item by item with a
-plain-language description of the specification, and judged all nine statements to agree
-(`verification/author-check.hu.md`, in Hungarian). The author did not check the Lean code and is not an independent
-reviewer.
-
-**Part two.** A second set of files, also by GPT-6, covers the other numbered statements: 81 requested statements
-in eight files, and later files for the gaps. After technical repairs by Claude Code, listed line by line in `REPORT.md`,
-all files in use compile. Three repairs went beyond outdated notation and were made with the author's permission: the answer type
-of one definition is now general, the first version of the part on Theorem 3 is left out, and in `Challenge6.lean` five line
-breaks were corrected. Of the first versions, 73 of the 81 statements were true and not empty. One was false, because it read
-Theorem 21(d) too broadly; three statements replace it (`Challenge5a.lean`). Seven were empty, because they spoke about a universal
-machine or an enumeration that cannot exist as defined there; their new versions, about one fixed register machine, are in
-`Challenge6.lean` and `Challenge6b.lean`. The false and the empty statements have been removed from the specification; the proofs
-that they were false or empty are kept (`Refuted2.lean`, `history/`). All 95 statements now in part two are proved from the
-theorems of the repository and accepted by Comparator. Of the 22 numbered statements of the paper, 21 are fully covered by accepted
-specified statements. The exception is Theorem 19: no specified statement says that the condition of a common distribution
-cannot be dropped in its probabilistic version (the repository proves this: `Bell.b19_common_law_needed`). The author has not
-compared part two with the paper. Details: `verification/differences.md`, section 6 (in Hungarian).
-
-All the other reviews and comparisons were done by AI. No human has checked the proofs. For nine statements the
-author, too, has compared the Lean statements with the paper, on the basis of a plain-language description.
+| back-translation of `Challenge.lean` into English (`review.json`) | a separate session of Claude Opus 5.6 that saw only the Lean text | session log |
+| plain-language description of `Challenge.lean`, for the author's comparison (`author-check.hu.md`) | Claude, Claude Opus 5.6 | `author-check.hu.md` |
 
 ---
 
@@ -641,7 +598,7 @@ cd describability
 lake exe cache get          # precompiled Mathlib (instead of building from source)
 lake build                  # build the project, with the #print axioms outputs
 ./verification/verify.sh   # the full machine verification (7 steps)
-./verification/spec-check.sh   # only the independent specification (step 7, about 5 minutes)
+./verification/spec-check.sh   # only the independent specification (step 7, about 7 minutes)
 ```
 
 Checking a single file on its own: `lake env lean Describability/Hyp1.lean`.
@@ -709,19 +666,11 @@ describability/
 │   ├── AxiomAudit.lean       axiom audit for every declaration
 │   ├── Names.lean            name list for the independent kernel's export
 │   ├── spec-check.sh      the check of the independent specification
-│   ├── Challenge.lean, ambiguities.md   independently written specification (contains `sorry` on purpose)
-│   ├── blind-spec-input.md   the text the specification was written from
-│   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, ambiguities2.md, blind-spec-input-2.md
-│   │                         part two of the specification
-│   ├── Challenge5a.lean      three later statements, taken word for word out of a file that does not compile
-│   ├── Challenge6.lean, Challenge6b.lean   the last statements: Theorem 3, Corollary 15, parts of 18, 21 and 22
-│   ├── extract-check.py      is the extracted text word for word that of the received file, and is `Challenge6.lean` the received one but for the repair?
-│   ├── fordito-uzenetek.md, -2, -3, -4, -5   the compiler's messages on the versions of part two and on the later files
-│   ├── blind-spec-feedback-2.md   the first feedback to the writer of the specification, with the clarified sentences of the paper
-│   ├── blind-spec-feedback-3b.md  the feedback on `Challenge2.lean`, with one more clarified sentence
-│   ├── blind-spec-feedback-4.md   the feedback before the later files, with the final wording of six passages
-│   ├── blind-spec-feedback-5.md   the feedback on `Challenge5.lean`
-│   ├── Refuted2.lean, Refuted3.lean   proofs that earlier statements of part two were false or empty
+│   ├── Challenge.lean, ambiguities.md, blind-spec-input.md   independently written specification, part one, and the text it was written from (contains `sorry` on purpose)
+│   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 5a, 6, 6b, ambiguities2.md, blind-spec-input-2.md   the same, part two
+│   ├── blind-spec-feedback-*.md, fordito-uzenetek*.md   what the writer of the specification was sent: feedback and compiler messages
+│   ├── extract-check.py      compares `Challenge5a.lean` and `Challenge6.lean` with the text received
+│   ├── Refuted2.lean, Refuted3.lean   proofs about replaced versions of part two
 │   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, Bridge6*.lean, PrivateNames.lean   bridges for the definitions of part two
 │   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   for `ChallengeX.lean` (X = 2, 2b, 2c, 3, 3b, 4, 4b, 5a, 6, 6b), the same as below for part one
 │   ├── PaperA8.lean          the definitions of Appendix A.8 of the paper and of the repository are equivalent
@@ -734,7 +683,7 @@ describability/
 │   ├── differences.md        specification, repository and paper compared (in Hungarian)
 │   ├── author-check.hu.md    the author's comparison of the paper with the specification (in Hungarian)
 │   ├── review.json           every specified statement with its definitions and a back-translation
-│   └── history/              retired files: version 3 of the specification, `Challenge5.lean`, false and empty statements; not checked any more
+│   └── history/              retired files; not checked any more
 ├── .github/workflows/        CI: build and full machine verification on every push
 ├── game/game-core.json     the finite data of the game, printed by `lake exe gamecore`
 ├── GameCoreMain.lean         the printing program

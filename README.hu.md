@@ -183,9 +183,8 @@ A 12. állítás táblázata (a cikk 4. táblázata), ahogy a Lean-tételek kimo
 | 22. tétel | A „gép” irány: K és az „x-ből kiszámítható” hipotézis; a tétel után az igaz mondatok sorozata: `Lucas.lucas` | `K_limitVerifiable`, `exists_cone`, `K_not_effLimitVerifiable`, `same_kind`, `effTwoSided_K_iff`, `K_not_effAlmostSure`, `almostSure_asymmetry`, `HighOracle.K_effLimitVerifiableRel_iff`, `HighOracle.K_verifiable_from_halting` |
 | B1. táblázat | A 19–20. tételben nem szereplő cellák | `wins_not_surelyVerifiable`, `wins_effLimitVerifiable`, `rateSup_not_surely`, `unguessable_not_surely`, `stochastic_not_surely` |
 
-**Feltételek, amelyeket a formalizálás mutatott ki.** Nyolc feltétel hiányzott a cikk egy korábbi, meg
-nem jelent kéziratából; a Lean-állításokkal való összevetés mutatta meg, hogy szükség van rájuk, mert
-nélkülük a mondat egy elfajuló esetben hamis. A megjelent 1.0-s változat mind a nyolcat kimondja.
+**Feltételek, amelyeket a formalizálás mutatott ki.** A formalizálás megmutatta, hogy nyolc feltételre szükség
+van: nélkülük a mondat egy elfajuló esetben hamis. A cikk mind a nyolcat kimondja.
 
 | Állítás | Feltétel | Hol áll a megjelent cikkben | Miért kell |
 | --- | --- | --- | --- |
@@ -270,7 +269,7 @@ minden kiszámítható tippelő szabály legalább egyszer eltalálja.
 
 ### 20. és 21. tétel: a zajtűrő Bell-tanúsítás és a véletlent használó bíró (3.5–3.6. pont)
 
-Két kérdés, amelyet a cikk egy korábbi kézirata nyitva hagyott. Itt is minden sor gépileg bizonyított, és a
+Itt is minden sor gépileg bizonyított, és a
 „nem találtunk előzményt” nem jelenti, hogy az állítás új.
 
 **D. A véletlent használó bíró** (21. tétel, B.21.; `RandomJudge.lean`, `RandomInteractive.lean`). A bíró érmét dob;
@@ -419,9 +418,8 @@ szükséges mértékig a projekt építi fel.
   - Sűrűségi lemma a mérték külső regularitásából: pozitív mértékű halmaznak van olyan
     cilindere, amelyben relatív mértéke > 1/2.
   - x(n) ezután kereséssel kiszámítható.
-- **14(b) tétel** (`Hyp1.lean`). A cikk egy korai kézirata Kreisel bázistételét használta; a
-  megjelent változat ugyanazt a közvetlen Σ¹₁-érvet használja, mint a formalizálás
-  (`hyperarithmetic_of_format`), a Suslin–Kleene-tétellel együtt. Mivel Φ^y = f minden y ∈ H-ra, f gráfja és komplementere is közvetlenül Σ¹₁, tehát f
+- **14(b) tétel** (`Hyp1.lean`). Közvetlen Σ¹₁-érv (`hyperarithmetic_of_format`), mint a cikkben, a
+  Suslin–Kleene-tétellel együtt. Mivel Φ^y = f minden y ∈ H-ra, f gráfja és komplementere is közvetlenül Σ¹₁, tehát f
   hiperaritmetikus (Δ¹₁).
 - **14(a) tétel és a teljes jellemzés** (`Thm14Converse.lean`). f gráfja Σ¹₁:
   f(n) = m ⇔ ∃z ∀k B((n, m), z↾k). A viselkedés minden n-re egy értéket és hozzá egy z tanút
@@ -441,11 +439,9 @@ tételt.
 
 | A cikk hivatkozása | A formalizálásban |
 | --- | --- |
-| Tarski: az igazság nem definiálható, ezért χ_TA nem kiszámítható (korai kézirat) | visszavezetés a megállási problémára; a megjelent változat (B.13.) is így érvel (a definiálhatatlanság külön is bizonyítva) |
 | Tot Π⁰₂-teljessége (H2, 4. oszlop) | közvetlen diagonalizáció a rekurziótétellel |
 | Gödel–Rosser (H4) | a Rosser-érv közvetlen alakja |
 | de Leeuw–Moore–Shannon–Shapiro / Sacks (4(b)) | Sacks bizonyítása |
-| Kreisel bázistétele (14(b), korai kézirat) | a megjelent változat (B.14.) ugyanazt a közvetlen Σ¹₁-érvet használja, mint a formalizálás (`hyperarithmetic_of_format`), a Suslin–Kleene-tétellel együtt |
 | Sacks: W és O Π¹₁-teljes (15) | teljes bizonyítás (`pi11_complete_W`, `pi11_complete_O`) |
 
 ---
@@ -528,7 +524,7 @@ formalizálva:
 - minden tétel fölött komment mondja meg a cikkbeli megfelelőt és az eltérést;
 - egyetlen állítás sincs szó nélkül gyengítve.
 
-**Gépi ellenőrzés** (`verification/verify.sh`, egy paranccsal, kb. 5 perc):
+**Gépi ellenőrzés** (`verification/verify.sh`, egy paranccsal; 20 magos gépen kb. 10 perc):
 
 | Lépés | Eredmény |
 | --- | --- |
@@ -538,86 +534,48 @@ formalizálva:
 | Axióma-audit a lefordított környezet mind a 4911 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
 | Kernel-újrajátszás (`leanchecker`), mind a 63 modul | hibátlan |
 | Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 41 869 deklaráció | hibátlan |
-| Független specifikáció (`spec-check.sh`): Comparator és `nanoda` a 16 állításán | elfogadva |
-| Ugyanott: az állítások szándékosan elrontott változatai | a Comparator mind a 25-öt elutasítja, és mind a 25 bizonyítottan hamis |
-| Ugyanott: a 41 definíció és a 16 állítás ürességvizsgálata | nincs lelet |
-| Ugyanez a második részre (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `5a`, `6`, `6b`): 95 állítás | elfogadva; mind a 112 elrontott változat elutasítva és cáfolva |
+| Független specifikáció (`spec-check.sh`), 111 állítás 11 fájlban: Comparator, a Lean kernele és a `nanoda` | elfogadva |
+| Ezeknek az állításoknak a szándékosan elrontott változatai | a Comparator mind a 137-et elutasítja, és mind a 137 bizonyítottan hamis |
+| A specifikáció definícióinak és állításainak ürességvizsgálata | nincs lelet |
 
-**Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
-Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
-Egyik sem talált a cikkénél gyengébb vagy eltérő állítást, ellentmondásos feltételt vagy
-triviálisan igaz következtetést. A talált hiányokat (öt számozatlan kijelentés, elavult
-kommentek) pótoltuk. A kilencedik körben a dokumentáció bizonyítás nélküli állításait (pl.
-„csak átnevezés”, „egy kvantorra vonható össze”, „Π¹₁-teljes”) vagy bizonyítottuk, vagy
-átfogalmaztuk. A definíciók nemürességét mintapéldák igazolják: például W ≠ ∅, 2 ∈ O,
-H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők. Ezek az átnézések a mai
-alakjában kimondott 14(a) tétel, a 16–21. tétel és a K-ról szóló eredmények előtt készültek. A zajtűrő
-Bell-tanúsítást, a véletlent használó bírót és a K-ról szóló eredményeket a tizenötödik körben három
-külön MI-munkamenet nézte át: mindegyik a kommentek nélküli Lean-állításokat fordította vissza
-hétköznapi matematikára, és csak utána vetette össze a dokumentációval. Hamis vagy üresen teljesülő
-tételt nem találtak, de két tétel kevesebbet mondott a kommentjénél (az erősebb alak most az
-`OracleSupplement.lean`-ben van), és ebben a README-ben több feltétel hiányzott (javítva).
+**Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a Lean-állítás azt mondja,
+amit a cikk. Ezért a megjelent 1.0-s változatot (B.1–B.22. és C.1–C.3. pont) a Lean-állításokkal is összevetettük: a
+formalizálást készítő MI, és egy külön MI-munkamenet, amely az előbbi megállapításait nem ismerte. A számozott állítások
+betűzött részeiben nem találtunk érdemi eltérést. A 19. tétel után álló valószínűségi változatból (B.19.) hiányzik egy
+feltétel: a kérdéseket minden fordulóban ugyanabból az eloszlásból kell sorsolni. A definíciók nemürességét mintapéldák
+igazolják: például W ≠ ∅, 2 ∈ O, H4 ≠ ∅, és a 9. tétel feltételei együtt teljesíthetők. A korábbi átnézések, a talált
+pontatlan mondatok és a javítások a [`REPORT.md`](REPORT.md)-ben vannak (8., 9., 15., 16., 19. és 31. kör).
 
-A tizenhatodik körben minden számozott állítást a cikk egy korábbi, meg nem jelent kéziratának szövegével
-vetettünk össze. Egy érdemi eltérést találtunk: a 3. tétel más programhosszra volt bizonyítva, mint a
-cikké (most már a szokásosra is bizonyítva van). A kéziratból nyolc feltétel hiányzott (fent, a
-„Feltételek, amelyeket a formalizálás mutatott ki” alatt), és aminek nem volt saját tétele, az most a
-`PaperSupplement.lean`-ben és a `ChaitinOptimal.lean`-ben van.
+**Független specifikáció.** A GPT-6 a cikk függelékeinek szövegéből, a tárhely ismerete nélkül egy második, külön
+Lean-megfogalmazást írt az állításokról: 16 állítást a `Challenge.lean`-ben, 95-öt a `Challenge2.lean` … `Challenge6b.lean`
+fájlokban. Ehhez kötöttük hozzá a tárhely bizonyításait. A hídfájlok a specifikáció definícióit kapcsolják a tárhelyéihez, a
+megoldásfájlok mind a 111 állítást levezetik, és a Lean Comparator elfogadja az eredményt.
 
-A tizenkilencedik körben a megjelent 1.0-s változatot vetettük össze a Lean-állításokkal: az angol szöveg
-B.1–B.22. és C.1–C.3. pontját a formalizálást készítő MI, valamint egy külön MI-munkamenet, amely az
-előbbi megállapításait nem ismerte; egy harmadik MI-munkamenet a magyar szöveget vetette össze az angollal.
-A számozott állítások betűzött részeiben nem találtunk érdemi eltérést. A 19. tételhez a B.19. pontban
-fűzött valószínűségi változatból hiányzik egy feltétel: a kérdéseket minden fordulóban ugyanabból az
-eloszlásból kell sorsolni. Ez és a talált pontatlan mondatok, nagyobbrészt megjegyzésekben és
-összefoglalókban, a `REPORT.md`-ben vannak felsorolva (tizenkilencedik kör). A C.1. és a C.3. pont mind a 155
-tételnevét fordítóval, a teljes nevén ellenőriztük.
+- *Lefedettség.* A specifikáció a cikk mind a 22 számozott állítását lefedi. A kísérő szöveg nem minden mondatát: egyik
+  specifikált állítás sem mondja ki például azt, hogy a 19. tétel után álló valószínűségi változatban a közös eloszlás
+  feltétele nem hagyható el. A tárhely ezt is bizonyítja (`Bell.b19_common_law_needed`).
+- *A GPT-6 fájljainak módosítása.* A Claude Code kijavította őket, hogy leforduljanak. Ami több volt jelölésnél, az a
+  szerző engedélyével történt. A történet, az elvetett és a lecserélt változatokkal együtt, a `REPORT.md`-ben (20–30. kör) és a
+  [`verification/differences.md`](verification/differences.md)-ben van.
+- *Korlátok.* Ez azt tanúsítja, hogy a tárhely bizonyítja, amit a specifikáció mond, azt nem, hogy a specifikáció ugyanazt
+  mondja, mint a cikk. A szerző 2026. december 30-án a cikk kilenc számozott állítását vetette össze a `Challenge.lean`
+  köznyelvi leírásával, és mind a kilencet egyezőnek ítélte
+  ([`verification/author-check.hu.md`](verification/author-check.hu.md)). A Lean-kódot nem ellenőrizte, és nem független értékelő.
+
+A bizonyításokat ember nem ellenőrizte, és független szakértői bírálat sem történt.
 
 **Melyik modell mit csinált.**
 
 | Munka | Eszköz és modell | Forrás |
 | --- | --- | --- |
 | a cikk szövege, a feladatleírások | Claude, Claude Opus 5.6 | a szerző közlése |
-| a Lean-kód | Claude Code, automatikus modellválasztással: 2026. december 22-én Claude Opus 5.5, december 27. és 30. között Claude Opus 5.6 | a munkamenet naplója |
+| a Lean-kód | Claude Code, automatikus modellválasztással: 2026. december 22-én Claude Opus 5.5, december 27. és 31. között Claude Opus 5.6 | a munkamenet naplója |
 | az előzmények keresése | Gemini Deep Research, Gemini Helium modell, magas gondolkodási szint | a szerző közlése |
-| a független specifikáció 2. változata (`Challenge.lean`, `ambiguities.md`) | GPT-6, Lean-fordító és a tárhely ismerete nélkül | `ambiguities.md` és a szerző közlése |
-| a két technikai kiegészítés, amellyel a 2. változat lefordul | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
+| a független specifikáció (`Challenge*.lean`, `ambiguities*.md`) | GPT-6, a tárhely ismerete nélkül; a `Challenge.lean` Lean-fordító nélkül | `ambiguities.md`, `ambiguities2.md` és a szerző közlése |
+| a technikai javítások, amelyekkel a specifikáció lefordul | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
 | hidak, megoldás, ellenpróbák, összevetés | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
-| a specifikáció visszafordítása angolra (`review.json`) | a Claude Opus 5.6 külön munkamenete, amely csak a Lean-szöveget látta | a munkamenet naplója |
-| a specifikáció köznyelvi leírása a szerző összevetéséhez (`author-check.hu.md`) | Claude, Claude Opus 5.6 | `author-check.hu.md` |
-| a specifikáció elvetett 3. változata (`history/`) | Gemini 3.1 Pro, Google Colabban, Lean-fordítóval | a szerző közlése |
-
-**Független specifikáció.** A GPT-6 a cikk függelékeinek szövegéből, a tárhely ismerete nélkül Lean-specifikációt
-írt a cikk kilenc állításáról (2., 9., 14., 19(a), 19(b), 21(a), 22(a), 22(b) tétel és 10. következmény), 16
-Lean-állításban. Fordítója nem volt, ezért a Claude Code egy `open` sort és egy típusosztály-példányt adott hozzá;
-egyetlen definíció és állítás sem változott. A `Bridge.lean` bizonyítja, hogy a specifikáció és a tárhely definíciói
-egyenértékűek, a `Solution.lean` a tárhely tételeiből levezeti a 16 állítást, és a Lean Comparator a Lean kerneljével
-és a `nanoda`-val is elfogadja az eredményt. Egy helyen a két modell eltér: a GHZ-eszköz a specifikációban csak a saját
-korábbi kérdéseit látja, a tárhelyen az összes korábbi kérdést; a tárhely tétele az általánosabb
-(`verification/differences.md`). A specifikáció egy korábbi változata azért bukott meg, mert üresek voltak a
-definíciói, és ezt az ellenőrzés kiszűrte.
-
-Ez azt tanúsítja, hogy a tárhely bizonyítja, amit a specifikáció mond. Azt nem tanúsítja, hogy a specifikáció ugyanazt
-mondja, mint a cikk. A szerző 2026. december 30-án tételenként összevetette a cikket a specifikáció köznyelvi
-leírásával, és mind a kilenc állítást egyezőnek ítélte (`verification/author-check.hu.md`). A Lean-kódot nem
-ellenőrizte, és nem független értékelő.
-
-**A második rész.** A többi számozott állításról szintén a GPT-6 írt fájlokat: 81 kért állítás, nyolc fájlban, majd későbbi
-fájlok a hiányokhoz. A Claude Code technikai javításai után minden használt fájl lefordul; a javításokat a `REPORT.md` soronként
-felsorolja. Három javítás több volt elavult jelölésnél, ezekre a szerző engedélyt adott: egy definíció válaszhalmaza általános lett,
-a 3. tételről szóló rész első változata kimaradt, és a `Challenge6.lean`-ben öt sortörés kijavult. Az első változatokból 73 állítás
-volt igaz és nem üres a 81-ből. Egy hamis volt, mert a 21(d) tételt túl tágan olvasta; helyette három állítás áll
-(`Challenge5a.lean`). Hét üres volt, mert olyan univerzális gépről vagy felsorolásról szólt, amilyen az ottani definícióval nem
-létezhet; az új változatuk egy rögzített regisztergépről szól, és a `Challenge6.lean`, illetve a `Challenge6b.lean` fájlban van. A
-hamis és az üres állítások kikerültek a specifikációból; annak a bizonyítása, hogy hamisak vagy üresek voltak, megmaradt
-(`Refuted2.lean`, `history/`). A második rész mostani 95 állítása mind bizonyítva van a tárhely tételeiből, és a Comparator
-elfogadja őket. A cikk 22 számozott állításából 21-et teljesen fednek elfogadott specifikált állítások. A kivétel a 19. tétel:
-egyik specifikált állítás sem mondja ki, hogy a valószínűségi változatban a közös eloszlás feltétele nem hagyható el (a tárhely
-ezt bizonyítja: `Bell.b19_common_law_needed`). A második részt a szerző nem vetette össze a cikkel. Részletek:
-`verification/differences.md`, 6. pont.
-
-A többi átnézést és összevetést mind MI végezte. A bizonyításokat ember nem ellenőrizte. A
-Lean-állítások és a cikk egyezését kilenc állításnál a szerző is összevetette, köznyelvi leírás alapján.
+| a `Challenge.lean` visszafordítása angolra (`review.json`) | a Claude Opus 5.6 külön munkamenete, amely csak a Lean-szöveget látta | a munkamenet naplója |
+| a `Challenge.lean` köznyelvi leírása a szerző összevetéséhez (`author-check.hu.md`) | Claude, Claude Opus 5.6 | `author-check.hu.md` |
 
 ---
 
@@ -632,7 +590,7 @@ cd describability
 lake exe cache get          # a Mathlib előfordított változata (forrásból fordítás helyett)
 lake build                  # a projekt fordítása, a #print axioms kimenetekkel
 ./verification/verify.sh   # a teljes gépi ellenőrzés (7 lépés)
-./verification/spec-check.sh   # csak a független specifikáció (a 7. lépés, kb. 5 perc)
+./verification/spec-check.sh   # csak a független specifikáció (a 7. lépés, kb. 7 perc)
 ```
 
 Egy fájl önálló ellenőrzése: `lake env lean Describability/Hyp1.lean`.
@@ -700,19 +658,11 @@ describability/
 │   ├── AxiomAudit.lean       axióma-audit minden deklarációra
 │   ├── Names.lean            névlista a független kernel exportjához
 │   ├── spec-check.sh      a független specifikáció ellenőrzése
-│   ├── Challenge.lean, ambiguities.md   függetlenül írt specifikáció (szándékosan tartalmaz `sorry`-t)
-│   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
-│   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, ambiguities2.md, blind-spec-input-2.md
-│   │                         a specifikáció második része
-│   ├── Challenge5a.lean      három későbbi állítás, szó szerint kiemelve egy le nem forduló fájlból
-│   ├── Challenge6.lean, Challenge6b.lean   az utolsó állítások: a 3. tétel, a 15. következmény, a 18., a 21. és a 22. egyes részei
-│   ├── extract-check.py      szó szerint egyezik-e a kiemelt szöveg a beérkezett fájllal, és a javítástól eltekintve a `Challenge6.lean` a beérkezettel
-│   ├── fordito-uzenetek.md, -2, -3, -4, -5   a fordító üzenetei a második rész változatairól és a későbbi fájlokról
-│   ├── blind-spec-feedback-2.md   az első visszajelzés a specifikáció írójának, a cikk pontosított mondataival
-│   ├── blind-spec-feedback-3b.md  visszajelzés a `Challenge2.lean`-ről, még egy pontosított mondattal
-│   ├── blind-spec-feedback-4.md   a későbbi fájlok előtti visszajelzés, hat szövegrész végleges alakjával
-│   ├── blind-spec-feedback-5.md   visszajelzés a `Challenge5.lean`-ről
-│   ├── Refuted2.lean, Refuted3.lean   bizonyítások: a második rész korábbi állításai közül melyik volt hamis vagy üres
+│   ├── Challenge.lean, ambiguities.md, blind-spec-input.md   a függetlenül írt specifikáció első része, és a szöveg, amelyből készült (szándékosan tartalmaz `sorry`-t)
+│   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 5a, 6, 6b, ambiguities2.md, blind-spec-input-2.md   ugyanez, a második rész
+│   ├── blind-spec-feedback-*.md, fordito-uzenetek*.md   amit a specifikáció írója kapott: visszajelzések és fordítói üzenetek
+│   ├── extract-check.py      a `Challenge5a.lean`-t és a `Challenge6.lean`-t a beérkezett szöveggel veti össze
+│   ├── Refuted2.lean, Refuted3.lean   bizonyítások a második rész lecserélt változatairól
 │   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, Bridge6*.lean, PrivateNames.lean   hidak a második rész definícióihoz
 │   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   ugyanaz a `ChallengeX.lean`-hez (X = 2, 2b, 2c, 3, 3b, 4, 4b, 5a, 6, 6b), mint lent az első részhez
 │   ├── PaperA8.lean          a cikk A.8. pontjának definíciói és a tárhelyéi egyenértékűek
@@ -725,7 +675,7 @@ describability/
 │   ├── differences.md        a specifikáció, a tárhely és a cikk összevetése
 │   ├── author-check.hu.md    a szerző összevetése a cikk és a specifikáció között
 │   ├── review.json           minden specifikált állítás a definícióival és visszafordítással (angolul)
-│   └── history/              kivezetett fájlok: a specifikáció 3. változata, a `Challenge5.lean`, hamis és üres állítások; már nem ellenőrizzük
+│   └── history/              kivezetett fájlok; már nem ellenőrizzük
 ├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
 ├── game/game-core.json     a játék véges adatai, a `lake exe gamecore` kimenete
 ├── GameCoreMain.lean         a kiíró program

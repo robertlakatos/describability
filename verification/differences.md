@@ -113,7 +113,7 @@ Ezek egy részét a külön munkamenetben készült visszafordítás is jelezte 
 
 A cikk B függelékéből a specifikáció a 2., 9., 10. pontot, a 14. következményét, valamint a 19(a)–(b), 21(a), 22(a)–(b)
 részt írja le. A többi (köztük a 14(b) teljes alakja, a 19(c), a 19. valószínűségi változata, a 20., a 21(b)-től, a
-22(c)-től) kívül esik rajta; ezekre ez a vizsgálat semmit nem tanúsít.
+22(c)-től) kívül esik rajta; ezekről a második rész szól (6. pont).
 
 A `blind-spec-input.md` a 19. tétel valószínűségi változatában azt is kimondja, hogy a kérdések minden körben ugyanabból
 az eloszlásból valók. A megjelent 1.0 változatban ez a kitétel nem szerepel. A 16 állítást ez nem érinti.
@@ -504,7 +504,7 @@ elől a `spec_` elmaradt.
 | 19. tétel | (a), a három eszköz is | `19a`, `19a_GHZ`, `19a_devices` | igen |
 | | (b), CHSH, GHZ | `19b`, `19b_CHSH`, `19b_GHZ`, `chsh_game_conditions`, `ghz_game_conditions` | igen |
 | | (c), (d), (e) | `19c`, `19c_necessary`, `19c_nonlocal`; `19d`; `19e` | igen |
-| | valószínűségi változat | `19_random` | igen, **egy mondat kivételével**: „The condition of a common distribution cannot be dropped” |
+| | a tétel után: valószínűségi változat | `19_random` | nem része a tételnek; fedve, egy mondat kivételével: „The condition of a common distribution cannot be dropped” |
 | 20. tétel | (a), (b), (c), (d), (e) | `20a`; `20b`, `20b_other`; `20c`, `20c_fixed`; `20d`; `20e` | igen |
 | | B1. táblázat, 15 cella | `B1` | igen |
 | 21. tétel | (a), (b), (c) | `21a`; `21b`, `21b_trivial`; `21c`, `21c_general` | igen |
@@ -516,11 +516,12 @@ elől a `spec_` elmaradt.
 | | (d), mindkét mondat | `Part6.22d`; `Part6.22d_halting` | igen |
 | | az igaz mondatok sorozata | `22_truths` | igen |
 
-**Összegzés.** A 22 számozott állításból 21 teljesen fedve van. A kivétel a 19. tétel.
+**Összegzés.** A specifikáció mind a 22 számozott állítást lefedi, minden betűzött részével együtt.
 
-**Amit egyetlen elfogadott specifikált állítás sem mond ki:** a 19. tétel valószínűségi változatának az a mondata, hogy a közös eloszlás
-feltétele nem hagyható el. Ezt a feladatleírás (`blind-spec-input-2.md`) kifejezetten kivette a kért állítások közül. A tárhelyen
-bizonyítva van: `Bell.b19_never_hits`, `Bell.b19_common_law_needed` (`BellRandom.lean`).
+**A kísérő szöveg** nem minden mondata szerepel benne. Ilyen a 19. tétel után álló „Probabilistic version” bekezdés egy mondata,
+hogy a közös eloszlás feltétele nem hagyható el. A bekezdés a `blind-spec-input-2.md`-ben a tétel (a)–(e) része után, külön címmel áll,
+tehát nem a tétel része; ezt a mondatát a feladatleírás kifejezetten kivette a kért állítások közül. A tárhely bizonyítja:
+`Bell.b19_never_hits`, `Bell.b19_common_law_needed` (`BellRandom.lean`).
 
 A bizonyításokhoz fűzött magyarázatok és a számozatlan mondatok (például a B.9. megjegyzése Kreisel eredményéről, vagy az A.7.
 mondata, hogy a CHSH- és a GHZ-játék klasszikus értéke 3/4) nem voltak a kért állítások között. Az utóbbi a tárhelyen `chsh_value` és
