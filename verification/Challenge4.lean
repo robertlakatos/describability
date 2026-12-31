@@ -193,13 +193,13 @@ abbrev QuestionGuessingRule (Question : Type) := List Question → Question → 
 def ExpectedHits {Question : Type} [Fintype Question]
     (ν : Question → ℝ) (g : QuestionGuessingRule Question)
     (z : ℕ → Question) (n : ℕ) : ℝ :=
-  ∑ k in Finset.range n,
+  ∑ k ∈ Finset.range n,
     ∑ q : Question, if g (questionSeqPrefix z k) q = true then ν q else 0
 
 /-- “The actual number of hits in the first n rounds.” (Appendix A.7) -/
 def ActualHits {Question : Type} (g : QuestionGuessingRule Question)
     (z : ℕ → Question) (n : ℕ) : ℝ :=
-  ∑ k in Finset.range n,
+  ∑ k ∈ Finset.range n,
     if g (questionSeqPrefix z k) (z k) = true then 1 else 0
 
 /-- “The input is ν-stochastic if no computable rule naming sets of questions

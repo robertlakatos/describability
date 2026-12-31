@@ -36,7 +36,7 @@ def SingleCoinTossJudge : RandomizedMethod where
   verdict := fun _ r => r 0
   verdict_event := by
     intro s b
-    exact (measurable_pi_apply 0) (measurableSet_singleton b)
+    exact measurableSet_eq_fun (measurable_pi_apply 0) measurable_const
 
 /-- “¬K can be verified with reliability p exactly if p≤1/2.” (Theorem 21(b), §B.21) -/
 theorem spec_21b (μ : Measure Behaviour) (hfair : IsFairCoinMeasure μ)

@@ -19,79 +19,6 @@ structure BinaryPrinter where
 def PrintsSequence (P : BinaryPrinter) (p : BinaryProgram) (x : Behaviour) : Prop :=
   ∀ n, P.output p n = some (x n)
 
-/-- “The fixed universal machine imitates every other machine with a constant
-additive overhead in program length.” (Appendix A.8) -/
-structure UniversalBinaryPrinter extends BinaryPrinter where
-  translates : ∀ P : BinaryPrinter, ∃ compiler : BinaryProgram → BinaryProgram,
-    Computable compiler ∧ ∃ c : ℕ, ∀ p,
-      (compiler p).length ≤ p.length + c ∧
-      ∀ n, output (compiler p) n = P.output p n
-
-/-- “KC(x) > m means that no program of at most m bits prints x.” (Theorem 3, §B.3) -/
-def KCExceeds (U : UniversalBinaryPrinter) (x : Behaviour) (m : ℕ) : Prop :=
-  ∀ p : BinaryProgram, p.length ≤ m → ¬ PrintsSequence U.toBinaryPrinter p x
-
-/-- “A finite observed string is produced by a program if the program prints
-its bits at all positions in the string.” (Theorem 3, §B.3) -/
-def PrintsFiniteString (P : BinaryPrinter) (p : BinaryProgram) (s : List Bool) : Prop :=
-  ∀ i, i < s.length → P.output p i = some (s.get ⟨i, by omega⟩)
-
-/-- “A finite string requires more than m bits if no program of length at most m
-prints it.” (Theorem 3, §B.3) -/
-def FiniteKCExceeds (U : UniversalBinaryPrinter) (s : List Bool) (m : ℕ) : Prop :=
-  ∀ p : BinaryProgram, p.length ≤ m → ¬ PrintsFiniteString U.toBinaryPrinter p s
-
-/-- “The formal system contains elementary arithmetic and enumerates its theorems
-of the form KC(x)>m.” (Appendices A.1 and A.8; Theorem 3, §B.3)
-The unspecified elementary base is interpreted as the basic non-induction axioms
-of the arithmetic language. -/
-inductive ComplexityClaim where
-  | sequence : Behaviour → ℕ → ComplexityClaim
-  | observed : List Bool → ℕ → ComplexityClaim
-  deriving Encodable, DecidableEq, Repr
-
-/-- “A formal system is sound and its theorems of the relevant complexity form are
-enumerable by a machine.” (Appendix A.8; Theorem 3, §B.3) -/
-structure ComplexityFormalSystem (U : UniversalBinaryPrinter) where
-  arithmeticTheory : Set ArithFormula
-  containsElementaryArithmetic : ElementaryArithmeticAxioms ⊆ arithmeticTheory
-  arithmeticTheoremAt : ℕ → Option ArithFormula
-  arithmeticTheoremAt_computable : Computable arithmeticTheoremAt
-  arithmeticTheory_enumerated : ∀ φ, φ ∈ arithmeticTheory ↔
-    ∃ n, arithmeticTheoremAt n = some φ
-  sound_arithmetic : ∀ n φ, arithmeticTheoremAt n = some φ → TrueInNat φ
-  theoremAt : ℕ → Option ComplexityClaim
-  theoremAt_computable : Computable theoremAt
-  sound_sequence : ∀ n x m, theoremAt n = some (.sequence x m) → KCExceeds U x m
-  sound_observed : ∀ n s m, theoremAt n = some (.observed s m) →
-    FiniteKCExceeds U s m
-
-/-- “F proves the statement KC(x)>m.” (Theorem 3, §B.3) -/
-def ProvesKC (U : UniversalBinaryPrinter) (F : ComplexityFormalSystem U)
-    (x : Behaviour) (m : ℕ) : Prop :=
-  ∃ n, F.theoremAt n = some (.sequence x m)
-
-/-- “F proves that the observed finite data require more than m bits.”
-(Theorem 3, §B.3) -/
-def ProvesObservedKC (U : UniversalBinaryPrinter) (F : ComplexityFormalSystem U)
-    (s : List Bool) (m : ℕ) : Prop :=
-  ∃ n, F.theoremAt n = some (.observed s m)
-
-/-- “For every formal system F there is c_F such that F proves KC(x)>c_F for
-no specific sequence x.” (Theorem 3, §B.3) -/
-theorem spec_3 (U : UniversalBinaryPrinter) (F : ComplexityFormalSystem U) :
-    ∃ c_F : ℕ, ∀ x : Behaviour, ¬ ProvesKC U F x c_F := by
-  sorry
-
-/-- “In particular, F proves of no observed data ω↾n that producing them requires
-a program longer than c_F bits.” (Theorem 3, §B.3) -/
-theorem spec_3_data (U : UniversalBinaryPrinter) (F : ComplexityFormalSystem U) :
-    ∃ c_F : ℕ,
-      (∀ x : Behaviour, ¬ ProvesKC U F x c_F) ∧
-      (∀ ω : Behaviour, ∀ n : ℕ,
-        ¬ ProvesObservedKC U F (boolPrefix ω n) c_F) := by
-  sorry
-
 /-- “A machine using randomness is a Turing functional reading an infinite fair
 coin sequence.” (Appendix A.8) -/
 structure RandomBinaryMachine where
@@ -212,7 +139,7 @@ def binaryStringsOfLength (n : ℕ) : Finset (List Bool) :=
 
 /-- “The total variation distance of the first n observations.” (Theorem 6, §B.6) -/
 noncomputable def totalVariationPrefix (μ ν : ConsistentBinaryLaw) (n : ℕ) : ℝ :=
-  (1 / 2 : ℝ) * ∑ s in binaryStringsOfLength n,
+  (1 / 2 : ℝ) * ∑ s ∈ binaryStringsOfLength n,
     |μ.cylinder s - ν.cylinder s|
 
 /-- “An event about n observations is a set of binary strings of length n.”
@@ -222,7 +149,7 @@ def IsPrefixEvent (n : ℕ) (A : Finset (List Bool)) : Prop :=
 
 /-- “The probability of an event about n observations.” (Theorem 6, §B.6) -/
 def PrefixEventProbability (μ : ConsistentBinaryLaw) (A : Finset (List Bool)) : ℝ :=
-  ∑ s in A, μ.cylinder s
+  ∑ s ∈ A, μ.cylinder s
 
 /-- “For any law μ and n≥1 and ε>0 there is a computable law μ′ whose first-n
 distributions have total variation distance at most ε.” (Theorem 6, §B.6) -/

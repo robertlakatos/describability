@@ -2,6 +2,7 @@ import Challenge2b
 
 open MeasureTheory
 open scoped ENNReal
+open Classical
 
 /-! Tarski witnesses, the certifiability limit, and well-ordering/notation systems.
     These are the additional items requested in feedback round 1. -/
@@ -11,7 +12,7 @@ def TarskiEntry (y : NatBehaviour) (n : ℕ) : Bool × ℕ :=
   (Encodable.decode (y n)).getD (false, 0)
 
 /-- “The answer tₙ is the truth value of σₙ.” (Appendix B.13) -/
-def TarskiTruthBit (E : ArithmeticEnumeration) (n : ℕ) : Bool :=
+noncomputable def TarskiTruthBit (E : ArithmeticEnumeration) (n : ℕ) : Bool :=
   decide (TrueInNat (E.sentence n))
 
 /-- “For a true existential sentence the witness is the smallest natural number
@@ -72,7 +73,7 @@ theorem spec_13_refutable (E : ArithmeticEnumeration) :
 
 /-- “The characteristic function χ_TA of true arithmetic has a witness format
 that is effectively refutable with certainty.” (Proposition 13, §B.13) -/
-def TrueArithmeticCharacteristic (E : ArithmeticEnumeration) : ℕ → ℕ :=
+noncomputable def TrueArithmeticCharacteristic (E : ArithmeticEnumeration) : ℕ → ℕ :=
   fun n => if TrueInNat (E.sentence n) then 1 else 0
 
 /-- “χ_TA has a witness format whose hypothesis is H5.” (Proposition 13, §B.13) -/

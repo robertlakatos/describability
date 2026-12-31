@@ -270,14 +270,14 @@ def memoryConversationPrefix (z : MemoryConversation) (n : ℕ) :
 
 /-- “The questioning judge verifies a memory respondent with certainty.”
 (Appendices A.3, A.6 and B.17) -/
-def MemoryQuestioningVerifiesWithCertainty (J : QuestioningJudge Bool)
-    (H : Set (MemoryRespondent Bool)) : Prop :=
+def MemoryQuestioningVerifiesWithCertainty {A : Type} (J : QuestioningJudge A)
+    (H : Set (MemoryRespondent A)) : Prop :=
   ∀ σ, σ ∈ H ↔ ∃ n, J.verdict (memoryTranscript J.question σ n) = true
 
 /-- “The questioning judge verifies a memory respondent in the limit.”
 (Appendices A.3, A.6 and B.17) -/
-def MemoryQuestioningVerifiesInLimit (J : QuestioningJudge Bool)
-    (H : Set (MemoryRespondent Bool)) : Prop :=
+def MemoryQuestioningVerifiesInLimit {A : Type} (J : QuestioningJudge A)
+    (H : Set (MemoryRespondent A)) : Prop :=
   ∀ σ, σ ∈ H ↔ ∃ N, ∀ n, N ≤ n →
     J.verdict (memoryTranscript J.question σ n) = true
 

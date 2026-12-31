@@ -2,6 +2,7 @@ import Challenge3
 
 open MeasureTheory
 open scoped ENNReal
+open Classical
 
 /-! Remaining memory-witness and oracle statements from the feedback list. -/
 
