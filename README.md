@@ -548,9 +548,9 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Independent specification (`spec-check.sh`): Comparator with `nanoda` on its 16 statements | accepted |
 | The same: deliberately wrong variants of these statements | all 25 rejected by Comparator, and all 25 proved false |
 | The same: vacuity check of its 41 definitions and 16 statements | no findings |
-| The same for part two (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`): 77 statements | accepted; all 94 wrong variants rejected and proved false |
-| Statements of part two without a solution | 1 false (`spec_21d`), 5 empty; both proved. Two more (`spec_3`, `spec_3_data`) were left out, because they are empty and a definition they use does not compile |
-| The later file `Challenge5.lean` with 13 statements for the gaps | does not compile, so Comparator was not run. On copies of its definitions: 5 true, 6 false, 2 empty, each proved (`Refuted5.lean`) |
+| The same for part two (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `5a`, `6a`): 83 statements | accepted; all 100 wrong variants rejected and proved false |
+| Statements of part two without a solution | 5, all empty (proved): Corollary 15 for W and O, 18(d) for O, both sentences of 22(d). Two more (`spec_3`, `spec_3_data`) were left out, because they are empty and a definition they use does not compile |
+| The new versions of these seven, in `Challenge6.lean` and `Challenge6b.lean` | proved on copies of the definitions (`Solution6.lean`, `Solution6b.lean`), 12 wrong variants rejected and proved false. `Challenge6.lean` does not compile as received, so Comparator was not run on the two files, and the statements are not counted as accepted |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -614,15 +614,18 @@ plain-language description of the specification, and judged all nine statements 
 reviewer.
 
 **Part two.** A second set of files, also by GPT-6, covers the other numbered statements: 81 requested statements
-in eight files. After technical repairs by Claude Code, listed line by line in `REPORT.md`, all eight files compile. Two
-repairs went beyond notation and were made with the author's permission: the answer type of one definition is now
-general, and the part on Theorem 3 is left out. 73 of the 81 statements are proved and accepted by Comparator. One is
-false, because it reads Theorem 21(d) too broadly, and seven are empty: they speak about a universal machine or an
-enumeration that cannot exist as defined there. So part two says nothing about Theorem 3, Corollary 15, the
-part of Proposition 18(d) on Kleene's O, and Theorem 22(d); these are proved in the repository, but not checked against an
-independent specification. A later file, `Challenge5.lean`, was meant to fill these gaps, but it does not compile, and most
-of its statements are false or empty (proved in `Refuted5.lean`). Of the 22 numbered statements of the paper, 16 are
-fully covered by accepted specified statements, four in part (Proposition 18 and Theorems 19, 21, 22), and two not at all
+in eight files, and later files for the gaps. After technical repairs by Claude Code, listed line by line in `REPORT.md`,
+the eight files compile. Two repairs went beyond notation and were made with the author's permission: the answer type of one
+definition is now general, and the part on Theorem 3 is left out. 73 of the 81 statements are proved and accepted by
+Comparator. One was false, because it read Theorem 21(d) too broadly; it has been replaced by three accepted statements
+(`Challenge5a.lean`). The other seven are empty: they speak about a universal machine or an enumeration that cannot exist as
+defined there. New versions of these seven are in `Challenge6.lean` and `Challenge6b.lean`. Their statements are true, and
+are proved here (`Solution6.lean`, `Solution6b.lean`) on copies of the definitions, but `Challenge6.lean` does not compile as
+received: in one definition five terms are broken over lines in a way that Lean does not read, and one notation is outdated.
+Until the file is corrected, Comparator cannot check these seven, and they do not count as accepted. They concern Theorem 3,
+Corollary 15, the part of Proposition 18(d) on Kleene's O, and Theorem 22(d). Three more statements of `Challenge6b.lean`, on
+18(c) and 21(e), do not need the faulty file; they are accepted (`Challenge6a.lean`). Of the 22 numbered statements of
+the paper, 18 are fully covered by accepted specified statements, two in part (Theorems 19 and 22), and two not at all
 (Theorem 3, Corollary 15). The author has not compared part two with the paper. Details:
 `verification/differences.md`, section 6 (in Hungarian).
 
@@ -714,15 +717,17 @@ describability/
 │   ├── blind-spec-input.md   the text the specification was written from
 │   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
 │   │                         part two of the specification
-│   ├── Challenge5.lean       a later file for the missing statements; does not compile, not built
-│   ├── fordito-uzenetek.md, -2, -3, -4   the compiler's messages on the versions of part two and on `Challenge5.lean`
+│   ├── Challenge5a.lean, Challenge6a.lean   six later statements, taken word for word out of files that do not compile
+│   ├── Challenge6.lean, Challenge6b.lean    the newest versions of the missing statements; `Challenge6.lean` does not compile, so neither is built
+│   ├── Bridge6*.lean, Solution6.lean, Solution6b.lean, NonVacuity6*.lean, negative6*/   the proofs of their statements, on copies of the definitions
+│   ├── extract-check.py      are the extracted and the copied texts word for word those of the received files?
+│   ├── fordito-uzenetek.md, -2, -3, -4, -5   the compiler's messages on the versions of part two and on the later files
 │   ├── blind-spec-feedback-2.md   the first feedback to the writer of the specification, with the clarified sentences of the paper
 │   ├── blind-spec-feedback-3b.md  the feedback on `Challenge2.lean`, with one more clarified sentence
-│   ├── blind-spec-feedback-4.md   the feedback before `Challenge5.lean`, with the final wording of six passages
-│   ├── Refuted2.lean, Refuted3.lean, Refuted4b.lean, Empty4c.lean   the false and the empty statements of part two; the proofs
-│   ├── Refuted5.lean         which statements of `Challenge5.lean` are true, false or empty; the proofs
+│   ├── blind-spec-feedback-4.md   the feedback before the later files, with the final wording of six passages
+│   ├── Refuted2.lean, Refuted3.lean, Empty4c.lean   the false and the empty statements of part two; the proofs
 │   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, PrivateNames.lean   bridges for the definitions of part two
-│   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   for `ChallengeX.lean` (X = 2, 2b, 2c, 3, 3b, 4, 4b), the same as below for part one
+│   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   for `ChallengeX.lean` (X = 2, 2b, 2c, 3, 3b, 4, 4b, 5a, 6a), the same as below for part one
 │   ├── PaperA8.lean          the definitions of Appendix A.8 of the paper and of the repository are equivalent
 │   ├── PaperB.lean           sentences of Theorems 21 and 22 that the library has only in parts or not at all
 │   ├── Bridge.lean           the definitions of the specification and of the repository are equivalent
@@ -733,7 +738,7 @@ describability/
 │   ├── differences.md        specification, repository and paper compared (in Hungarian)
 │   ├── author-check.hu.md    the author's comparison of the paper with the specification (in Hungarian)
 │   ├── review.json           every specified statement with its definitions and a back-translation
-│   └── history/              the rejected version 3 of the specification; not checked any more
+│   └── history/              retired files: version 3 of the specification, `Challenge5.lean`, a false statement; not checked any more
 ├── .github/workflows/        CI: build and full machine verification on every push
 ├── game/game-core.json     the finite data of the game, printed by `lake exe gamecore`
 ├── GameCoreMain.lean         the printing program

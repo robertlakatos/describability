@@ -1090,6 +1090,43 @@ A kilenc `nonempty_…` állításból hét igaz, a `nonempty_UniversalBinaryPri
 
 **Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED. A `Describability` könyvtár nem változott (1506 tétel, 4909 deklaráció, 63 modul, a `nanoda` 41 859 deklarációt fogadott el). A két új fájl 53 tétele csak a három szokásos axiómát használja. A `spec-check.sh` mostantól azt is ellenőrzi, hogy a `Challenge5.lean` mind a 22 tételével foglalkozik a `Refuted5.lean`. A bizonyításokat és az összevetést a Claude Code készítette.
 
+### Huszonkilencedik kör: három állítás a `Challenge5.lean`-ből, a `Challenge6.lean` és a `Challenge6b.lean`
+
+**A feladat.** (A) A `Challenge5.lean` három igaz állításának kiemelése és elfogadtatása. (B) Két tétel áthelyezése a könyvtárba a 19. tétel mellé. (C) A GPT-6 két új fájljának vizsgálata, a hátralévő tíz állítással. (D) A felváltott régi állítások kivezetése.
+
+**Ami hiányzott.** A `visszajelzes-5.md` nem érkezett meg, ezért a `verification/blind-spec-feedback-5.md` nem készült el. A többi munkát ez nem akadályozta.
+
+**Befagyasztás** (`9faade0`), változtatás nélkül:
+
+| Fájl | SHA-256 |
+| --- | --- |
+| `Challenge6.lean` | `7abc7f7837eb7532e0f76d705e9a4d9251fae02c47a6d291312f895e232e0a63` |
+| `Challenge6b.lean` | `ca19d1595ebe09e43405ed788244c7c7d4f446abb41bde622b8a150392ac78d6` |
+| `ambiguities2.md` | `c08f6e7f9abf90ee04bcb5075b1cd69f2e26e73fbcb1ad7a9bb899a8884af011` |
+
+**A. rész** (`ca9691d`). A `spec_21d_thm9`, a `spec_21d_cor10` és a `spec_21d_thm14` szó szerint a `Challenge5a.lean`-be került. Megoldás, példák, három ellenpróba; a Comparator a `nanoda` kernellel elfogadja. Az `extract-check.py` ellenőrzi, hogy a szöveg a befagyasztott fájléval egyezik.
+
+**B. rész** (`4bdae3e`). A `b19_never_hits` és a `b19_common_law_needed` a `BellRandom.lean` végére került (`Bell` névtér). A könyvtárban így 1508 tétel van.
+
+**C. rész** (`1c2f102`).
+
+- *A nevek.* Mind a tíz név pontosan egyszer szerepel. Közös fogalmat a két fájl nem definiál kétszer.
+- *Fordítás.* A `Challenge6.lean` nem fordul le, a `Challenge6b.lean` pedig importálja. Az üzenetek a `fordito-uzenetek-5.md`-ben vannak. Az ok: öt `{state with …}` kifejezés rossz sortörése, és a megszűnt `List.get?`. A második javítható volna az engedélyezett körben, az első nem szerepel benne, és egymagában a második nem elég.
+- *Technikai javítás: egy sem.* A beérkezett fájlok változatlanok. `Primcodable`, `Encodable` vagy `Decidable` példány megadására és átnevezésre nem volt szükség.
+- *Ami a hibás fájltól független.* A `spec_18c_refutable`, a `spec_18c_limit` és a `spec_21e_computable` szó szerint a `Challenge6a.lean`-be került, a `ComputableRandomizedQuestioningJudge` definícióval. Megoldás, példák, három ellenpróba; a Comparator elfogadja.
+- *A másik hét állítás.* Mind igaz, és a definíciók másolatán bizonyítva van (`Solution6.lean`, `Solution6b.lean`), 12 ellenpróbával és példákkal. Az `extract-check.py` ellenőrzi, hogy a másolat a fenti két ponttól eltekintve szó szerinti. Egy tárhelyen kívüli munkapéldányon, ahol csak ez a két pont változott, a Comparator a `nanoda` kernellel mindkét fájl megoldását elfogadta (7 és 8 állítás), és az ürességvizsgálat sem talált semmit. Elfogadottnak ettől még nem számítanak.
+- *Hamis vagy üres állítás nincs a tíz között.*
+- *A bizonyítások.* A specifikáció egy konkrét regisztergépet rögzít, ezért be kellett bizonyítani, hogy ez a gép univerzális: minden primitív rekurzív függvényre van programja, az értelmezője kiszámítható, és a programszámozása a Mathlibével mindkét irányban fordítható. A Kleene O-k közti fordítás a rekurziós tételt használja. Részletek: `differences.md` 6.9. pont.
+- *Egy technikai részlet.* A `RegisterInstruction` automatikus `Encodable` példánya privát segéddefiníciókat használ, és ezek neve tartalmazza a modul nevét. A Comparator név szerint hasonlít össze, ezért a `Bridge6.lean` ezt az egy típust a `Challenge6` modulnév alatt vezeti be. A bizonyítások helyességét ez nem érinti.
+
+**D. rész** (`1395bfc`). A hamis `spec_21d` és a csak általa használt `HasRandomizedNatRefutableWitnessFormat` kikerült a `Challenge4b.lean`-ből: helyette a `Challenge5a.lean` és a megmaradt `spec_21d_fails` áll. A `Refuted4b.lean`, a `Challenge5.lean` és a `Refuted5.lean` a `history` mappába került. A `spec_15_W`, a `spec_15_O` (`2c`), a `spec_18d_O` (`3b`), a `spec_22d` és a `spec_22d_halting` (`4c`) régi, üres változata a helyén maradt, mert az új változatukat a Comparator még nem fogadhatta el.
+
+**A 22 számozott állítás.** 18-at teljesen fednek elfogadott specifikált állítások (eddig 16-ot), kettőt részben (19., 22.), kettőt egyáltalán nem (3., 15.). A táblázat a `differences.md` 6.8. pontjában van.
+
+**Végső számok.** Első rész: 16 elfogadott állítás, 25 ellenpróba. Második rész: 83 elfogadott állítás (73 a kért 81-ből, négy segédállítás és a hat kiemelt), 100 ellenpróba. Várakozó: a `Challenge6.lean` és a `Challenge6b.lean` további 12 tétele (a hét kért állítás és öt segédállítás), 12 ellenpróbával.
+
+**Ellenőrzés.** A `verification/verify.sh` könyvtári része: ALL CHECKS PASSED (1508 tétel, 4911 deklaráció, 63 modul, a `nanoda` 41 869 deklarációt fogadott el). A `spec-check.sh`: SPECIFICATION CHECKS PASSED. A kettő két másolaton, egyszerre futott, a C. és a D. rész állapotán is. A `verify.sh` a modulokat mostantól több szálon játssza újra; az ellenőrzött modulok ugyanazok. A bizonyításokat és az összevetést a Claude Code készítette.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

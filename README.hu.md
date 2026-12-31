@@ -541,9 +541,9 @@ formalizálva:
 | Független specifikáció (`spec-check.sh`): Comparator és `nanoda` a 16 állításán | elfogadva |
 | Ugyanott: az állítások szándékosan elrontott változatai | a Comparator mind a 25-öt elutasítja, és mind a 25 bizonyítottan hamis |
 | Ugyanott: a 41 definíció és a 16 állítás ürességvizsgálata | nincs lelet |
-| Ugyanez a második részre (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`): 77 állítás | elfogadva; mind a 94 elrontott változat elutasítva és cáfolva |
-| A második rész megoldás nélküli állításai | 1 hamis (`spec_21d`), 5 üres; mindkettő bizonyítva. További kettő (`spec_3`, `spec_3_data`) kimaradt, mert üres, és egy definíció, amelyet használnak, le sem fordul |
-| A hiányokat pótló későbbi fájl, a `Challenge5.lean`, 13 állítással | nem fordul le, ezért a Comparator nem futott rajta. A definíciói másolatán 5 igaz, 6 hamis, 2 üres; mind bizonyítva (`Refuted5.lean`) |
+| Ugyanez a második részre (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `5a`, `6a`): 83 állítás | elfogadva; mind a 100 elrontott változat elutasítva és cáfolva |
+| A második rész megoldás nélküli állításai | 5, mind üres (bizonyítva): a 15. következmény W-re és O-ra, a 18(d) O-ra, a 22(d) két mondata. További kettő (`spec_3`, `spec_3_data`) kimaradt, mert üres, és egy definíció, amelyet használnak, le sem fordul |
+| Ennek a hétnek az új változata a `Challenge6.lean` és a `Challenge6b.lean` fájlban | a definíciók másolatán bizonyítva (`Solution6.lean`, `Solution6b.lean`), 12 elrontott változat elutasítva és cáfolva. A `Challenge6.lean` a beérkezett alakjában nem fordul le, ezért a két fájlon a Comparator nem futott, és az állítások nem számítanak elfogadottnak |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -604,16 +604,19 @@ mondja, mint a cikk. A szerző 2026. december 30-án tételenként összevetette
 leírásával, és mind a kilenc állítást egyezőnek ítélte (`verification/author-check.hu.md`). A Lean-kódot nem
 ellenőrizte, és nem független értékelő.
 
-**A második rész.** A többi számozott állításról szintén a GPT-6 írt fájlokat: 81 kért állítás, nyolc fájlban. A Claude Code
-technikai javításai után mind a nyolc lefordul; a javításokat a `REPORT.md` soronként felsorolja. Két javítás több volt
-jelölésnél, ezekre a szerző engedélyt adott: egy definíció válaszhalmaza általános lett, és a 3. tételről szóló rész kimaradt. A
-81 állításból 73 bizonyítva van, és a Comparator elfogadja. Egy hamis, mert a 21(d) tételt túl tágan olvassa, hét
-pedig üres: olyan univerzális gépről vagy felsorolásról szól, amilyen az ottani definícióval nem létezhet. A második rész ezért
-semmit nem mond a 3. tételről, a 15. következményről, a 18(d) állítás Kleene O-ra vonatkozó részéről és a 22(d) tételről. Ezek a
-tárhelyen bizonyítva vannak, de független specifikációval nincsenek összevetve. Egy későbbi fájl, a `Challenge5.lean`, ezeket
-pótolná, de nem fordul le, és az állításai többsége hamis vagy üres (bizonyítva: `Refuted5.lean`). A cikk 22 számozott
-állításából 16-ot teljesen fednek elfogadott specifikált állítások, négyet részben (18. állítás, 19., 21. és 22. tétel), kettőt
-egyáltalán nem (3. tétel, 15. következmény). A második részt a szerző nem vetette össze a cikkel. Részletek: `verification/differences.md`, 6. pont.
+**A második rész.** A többi számozott állításról szintén a GPT-6 írt fájlokat: 81 kért állítás, nyolc fájlban, majd későbbi
+fájlok a hiányokhoz. A Claude Code technikai javításai után a nyolc fájl lefordul; a javításokat a `REPORT.md` soronként
+felsorolja. Két javítás több volt jelölésnél, ezekre a szerző engedélyt adott: egy definíció válaszhalmaza általános lett, és a
+3. tételről szóló rész kimaradt. A 81 állításból 73 bizonyítva van, és a Comparator elfogadja. Egy hamis volt, mert a 21(d)
+tételt túl tágan olvasta; helyette három elfogadott állítás áll (`Challenge5a.lean`). A másik hét üres: olyan univerzális gépről
+vagy felsorolásról szól, amilyen az ottani definícióval nem létezhet. Ennek a hétnek az új változata a `Challenge6.lean` és a
+`Challenge6b.lean` fájlban van. Az állításaik igazak, és a definícióik másolatán bizonyítva is vannak (`Solution6.lean`,
+`Solution6b.lean`), de a `Challenge6.lean` a beérkezett alakjában nem fordul le: egy definícióban öt kifejezés rosszul van sorokra
+törve, és egy jelölés elavult. Amíg a fájl nincs kijavítva, a Comparator nem ellenőrizheti ezt a hét állítást, ezért nem számítanak
+elfogadottnak. A 3. tételről, a 15. következményről, a 18(d) állítás Kleene O-ra vonatkozó részéről és a 22(d) tételről szólnak. A
+`Challenge6b.lean` további három állítása, a 18(c)-ről és a 21(e)-ről, nem használja a hibás fájlt; ezeket a Comparator elfogadja
+(`Challenge6a.lean`). A cikk 22 számozott állításából 18-at teljesen fednek elfogadott specifikált állítások, kettőt részben (19. és
+22. tétel), kettőt egyáltalán nem (3. tétel, 15. következmény). A második részt a szerző nem vetette össze a cikkel. Részletek: `verification/differences.md`, 6. pont.
 
 A többi átnézést és összevetést mind MI végezte. A bizonyításokat ember nem ellenőrizte. A
 Lean-állítások és a cikk egyezését kilenc állításnál a szerző is összevetette, köznyelvi leírás alapján.
@@ -703,15 +706,17 @@ describability/
 │   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
 │   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
 │   │                         a specifikáció második része
-│   ├── Challenge5.lean       későbbi fájl a hiányzó állításokhoz; nem fordul le, nem fordítjuk
-│   ├── fordito-uzenetek.md, -2, -3, -4   a fordító üzenetei a második rész változatairól és a `Challenge5.lean`-ről
+│   ├── Challenge5a.lean, Challenge6a.lean   hat későbbi állítás, szó szerint kiemelve le nem forduló fájlokból
+│   ├── Challenge6.lean, Challenge6b.lean    a hiányzó állítások legújabb változata; a `Challenge6.lean` nem fordul le, ezért egyiket sem fordítjuk
+│   ├── Bridge6*.lean, Solution6.lean, Solution6b.lean, NonVacuity6*.lean, negative6*/   az állításaik bizonyítása a definíciók másolatán
+│   ├── extract-check.py      szó szerint egyeznek-e a kiemelt és a másolt szövegek a beérkezett fájlokkal
+│   ├── fordito-uzenetek.md, -2, -3, -4, -5   a fordító üzenetei a második rész változatairól és a későbbi fájlokról
 │   ├── blind-spec-feedback-2.md   az első visszajelzés a specifikáció írójának, a cikk pontosított mondataival
 │   ├── blind-spec-feedback-3b.md  visszajelzés a `Challenge2.lean`-ről, még egy pontosított mondattal
-│   ├── blind-spec-feedback-4.md   a `Challenge5.lean` előtti visszajelzés, hat szövegrész végleges alakjával
-│   ├── Refuted2.lean, Refuted3.lean, Refuted4b.lean, Empty4c.lean   a második rész hamis és üres állításai; a bizonyítások
-│   ├── Refuted5.lean         a `Challenge5.lean` állításai közül melyik igaz, hamis vagy üres; a bizonyítások
+│   ├── blind-spec-feedback-4.md   a későbbi fájlok előtti visszajelzés, hat szövegrész végleges alakjával
+│   ├── Refuted2.lean, Refuted3.lean, Empty4c.lean   a második rész hamis és üres állításai; a bizonyítások
 │   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, PrivateNames.lean   hidak a második rész definícióihoz
-│   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   ugyanaz a `ChallengeX.lean`-hez (X = 2, 2b, 2c, 3, 3b, 4, 4b), mint lent az első részhez
+│   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   ugyanaz a `ChallengeX.lean`-hez (X = 2, 2b, 2c, 3, 3b, 4, 4b, 5a, 6a), mint lent az első részhez
 │   ├── PaperA8.lean          a cikk A.8. pontjának definíciói és a tárhelyéi egyenértékűek
 │   ├── PaperB.lean           a 21. és a 22. tétel azon mondatai, amelyek a könyvtárban csak részben vagy sehogy sincsenek meg
 │   ├── Bridge.lean           a specifikáció és a tárhely definíciói egyenértékűek
@@ -722,7 +727,7 @@ describability/
 │   ├── differences.md        a specifikáció, a tárhely és a cikk összevetése
 │   ├── author-check.hu.md    a szerző összevetése a cikk és a specifikáció között
 │   ├── review.json           minden specifikált állítás a definícióival és visszafordítással (angolul)
-│   └── history/              a specifikáció elvetett 3. változata; már nem ellenőrizzük
+│   └── history/              kivezetett fájlok: a specifikáció 3. változata, a `Challenge5.lean`, egy hamis állítás; már nem ellenőrizzük
 ├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
 ├── game/game-core.json     a játék véges adatai, a `lake exe gamecore` kimenete
 ├── GameCoreMain.lean         a kiíró program
