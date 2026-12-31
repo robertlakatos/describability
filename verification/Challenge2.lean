@@ -128,8 +128,6 @@ def ArithFormula.subst (φ : ArithFormula) (x : ℕ) (r : ArithTerm) : ArithForm
   | .and ψ χ => .and (ψ.subst x r) (χ.subst x r)
   | .exists y ψ =>
       if y = x then .exists y ψ else .exists y (ψ.subst x r)
-termination_by sizeOf φ
-decreasing_by all_goals simp_wf
 
 /-- “The numeral denoting a natural number.” (Appendix B.13) -/
 def arithNumeral : ℕ → ArithTerm
