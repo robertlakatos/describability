@@ -123,7 +123,8 @@ az eloszlásból valók. A megjelent 1.0 változatban ez a kitétel nem szerepel
 A második rész nyolc fájl (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `4c`). A `Challenge2.lean` a harmadik változat, a
 többi hét a második; a szerző 2026. december 31-i közlése szerint ezek a végleges fájlok. Technikai javítások után mind a nyolc
 lefordul. A kért 81 állításból 73 bizonyítva van, és a Comparator elfogadja; 1 hamis, 7 üres. Az állításonkénti eredmény a 6.5.
-pontban van. A 6.1. és a 6.2. pont a javítás előtti második változatról szól.
+pontban van. A 6.1. és a 6.2. pont a javítás előtti második változatról szól. A hiányzó állításokat pótló `Challenge5.lean` nem
+fordul le; erről a 6.6. pont szól. Azt, hogy a cikk melyik mondatát fedi specifikált állítás, a 6.8. pont mutatja.
 
 ### 6.1. Eltérések
 
@@ -219,8 +220,8 @@ element, and a computable judge verifies it in the limit or refutes it with cert
 different answer sequences from the elements of H (Theorem 9).” Ez az alak igaz, és a tárhely bizonyítja (`memory_thm9_limit`,
 `memory_thm9_refutable`, `after_thm17`); a specifikáció `spec_17_thm9` állítása ugyanezt mondja.
 
-**Ami nincs összevetve.** A B.3., a B.18(c) és a B.21(d) pontosított mondata a `visszajelzes-3-kor.md` fájlban lenne. A szerző
-döntése szerint ezt most kihagyjuk.
+A szerző az A.8. pontban is döntött: „the relation can hold only between elements of the field”. Ez pontosan a tárhely W-je
+(`mem_W_iff`), a fenti kétértelműség megszűnt. A többi pontosított mondat összevetése a 6.7. pontban van.
 
 ### 6.4. A `Challenge2.lean` harmadik változata
 
@@ -372,3 +373,145 @@ tárhelyhez, vagy a bizonyítás közvetlenül a definíciókból indul.
 | `spec_22_truths` | `4b` | igen | igen | igen | igen | – |
 | `spec_22d` | `4c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Empty4c.isEmpty_oracleProgramEnumeration` |
 | `spec_22d_halting` | `4c` | igen | nincs értelme | nem: **üres** | nem adtuk be | `Empty4c.isEmpty_oracleProgramEnumeration` |
+
+### 6.6. A `Challenge5.lean`
+
+A fájl a hiányzó 13 állítást pótolná, és kilenc `nonempty_…` állítást is tartalmaz. **Nem fordul le**: a fordító 11 hibát ad
+(`fordito-uzenetek-4.md`), ezek három okra vezethetők vissza.
+
+1. A `KleeneNotationSystem` egyik mezőjének a neve `notation`, ez a Lean kulcsszava.
+2. A `BinaryPrinter` típusnak nincs `Primcodable` példánya, pedig a `UniversalBinaryPrinter` használja.
+3. Az `OracleJump` definíciójához hiányzik az eldönthetőség.
+
+A 25. feladat B. pontja csak a harmadik javítását engedi (`open Classical`, `noncomputable`). Az első egy mezőnév, a második egy
+típus kódolásának megadása. Mindkettő a specifikáció írójára tartozik, ezért a fájlt nem módosítottuk. Híd, megoldás,
+Comparator-beállítás és ellenpróba emiatt nem készült: ezek csak lefordult fájlhoz készülhetnek.
+
+Azt viszont, hogy az állítások igazak-e, a definíciók másolatán bebizonyítottuk (`Refuted5.lean`). A másolat szó szerinti, a három
+fenti ponttól eltekintve. A `UniversalBinaryPrinter` eredménye minden lehetséges kódolásra szól. A „Hozzánk kötve” oszlop azt
+mutatja, hogy a bizonyítás a tárhely tételéből vagy fogalmaiból indul-e.
+
+| Állítás | Lefordul | Hozzánk kötve | Eredmény a másolaton | Comparator | Tétel (`Frozen5`) |
+| --- | --- | --- | --- | --- | --- |
+| `spec_3` | nem | nem | **üres** | nem futott | `nonempty_UniversalBinaryPrinter_false`, `spec_3_empty` |
+| `spec_3_data` | nem | nem | **üres** | nem futott | ugyanaz |
+| `spec_15_W` | nem | igen | **hamis** | nem futott | `spec_15_W_false` |
+| `spec_15_O` | nem | igen | **hamis** | nem futott | `spec_15_O_false` |
+| `spec_18c_refutable` | nem | igen | **hamis** | nem futott | `spec_18c_refutable_false` |
+| `spec_18c_limit` | nem | igen | **hamis** | nem futott | `spec_18c_limit_false` |
+| `spec_18d_O` | nem | nem | igaz, de O-ról semmit nem mond | nem futott | `spec_18d_O_true`, `spec_18d_all` |
+| `spec_21d_thm9` | nem | igen | igaz | nem futott | `spec_21d_thm9_true` |
+| `spec_21d_cor10` | nem | igen | igaz | nem futott | `spec_21d_cor10_true` |
+| `spec_21d_thm14` | nem | igen | igaz | nem futott | `spec_21d_thm14_true` |
+| `spec_21e_computable` | nem | igen | **hamis** | nem futott | `spec_21e_computable_false` |
+| `spec_22d` | nem | igen | **hamis** | nem futott | `spec_22d_false` |
+| `spec_22d_halting` | nem | nem | igaz, minden felsorolásra | nem futott | `spec_22d_halting_true` |
+
+A `spec_21d_…` három állítása csak olyan definíciót használ, amely a korábbi, lefordult fájlokban van.
+
+**Az okok.**
+
+- *3. tétel.* Az univerzális gép kimenete most is teljes kiszámítható függvény. Ilyen gép átlós érv miatt nem tud minden kiszámítható
+  sorozatot kiírni (`not_all_printed`).
+- *15. következmény, 22(d).* A két felsorolás már nem üres, mert az univerzalitás feltétele kimaradt. Így viszont az a felsorolás is
+  megengedett, amelyben egy program sem áll meg. Ezzel W üres, a jelölésrendszerek közös része felsorolható, és minden orákulum
+  magas fokú.
+- *15. következmény, két további eltérés.* A `WellOrderingIndex` nem kéri, hogy bármely két elem összehasonlítható legyen
+  (`wellOrderingIndex_not_linear`). A `KleeneNotationSystem` határérték-záradékából hiányzik, hogy φₑ(n) <_O 3·5^e.
+- *18(c).* A feltétel azt kéri, hogy ω pontosan akkor legyen χ, ha minden n-re van jóváhagyott véges része. A biztos cáfolathoz az
+  kellene, hogy minden más ω-t egy véges része kizárjon. Ellenpélda: χ a megállási probléma, x = 0.
+- *21(e).* A `ComputableQuestioningJudge` nem kéri, hogy az eljárás kitartson a válasza mellett. Ezért minden kérdező bíró
+  „kiszámítható” (`every_judge_computable`).
+
+**A `nonempty_…` állítások.** A `nonempty_UniversalBinaryPrinter` hamis, a `nonempty_ComplexityFormalSystem` üres. A többi hét igaz:
+`IsFairCoinMeasure`, `PartialComputableIndexing`, `KleeneNotationSystem`, `ComputableRandomizedMethod`, `ComputableQuestioningJudge`,
+`RandomizedQuestioningJudge`, `OracleProgramEnumeration`.
+
+A régi üres és hamis állítások (`spec_15_W`, `spec_15_O`, `spec_18d_O`, `spec_21d`, `spec_22d`, `spec_22d_halting`) a helyükön maradtak:
+törlésük feltétele az volt, hogy a `Challenge5.lean` minden állítása kész legyen.
+
+### 6.7. A végleges mondatok és a tárhely
+
+A mondatok a `blind-spec-feedback-4.md` fájlból valók. **Egyik sem állít többet, mint amit a tárhely bizonyít.** Néhány mondat eddig
+csak részletekben volt meg; ezeket a `PaperB.lean` mondja ki, a tárhely tételeiből.
+
+| Mondat | Tétel | Megjegyzés |
+| --- | --- | --- |
+| A.8., bonyolultság | `Chaitin.Optimal`, `optimal_univ`, `FormalSystemOf` | van ilyen gép |
+| A.8., a rendezés mezője | `W`, `PaperA8.mem_W_iff` | a végleges mondat a tárhely olvasata |
+| A.8., Kleene O | `PaperA8.isNotationSystem_O`, `O_least`, `ltO_trans` | – |
+| A.8., ugrás | `PaperA8.jump_equiv`, `jump_zero_equiv` | sok-egy értelemben egyenértékű |
+| B.3., első mondat | `Chaitin.thm3_optimal` | a tárhely erősebb: minden m ≥ c_F-re |
+| B.3., a megfigyelt adatok | `Chaitin.thm3_optimal_data` | – |
+| B.15., W | `pi11_complete_W`, `not_sigma11_W`, `chiW_not_hyperarithmetic`, `cor15` | – |
+| B.15., O | `pi11_complete_O`, `not_sigma11_O`, `chiO_not_hyperarithmetic`, `cor15_O` | – |
+| B.18(c), {χ} biztosan cáfolható | `Oracle.singleton_refutable_iff` | külön ekvivalencia |
+| B.18(c), {χ} határértékben igazolható | `Oracle.singleton_limit_iff` | külön ekvivalencia |
+| B.18(c), a 9. tétel x-re | `Oracle.thm9_rel_refutable`, `thm9_rel_limit` | – |
+| B.18(d), első mondat | `Oracle.thm14_rel_iff`; `Bridge3.rel_format_refutable_iff`, `rel_format_limit_iff` | Φ az x-ből vagy x nélkül is kiszámítható lehet |
+| B.18(d), minden f; O | `Oracle.every_function_certifiable`, `oracle_goes_beyond_chiO` | – |
+| B.21(d), 1–3. mondat | `random_thm9`, `random_cor10`, `random_thm14_iff`; p ≤ 1 nélkül: `PaperB.b21d_first`, `b21d_second`, `b21d_third` | a tárhely p ≤ 1-et feltesz; nem üres H-nál ez következik |
+| B.21(d), 1 valószínűség | `thm9_fails_almostSure` | – |
+| B.21(e), ugyanazok a pénzfeldobás-sorozatok | `exists_passive`; kiszámítható bíróra `PaperB.b21e_computable` | – |
+| B.21(e), „all this” | (a), (b): `intGap_iff`, `intEffGap_iff`, `int_random_notK`; (c): `intEffAlmostSure_iff`, `PaperB.b21e_c`; (d): `int_random_thm9`, `PaperB.b21e_cor10`, `b21e_thm14` | (c) és (d) egy része eddig nem volt kimondva |
+| B.22(d), első mondat | `HighOracle.K_effLimitVerifiableRel_iff`; az A.8. ugrásával `PaperB.b22d_first` | a kettős ugrásra eddig nem volt kimondva |
+| B.22(d), a megállási probléma | `HighOracle.K_verifiable_from_halting`, `PaperB.b22d_second` | – |
+
+### 6.8. A cikk 22 számozott állítása és a specifikáció
+
+„Fedve”: van olyan specifikált állítás, amely a mondatot kimondja, bizonyítva van, és a Comparator elfogadja. Az állítások nevei
+elől a `spec_` elmaradt.
+
+| Állítás | Rész | Specifikált állítás | Fedve |
+| --- | --- | --- | --- |
+| 1. tétel | (a), (b) | `1a`; `1b` | igen |
+| 2. tétel | – | `2` | igen |
+| 3. tétel | mindkét mondat | nincs elfogadott (`3`, `3_data` üres) | **nem** |
+| 4. tétel | (a), (b), a (b) megfordítása, (c) | `4a`; `4b`; `4b_converse`; `4c` | igen |
+| 5. tétel | – | `5` | igen |
+| 6. tétel | az állítás; az eseményekre | `6`; `6_events` | igen |
+| 7. lemma | (a), (b) | `7a`; `7b` | igen |
+| 8. lemma | – | `8` | igen |
+| 9. tétel | igazolható; cáfolható | `9` | igen |
+| 10. következmény | általános; KK_f | `10`; `10_KK` | igen |
+| 11. lemma | – | `11` | igen |
+| 12. állítás | H1–H4, a 4. táblázat; H4 nem üres | `12_H1`, `12_H2`, `12_H3`, `12_H4`; `12_nonempty` | igen |
+| 13. állítás | egy elem; gépek kizárása; cáfolható; formátum | `13_element`; `13_excludes`; `13_refutable`; `13_format` | igen |
+| 14. tétel | (a), (b), a jellemzés három alakja | `14a`; `14b`; `14`, `14_limit`, `14_sigma` | igen |
+| 15. következmény | W; O | nincs elfogadott (`15_W`, `15_O`) | **nem** |
+| 16. tétel | három fogalom; a következmények | `16_certainty`, `16_limit`, `16_refutable`; `16_thm1`, `16_thm2`, `16_thm9`, `16_cor10`, `16_thm14` | igen |
+| 17. tétel | (a), (b), (c); a tétel utáni bekezdés | `17a`, `17a_verdict`, `17a_single`; `17b`; `17c`; `17_thm1a`, `17_thm9`, `17_thm14` | igen |
+| 18. állítás | (a), (b) | `18a`; `18b` | igen |
+| | (c), {χ} | `18c`, a két fogalmat „vagy” köti össze | **részben**: a végleges szöveg két külön mondata nincs kimondva |
+| | (c), a 9. tétel x-re | `18c_thm9` | igen |
+| | (d) | `18d`; `18d_every` | igen; Kleene O-t név szerint semmi nem mondja ki, de a `18d_every` minden f-ről szól |
+| | (e) | `18e` | igen |
+| 19. tétel | (a), a három eszköz is | `19a`, `19a_GHZ`, `19a_devices` | igen |
+| | (b), CHSH, GHZ | `19b`, `19b_CHSH`, `19b_GHZ`, `chsh_game_conditions`, `ghz_game_conditions` | igen |
+| | (c), (d), (e) | `19c`, `19c_necessary`, `19c_nonlocal`; `19d`; `19e` | igen |
+| | valószínűségi változat | `19_random` | igen, **egy mondat kivételével**: „The condition of a common distribution cannot be dropped” |
+| 20. tétel | (a), (b), (c), (d), (e) | `20a`; `20b`, `20b_other`; `20c`, `20c_fixed`; `20d`; `20e` | igen |
+| | B1. táblázat, 15 cella | `B1` | igen |
+| 21. tétel | (a), (b), (c) | `21a`; `21b`, `21b_trivial`; `21c`, `21c_general` | igen |
+| | (d), az első három mondat | nincs elfogadott (`21d` hamis; a `Challenge5.lean` három állítása igaz, de a fájl nem fordul le) | **nem** |
+| | (d), az utolsó mondat | `21d_fails` | igen |
+| | (e), tetszőleges bíró | `21e` | igen |
+| | (e), kiszámítható bíró | nincs elfogadott (`21e_computable` hamis) | **nem** |
+| 22. tétel | (a), (b), (c), (e) | `22a`; `22b`; `22c`; `22e` | igen |
+| | (d), mindkét mondat | nincs elfogadott (`22d`, `22d_halting`) | **nem** |
+| | az igaz mondatok sorozata | `22_truths` | igen |
+
+**Összegzés.** A 22 számozott állításból 16 teljesen fedve van. Kettőt semmi nem fed: a 3. tételt és a 15. következményt. Négyet csak
+részben: a 18. állítást, a 19., a 21. és a 22. tételt.
+
+**Amit egyetlen elfogadott specifikált állítás sem mond ki:** a 3. tétel; a 15. következmény; a 18(c) első két mondata külön-külön; a
+19. tétel valószínűségi változatának a közös eloszlásról szóló mondata; a 21(d) első három mondata; a 21(e) kiszámítható bíróra; a
+22(d). Kleene O felismerése a 18(d)-ben csak közvetve szerepel.
+
+A közös eloszlásról szóló mondatot a feladatleírás (`blind-spec-input-2.md`) kifejezetten kivette a kért állítások közül. A tárhelyen
+sem volt meg; most bizonyítva van (`PaperB.b19_never_hits`, `b19_common_law_needed`). A többi felsorolt mondatot a tárhely bizonyítja
+(6.7. pont), csak független specifikáció nem szól róluk.
+
+A bizonyításokhoz fűzött magyarázatok és a számozatlan mondatok (például a B.9. megjegyzése Kreisel eredményéről, vagy az A.7.
+mondata, hogy a CHSH- és a GHZ-játék klasszikus értéke 3/4) nem voltak a kért állítások között. Az utóbbi a tárhelyen `chsh_value` és
+`ghz_value`.

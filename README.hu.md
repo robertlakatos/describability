@@ -542,6 +542,7 @@ formalizálva:
 | Ugyanott: a 41 definíció és a 16 állítás ürességvizsgálata | nincs lelet |
 | Ugyanez a második részre (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`): 77 állítás | elfogadva; mind a 94 elrontott változat elutasítva és cáfolva |
 | A második rész megoldás nélküli állításai | 1 hamis (`spec_21d`), 5 üres; mindkettő bizonyítva. További kettő (`spec_3`, `spec_3_data`) kimaradt, mert üres, és egy definíció, amelyet használnak, le sem fordul |
+| A hiányokat pótló későbbi fájl, a `Challenge5.lean`, 13 állítással | nem fordul le, ezért a Comparator nem futott rajta. A definíciói másolatán 5 igaz, 6 hamis, 2 üres; mind bizonyítva (`Refuted5.lean`) |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -608,8 +609,10 @@ jelölésnél, ezekre a szerző engedélyt adott: egy definíció válaszhalmaza
 81 állításból 73 bizonyítva van, és a Comparator elfogadja. Egy hamis, mert a 21(d) tételt túl tágan olvassa, hét
 pedig üres: olyan univerzális gépről vagy felsorolásról szól, amilyen az ottani definícióval nem létezhet. A második rész ezért
 semmit nem mond a 3. tételről, a 15. következményről, a 18(d) állítás Kleene O-ra vonatkozó részéről és a 22(d) tételről. Ezek a
-tárhelyen bizonyítva vannak, de független specifikációval nincsenek összevetve. A második részt a szerző nem vetette össze a
-cikkel. Részletek: `verification/differences.md`, 6. pont.
+tárhelyen bizonyítva vannak, de független specifikációval nincsenek összevetve. Egy későbbi fájl, a `Challenge5.lean`, ezeket
+pótolná, de nem fordul le, és az állításai többsége hamis vagy üres (bizonyítva: `Refuted5.lean`). A cikk 22 számozott
+állításából 16-ot teljesen fednek elfogadott specifikált állítások, négyet részben (18. állítás, 19., 21. és 22. tétel), kettőt
+egyáltalán nem (3. tétel, 15. következmény). A második részt a szerző nem vetette össze a cikkel. Részletek: `verification/differences.md`, 6. pont.
 
 A többi átnézést és összevetést mind MI végezte. A bizonyításokat ember nem ellenőrizte. A
 Lean-állítások és a cikk egyezését kilenc állításnál a szerző is összevetette, köznyelvi leírás alapján.
@@ -699,13 +702,17 @@ describability/
 │   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
 │   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
 │   │                         a specifikáció második része
-│   ├── fordito-uzenetek.md, -2, -3   a fordító üzenetei a második rész három változatáról
+│   ├── Challenge5.lean       későbbi fájl a hiányzó állításokhoz; nem fordul le, nem fordítjuk
+│   ├── fordito-uzenetek.md, -2, -3, -4   a fordító üzenetei a második rész változatairól és a `Challenge5.lean`-ről
 │   ├── blind-spec-feedback-2.md   az első visszajelzés a specifikáció írójának, a cikk pontosított mondataival
 │   ├── blind-spec-feedback-3b.md  visszajelzés a `Challenge2.lean`-ről, még egy pontosított mondattal
+│   ├── blind-spec-feedback-4.md   a `Challenge5.lean` előtti visszajelzés, hat szövegrész végleges alakjával
 │   ├── Refuted2.lean, Refuted3.lean, Refuted4b.lean, Empty4c.lean   a második rész hamis és üres állításai; a bizonyítások
+│   ├── Refuted5.lean         a `Challenge5.lean` állításai közül melyik igaz, hamis vagy üres; a bizonyítások
 │   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, PrivateNames.lean   hidak a második rész definícióihoz
 │   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   ugyanaz a `ChallengeX.lean`-hez (X = 2, 2b, 2c, 3, 3b, 4, 4b), mint lent az első részhez
 │   ├── PaperA8.lean          a cikk A.8. pontjának definíciói és a tárhelyéi egyenértékűek
+│   ├── PaperB.lean           a 19., 21. és 22. tétel azon mondatai, amelyek a könyvtárban csak részben vagy sehogy sincsenek meg
 │   ├── Bridge.lean           a specifikáció és a tárhely definíciói egyenértékűek
 │   ├── Solution.lean, comparator.json   a specifikált állítások bizonyítva; a Comparator beállításai
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   példák: egy fogalom sem üres, a feltételek nem ellentmondásosak

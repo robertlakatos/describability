@@ -1058,6 +1058,38 @@ Mind a 83 új ellenpróbát a Comparator elutasítja, és mind a 83 bizonyított
 
 **Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED. A `Describability` könyvtár nem változott (1506 tétel, 4909 deklaráció, 63 modul, a `nanoda` 41 859 deklarációt fogadott el). Az új fájlokban 369 tétel van, mind csak a három szokásos axiómával; ehhez jön a 83 cáfolat. A `spec-check.sh` mostantól a specifikáció mind a nyolc, definíciókat tartalmazó fájlját ellenőrzi, és külön felsorolja a megoldás nélküli állításokat. Az állításonkénti táblázat a `differences.md` 6.5. pontjában van. A bizonyításokat és az összevetést a Claude Code készítette; a szerző a második részt nem vetette össze a cikkel.
 
+### Huszonnyolcadik kör: a `Challenge5.lean`
+
+**A feladat.** A GPT-6 egy új fájlban, a `Challenge5.lean`-ben küldte meg a hiányzó 13 állítást, a `blind-spec-feedback-4.md` végleges mondatai alapján. A feladat: fordítás a 25. feladat szűk javítási körében, híd, megoldás és ellenpróba; a hamis vagy üres állítások bizonyítása változtatás nélkül; a végleges mondatok összevetése a tárhellyel; áttekintés a cikk 22 számozott állításáról.
+
+**Befagyasztás** (`d2b9d79`), változtatás nélkül:
+
+| Fájl | SHA-256 |
+| --- | --- |
+| `Challenge5.lean` | `d8940f33fac7747af0e85ee2cdccf2dc5a339e9a3cc8f39719aff31136e5d8b7` |
+| `ambiguities2.md` | `a70df0c39dea5a6c3dc138a67d64b9de818bd97dde85a36ce821313b5973c115` |
+| `blind-spec-feedback-4.md` | `0a21ec79d2ec3367c9f5319c79a67cee9a4b79b3ba4276239aa8355240448eb6` |
+
+**Fordítás.** A fájl nem fordul le: 11 hibaüzenet, változtatás nélkül a `fordito-uzenetek-4.md` fájlban. Három okuk van: egy mező neve (`notation`) a Lean kulcsszava; a `BinaryPrinter` típusnak nincs `Primcodable` példánya; az `OracleJump` eldönthetőségi példányt kér. Csak a harmadik esik az engedélyezett technikai javítások körébe, és egymagában nem elég. Ezért **egyetlen javítást sem végeztünk**, és nem készült híd, megoldás, Comparator-beállítás, ellenpróba. A munkapéldányon végzett próba szerint a három ok megszüntetése után nem marad más fordítási hiba.
+
+**Az állítások.** A definíciók másolatán mind a 13 állításról bebizonyítottuk, hogy igaz, hamis vagy üres (`Refuted5.lean`, 37 tétel).
+
+- *Igaz (5):* `spec_21d_thm9`, `spec_21d_cor10`, `spec_21d_thm14`; `spec_18d_O` és `spec_22d_halting`, de ez a kettő a szóban forgó halmaztól, illetve felsorolástól függetlenül igaz.
+- *Hamis (6):* `spec_15_W`, `spec_15_O`, `spec_18c_refutable`, `spec_18c_limit`, `spec_21e_computable`, `spec_22d`.
+- *Üres (2):* `spec_3`, `spec_3_data`.
+
+A kilenc `nonempty_…` állításból hét igaz, a `nonempty_UniversalBinaryPrinter` hamis, a `nonempty_ComplexityFormalSystem` üres. Az okokat a `differences.md` 6.6. pontja írja le. Egyik hamis állítás sem a cikk hibája: mindegyiknél a specifikáció definíciója tér el a cikk szövegétől.
+
+**A végleges mondatok.** Az A.8., B.3., B.15., B.18(c)–(d), B.21(d)–(e) és B.22(d) egyik mondata sem állít többet, mint amit a tárhely bizonyít (`differences.md` 6.7.). Ami eddig csak részletekben volt meg, azt az új `PaperB.lean` mondja ki (16 tétel): a 21(d) p ≤ 1 feltétele nélkül, a 21(e) minden része, a 22(d) az A.8. szerinti ugrással.
+
+**A 22 számozott állítás.** 16-ot teljesen fednek elfogadott specifikált állítások, négyet részben (18., 19., 21., 22.), kettőt egyáltalán nem (3., 15.). A táblázat a `differences.md` 6.8. pontjában van. Az összevetés közben kiderült, hogy a 19. tétel valószínűségi változatának egy mondata („The condition of a common distribution cannot be dropped”) a tárhelyen sem volt bizonyítva. A mondat igaz, a bizonyítása a `PaperB.lean`-ben van (`b19_common_law_needed`).
+
+**Ami nem készült el.** A régi üres és hamis állítások törlése a `2c`, `3b`, `4b` és `4c` fájlból: ennek feltétele az volt, hogy a `Challenge5.lean` minden állítása kész legyen.
+
+**Végső számok.** Első rész: 16 elfogadott állítás, 25 ellenpróba. Második rész: 77 elfogadott állítás (a kért 81-ből 73, és négy segédállítás), 94 ellenpróba. A `Challenge5.lean`-ből a Comparator egy állítást sem fogadott el, mert nem futhatott.
+
+**Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED. A `Describability` könyvtár nem változott (1506 tétel, 4909 deklaráció, 63 modul, a `nanoda` 41 859 deklarációt fogadott el). A két új fájl 53 tétele csak a három szokásos axiómát használja. A `spec-check.sh` mostantól azt is ellenőrzi, hogy a `Challenge5.lean` mind a 22 tételével foglalkozik a `Refuted5.lean`. A bizonyításokat és az összevetést a Claude Code készítette.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

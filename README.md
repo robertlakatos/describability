@@ -549,6 +549,7 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | The same: vacuity check of its 41 definitions and 16 statements | no findings |
 | The same for part two (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`): 77 statements | accepted; all 94 wrong variants rejected and proved false |
 | Statements of part two without a solution | 1 false (`spec_21d`), 5 empty; both proved. Two more (`spec_3`, `spec_3_data`) were left out, because they are empty and a definition they use does not compile |
+| The later file `Challenge5.lean` with 13 statements for the gaps | does not compile, so Comparator was not run. On copies of its definitions: 5 true, 6 false, 2 empty, each proved (`Refuted5.lean`) |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -618,7 +619,10 @@ general, and the part on Theorem 3 is left out. 73 of the 81 statements are prov
 false, because it reads Theorem 21(d) too broadly, and seven are empty: they speak about a universal machine or an
 enumeration that cannot exist as defined there. So part two says nothing about Theorem 3, Corollary 15, the
 part of Proposition 18(d) on Kleene's O, and Theorem 22(d); these are proved in the repository, but not checked against an
-independent specification. The author has not compared part two with the paper. Details:
+independent specification. A later file, `Challenge5.lean`, was meant to fill these gaps, but it does not compile, and most
+of its statements are false or empty (proved in `Refuted5.lean`). Of the 22 numbered statements of the paper, 16 are
+fully covered by accepted specified statements, four in part (Proposition 18 and Theorems 19, 21, 22), and two not at all
+(Theorem 3, Corollary 15). The author has not compared part two with the paper. Details:
 `verification/differences.md`, section 6 (in Hungarian).
 
 All the other reviews and comparisons were done by AI. No human has checked the proofs. For nine statements the
@@ -709,13 +713,17 @@ describability/
 │   ├── blind-spec-input.md   the text the specification was written from
 │   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
 │   │                         part two of the specification
-│   ├── fordito-uzenetek.md, -2, -3   the compiler's messages on the three versions of part two
+│   ├── Challenge5.lean       a later file for the missing statements; does not compile, not built
+│   ├── fordito-uzenetek.md, -2, -3, -4   the compiler's messages on the versions of part two and on `Challenge5.lean`
 │   ├── blind-spec-feedback-2.md   the first feedback to the writer of the specification, with the clarified sentences of the paper
 │   ├── blind-spec-feedback-3b.md  the feedback on `Challenge2.lean`, with one more clarified sentence
+│   ├── blind-spec-feedback-4.md   the feedback before `Challenge5.lean`, with the final wording of six passages
 │   ├── Refuted2.lean, Refuted3.lean, Refuted4b.lean, Empty4c.lean   the false and the empty statements of part two; the proofs
+│   ├── Refuted5.lean         which statements of `Challenge5.lean` are true, false or empty; the proofs
 │   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, PrivateNames.lean   bridges for the definitions of part two
 │   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   for `ChallengeX.lean` (X = 2, 2b, 2c, 3, 3b, 4, 4b), the same as below for part one
 │   ├── PaperA8.lean          the definitions of Appendix A.8 of the paper and of the repository are equivalent
+│   ├── PaperB.lean           sentences of Theorems 19, 21 and 22 that the library has only in parts or not at all
 │   ├── Bridge.lean           the definitions of the specification and of the repository are equivalent
 │   ├── Solution.lean, comparator.json   the specified statements proved; the settings of Comparator
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   examples: no notion is empty, no hypotheses contradict

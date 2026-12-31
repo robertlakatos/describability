@@ -7,7 +7,9 @@
 # deliberately wrong variant in `negative/`, and each variant is proved false. Part two: the same for
 # `ChallengeX`, `SolutionX`, `comparatorX.json` and `negativeX/` with the keys in KEYS. The statements in
 # OMIT have no accepted solution: they are false or say something about an empty structure, which is
-# proved in the file named there. `Challenge4c.lean` has only such statements.
+# proved in the file named there. `Challenge4c.lean` has only such statements. `Challenge5.lean` does not
+# compile (`fordito-uzenetek-4.md`), so it is not built and Comparator is not run on it; `Refuted5.lean` proves of
+# each of its theorems, on copies of the definitions, whether it is true, false or empty.
 # It does not show that the specification says the same as the paper: a person has to read that.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -95,6 +97,8 @@ for k in "${!OMIT[@]}"; do for t in ${OMIT[$k]}; do
   grep -qE "^theorem $t\b" "$V/Challenge${k#_}.lean" && grep -q "$t" "$V/${WHY[$k]}.lean" \
     && ok "$t (Challenge${k#_}.lean) has no solution: see ${WHY[$k]}.lean" || bad "$t: no explanation in ${WHY[$k]}.lean"
 done; done
+miss=$(for t in $(grep -oE '^theorem [A-Za-z0-9_]+' "$V/Challenge5.lean" | cut -d' ' -f2); do grep -qE "\b$t(_true|_false)?\b" "$V/Refuted5.lean" || echo "$t"; done)
+[ -z "$miss" ] && ok "Challenge5.lean does not compile and is not compared; Refuted5.lean deals with each of its $(grep -c '^theorem ' "$V/Challenge5.lean") theorems" || bad "not in Refuted5.lean: $miss"
 python3 -I - <<'PY' && ok "review.json quotes Challenge.lean word for word" || bad "review.json"
 import hashlib, json, re, sys
 c = open('verification/Challenge.lean', encoding='utf-8').read()
