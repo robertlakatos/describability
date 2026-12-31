@@ -11,6 +11,9 @@
 # compile (`fordito-uzenetek-4.md`), so it is not built and Comparator is not run on it; `Refuted5.lean` proves of
 # each of its theorems, on copies of the definitions, whether it is true, false or empty. `Challenge5a.lean` holds
 # the three of them that need no definition of that file, taken out word for word (`extract-check.py`).
+# `Challenge6.lean` does not compile and `Challenge6b.lean` imports it; the statements of both are proved in
+# `Solution6*.lean` on copies of the definitions, and (d) is run on them, but not (c). `Challenge6a.lean` holds the
+# three statements that do not need `Challenge6.lean`.
 # It does not show that the specification says the same as the paper: a person has to read that.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -21,7 +24,9 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 V=verification
 fail=0
-KEYS=("" 2 2b 2c 3 3b 4 4b 5a)
+KEYS=("" 2 2b 2c 3 3b 4 4b 5a 6a)
+# Files that cannot be built as received; solutions and negative tests are ready (see `extract-check.py`).
+WAITING=(6 6b)
 declare -A OMIT=([_2c]="spec_15_W spec_15_O" [_3b]="spec_18d_O" [_4b]="spec_21d" [_4c]="spec_22d spec_22d_halting")
 declare -A WHY=([_2c]=NonVacuity2c [_3b]=NonVacuity3b [_4b]=Refuted4b [_4c]=Empty4c)
 # Our own files: everything but the specification, its lint files and the control file.
@@ -100,9 +105,12 @@ for k in "${!OMIT[@]}"; do for t in ${OMIT[$k]}; do
   grep -qE "^theorem $t\b" "$V/Challenge${k#_}.lean" && grep -q "$t" "$V/${WHY[$k]}.lean" \
     && ok "$t (Challenge${k#_}.lean) has no solution: see ${WHY[$k]}.lean" || bad "$t: no explanation in ${WHY[$k]}.lean"
 done; done
+for k in "${WAITING[@]}"; do
+  ok "Challenge$k.lean is not built and not compared; its $(grep -c '^theorem ' "$V/Challenge$k.lean") statements are proved in Solution$k.lean"
+done
 miss=$(for t in $(grep -oE '^theorem [A-Za-z0-9_]+' "$V/Challenge5.lean" | cut -d' ' -f2); do grep -qE "\b$t(_true|_false)?\b" "$V/Refuted5.lean" || echo "$t"; done)
 [ -z "$miss" ] && ok "Challenge5.lean does not compile and is not compared; Refuted5.lean deals with each of its $(grep -c '^theorem ' "$V/Challenge5.lean") theorems" || bad "not in Refuted5.lean: $miss"
-python3 -I "$V/extract-check.py" && ok "the statements taken out of a received file are word for word those of that file" || bad "extract-check.py"
+python3 -I "$V/extract-check.py" && ok "the statements taken out of a received file, or proved on a copy, are word for word those of that file" || bad "extract-check.py"
 python3 -I - <<'PY' && ok "review.json quotes Challenge.lean word for word" || bad "review.json"
 import hashlib, json, re, sys
 c = open('verification/Challenge.lean', encoding='utf-8').read()
@@ -135,10 +143,10 @@ negatives() { # key
   sed 's/^/      /' "$TMP/neg.log"
   total=$(ls "$V/negative$1"/*.lean | wc -l); rej=$(grep -c '^REJECTED' "$TMP/neg.log")
   [ "$total" = "$rej" ] && ok "Comparator rejects all $total wrong variants of Challenge$1.lean; all $total are proved false" || bad "$rej of $total rejected"
-  miss=$(for t in $(python3 -I -c 'import json,sys; print(*json.load(open(sys.argv[1]))["theorem_names"])' "$V/comparator$1.json"); do grep -qE "^theorem $t\b" "$V/negative$1"/*.lean || echo "$t"; done)
+  miss=$(for t in $(python3 -I -c 'import json,sys; print(*json.load(open(sys.argv[1]))["theorem_names"])' "$V/comparator$1.json"); do grep -qE "^theorem $t\b" "$V/negative$1"/*.lean $([ "$1" = 6b ] && ls "$V"/negative6a/*.lean) || echo "$t"; done)
   [ -z "$miss" ] && ok "every proved theorem of Challenge$1.lean has a wrong variant" || bad "no wrong variant for: $miss"
 }
-for k in "${KEYS[@]}"; do negatives "$k"; done
+for k in "${KEYS[@]}" "${WAITING[@]}"; do negatives "$k"; done
 
 echo
 [ $fail = 0 ] && echo "SPECIFICATION CHECKS PASSED" || echo "THERE WERE ERRORS (specification)"

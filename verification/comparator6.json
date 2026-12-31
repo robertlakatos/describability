@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge6",
+  "solution_module": "Solution6",
+  "theorem_names": [
+    "Part6.usualPhi_enumerates_registerPrograms",
+    "Part6.universalBinaryMachine_simulates",
+    "Part6.universalBinaryProgram_length",
+    "Part6.exists_universal_program_for_string",
+    "Part6.nonempty_ComplexityFormalSystem",
+    "Part6.spec_3",
+    "Part6.spec_3_data"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

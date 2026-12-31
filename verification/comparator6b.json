@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge6b",
+  "solution_module": "Solution6b",
+  "theorem_names": [
+    "Part6.spec_15_W",
+    "Part6.spec_15_O",
+    "Part6.spec_18c_refutable",
+    "Part6.spec_18c_limit",
+    "Part6.spec_18d_O",
+    "Part6.spec_21e_computable",
+    "Part6.spec_22d",
+    "Part6.spec_22d_halting"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}
