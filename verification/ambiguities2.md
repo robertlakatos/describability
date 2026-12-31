@@ -117,3 +117,17 @@ These are not omitted theorem names or empty placeholder definitions. They are e
 ## Model, sources and compilation
 
 Model/version: GPT-6. Sources: the uploaded specification text (including the supplied `Challenge.lean` appendix), the uploaded feedback round 1, and Mathlib only. Web/repository searches: none. Compilation: not run; Lean 4.37.1 and Lake are not installed in the execution environment. Static checks were performed for required theorem names, import order, docstrings, `sorry` placement, and file-size limits.
+
+
+## Challenge5 — final-round interpretation choices
+
+- `Challenge5.lean` imports `Challenge4b` and places every new declaration in `Part5`; the earlier files are left unchanged.
+- The complexity input is a finite `List Bool`, not an infinite behaviour. `KC` is measured on finite binary strings. `UniversalBinaryPrinter` expresses the fixed universal machine and additive simulation overhead; `ComplexityFormalSystem` enumerates only the relevant complexity claims and includes their soundness.
+- Partial programs are represented by computable, stage-bounded simulations. A program's partial value is the relation “some finite stage returns this output”; this avoids postulating a total computable universal evaluator with `Option` output. The computed binary relation is restricted to the diagonal field as stated in A.8.
+- Kleene notation systems are parameterized by the partial-program enumeration. The notation set used for `O` is the intersection of the notation sets of all systems satisfying the stated closure/transitivity clauses.
+- The two singleton claims in B.18(c) are separate: certainty refutation and limit verification relative to the same oracle. The O-recognition claim in B.18(d) is stated separately.
+- The B.21(d) statements are separated into the continuum lower bound, its small-cardinality consequence for verification of `H` (not `Hᶜ`), and the witness-format characterization. The probability-one singleton counterexample remains the already completed `spec_21d_fails`.
+- B.21(e) is restricted to computable randomized questioning judges, as “all this” refers to the computable-judge results in B.21(a),(d).
+- B.22(d) is stated as the relative limit-verifiability characterization and separately identifies the halting-problem instance.
+- All newly stated theorems use `by sorry` as required. Existence obligations are included for the machine/system interfaces and the fair-coin and computable-questioning-judge properties.
+- The supplied uploads did not include `Challenge.lean`, `Challenge2.lean`, `Challenge2c.lean`, `Challenge3.lean`, `Challenge3b.lean`, or `Challenge4.lean`; therefore this file was written against the names exposed by `Challenge4b` and the uploaded `Challenge2b` excerpt. Compilation could not be run in this environment.
