@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge5a",
+  "solution_module": "Solution5a",
+  "theorem_names": [
+    "Part5.spec_21d_thm9",
+    "Part5.spec_21d_cor10",
+    "Part5.spec_21d_thm14"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

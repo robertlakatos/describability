@@ -9,7 +9,8 @@
 # OMIT have no accepted solution: they are false or say something about an empty structure, which is
 # proved in the file named there. `Challenge4c.lean` has only such statements. `Challenge5.lean` does not
 # compile (`fordito-uzenetek-4.md`), so it is not built and Comparator is not run on it; `Refuted5.lean` proves of
-# each of its theorems, on copies of the definitions, whether it is true, false or empty.
+# each of its theorems, on copies of the definitions, whether it is true, false or empty. `Challenge5a.lean` holds
+# the three of them that need no definition of that file, taken out word for word (`extract-check.py`).
 # It does not show that the specification says the same as the paper: a person has to read that.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -20,7 +21,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 V=verification
 fail=0
-KEYS=("" 2 2b 2c 3 3b 4 4b)
+KEYS=("" 2 2b 2c 3 3b 4 4b 5a)
 declare -A OMIT=([_2c]="spec_15_W spec_15_O" [_3b]="spec_18d_O" [_4b]="spec_21d" [_4c]="spec_22d spec_22d_halting")
 declare -A WHY=([_2c]=NonVacuity2c [_3b]=NonVacuity3b [_4b]=Refuted4b [_4c]=Empty4c)
 # Our own files: everything but the specification, its lint files and the control file.
@@ -62,8 +63,8 @@ PY
 echo "[b] Vacuity check"
 # A broken specification fails already at (a); here the summary line is checked, and the control.
 grep -o 'VACUITY LINT: .*' "$TMP/build.log" | sed 's/^/      /'
-[ "$(grep -c 'VACUITY LINT: [1-9][0-9]* definitions, [1-9][0-9]* statements.* 0 findings' "$TMP/build.log")" = ${#KEYS[@]} ] \
-  && ok "no empty definition or statement found in the ${#KEYS[@]} files of the specification that have definitions" || bad "vacuity check"
+[ "$(grep -c 'VACUITY LINT: [0-9][0-9]* definitions, [1-9][0-9]* statements.* 0 findings' "$TMP/build.log")" = ${#KEYS[@]} ] \
+  && ok "no empty definition or statement found in ${#KEYS[@]} files of the specification" || bad "vacuity check"
 if lake env lean $V/lint-control.lean > "$TMP/control.log" 2>&1; then bad "the control file passed"; else
   miss=""; for n in A B C D "E'" F t1 t2 t3 t4 t9; do grep -q "VACUOUS $n:" "$TMP/control.log" || miss="$miss $n"; done
   extra=$(grep -cE 'VACUOUS (ok|okS):' "$TMP/control.log")
@@ -76,7 +77,9 @@ compare() { # key
   n=$(python3 -I - "$V/comparator$1.json" "$V/Challenge$1.lean" ${OMIT[_$1]:-} <<'PY'
 import json, re, sys
 names = json.load(open(sys.argv[1]))["theorem_names"]
-specs = re.findall(r'^theorem (\S+)', open(sys.argv[2], encoding='utf-8').read(), re.M)
+text = open(sys.argv[2], encoding='utf-8').read()
+space = re.search(r'^namespace (\S+)', text, re.M)
+specs = [(space[1] + '.' if space else '') + t for t in re.findall(r'^theorem (\S+)', text, re.M)]
 print(len(names) if sorted(names + sys.argv[3:]) == sorted(specs) else "wrong list")
 PY
 )
@@ -99,6 +102,7 @@ for k in "${!OMIT[@]}"; do for t in ${OMIT[$k]}; do
 done; done
 miss=$(for t in $(grep -oE '^theorem [A-Za-z0-9_]+' "$V/Challenge5.lean" | cut -d' ' -f2); do grep -qE "\b$t(_true|_false)?\b" "$V/Refuted5.lean" || echo "$t"; done)
 [ -z "$miss" ] && ok "Challenge5.lean does not compile and is not compared; Refuted5.lean deals with each of its $(grep -c '^theorem ' "$V/Challenge5.lean") theorems" || bad "not in Refuted5.lean: $miss"
+python3 -I "$V/extract-check.py" && ok "the statements taken out of a received file are word for word those of that file" || bad "extract-check.py"
 python3 -I - <<'PY' && ok "review.json quotes Challenge.lean word for word" || bad "review.json"
 import hashlib, json, re, sys
 c = open('verification/Challenge.lean', encoding='utf-8').read()
@@ -114,7 +118,7 @@ PY
 echo "[d] Negative tests"
 one() { # file, solution
   d=$(basename "$(dirname "$1")"); m=$(basename "$1" .lean)
-  t=$(grep -oE '^theorem [A-Za-z0-9_]+' "$1" | head -1 | cut -d' ' -f2)
+  t=$(grep -oE '^theorem [A-Za-z0-9_.]+' "$1" | head -1 | cut -d' ' -f2)
   printf '{"challenge_module":"%s.%s","solution_module":"%s","theorem_names":["%s"],"definition_names":[],"permitted_axioms":["propext","Classical.choice","Quot.sound"]}' \
     "$d" "$m" "$2" "$t" > "$TMP/$d.$m.json"
   lake comparator --config "$TMP/$d.$m.json" --solution-from-export "$TMP/$2.export" > "$TMP/$d.$m.log" 2>&1; c=$?
