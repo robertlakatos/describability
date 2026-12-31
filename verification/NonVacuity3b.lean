@@ -2,47 +2,14 @@ import Bridge3bProofs
 import NonVacuity2c
 
 /-!
-# The definitions and hypotheses of `Challenge3b.lean` say something, with one exception
+# The definitions and hypotheses of `Challenge3b.lean` say something
 
-The exception is `OracleProgramEnumeration`: it asks for a *total* computable function that agrees,
-prefix by prefix, with every oracle functional into `Bool`, and diagonalisation shows that there is
-none. So the notions built on it (`OracleProgramHalts`, `OracleJump`, `IsHighOracle`) are never
-applied to anything, and the statements of `Challenge4c.lean` (`spec_22d`, `spec_22d_halting`) are true
-for an empty reason. `spec_18d_O` is empty because there is no `PartialComputableIndexing`
-(`NonVacuity2c.lean`).
+For the definitions there is an example that has the property and one that does not.
 -/
 
 open Describability
 
 namespace NonVacuity3b
-
-/-- There is no `OracleProgramEnumeration`: the functional that reads e from the first place of the
-oracle and changes the answer of program e on the prefix [e] has no index. -/
-theorem oracleProgramEnumeration_isEmpty : IsEmpty OracleProgramEnumeration := by
-  refine ⟨fun E => ?_⟩
-  let g : ℕ → Bool := fun e => !decide (E.run (e, [e]) = some true)
-  have hg : Computable g := (Primrec.dom_bool _).to_comp.comp (Primrec.eq.decide.to_comp.comp
-    (E.run_computable.comp (Computable.pair Computable.id
-      (Computable.list_cons.comp Computable.id (Computable.const [])))) (Computable.const _))
-  obtain ⟨e, he⟩ := E.universal ⟨fun p => p.1.head?.map g,
-    Computable.option_map (Primrec.list_head?.to_comp.comp Computable.fst)
-      (hg.comp Computable.snd).to₂, by
-    rintro (_ | ⟨a, s⟩) _ _ b ⟨u, rfl⟩ h
-    · simp at h
-    · simpa using h⟩
-  have h : E.run (e, [e]) = some (!decide (E.run (e, [e]) = some true)) := he [e]
-  by_cases h0 : E.run (e, [e]) = some true
-  · simp [h0] at h
-  · simp [h0] at h
-
-#print axioms NonVacuity3b.oracleProgramEnumeration_isEmpty
-
-/-- Every statement about all enumerations of oracle programs holds, whatever it says. `spec_22d`
-and `spec_22d_halting` have this form. -/
-theorem all_enumerations (P : OracleProgramEnumeration → Prop) (E : OracleProgramEnumeration) : P E :=
-  (oracleProgramEnumeration_isEmpty.false E).elim
-
-#print axioms NonVacuity3b.all_enumerations
 
 /-- For every oracle there is a refutable class, H5, and a class that is not refutable: “the value 1
 occurs”. -/

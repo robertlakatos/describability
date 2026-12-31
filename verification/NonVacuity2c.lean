@@ -2,13 +2,9 @@ import Bridge2cReindex
 import NonVacuity2
 
 /-!
-# The definitions and hypotheses of `Challenge2c.lean` say something, with one exception
+# The definitions and hypotheses of `Challenge2c.lean` say something
 
-The exception is `PartialComputableIndexing`: it asks for a *total* computable evaluation function
-that is universal for the total computable functions into `Option ℕ`, and diagonalisation shows that
-there is none. So every statement about all such indexings is true for an empty reason:
-`spec_15_W`, `spec_15_O` and, in `Challenge3b.lean`, `spec_18d_O`. For all other parameters and
-hypotheses there is an instance here, and for the definitions an example that has the property and
+For all parameters and hypotheses there is an instance here, and for the definitions an example that has the property and
 one that does not.
 -/
 
@@ -16,32 +12,7 @@ open Describability
 
 namespace NonVacuity2c
 
-/-! ## The empty structure -/
-
-/-- There is no `PartialComputableIndexing`: the function that changes the answer on the diagonal is
-computable, but it has no index. -/
-theorem partialComputableIndexing_isEmpty : IsEmpty PartialComputableIndexing := by
-  refine ⟨fun E => ?_⟩
-  have hf : Computable fun n => bif decide (E.eval (n, n) = some 0) then some 1 else some 0 :=
-    Computable.cond (Primrec.eq.decide.to_comp.comp
-      (E.eval_computable.comp (Computable.pair Computable.id Computable.id)) (Computable.const _))
-      (Computable.const _) (Computable.const _)
-  obtain ⟨e, he⟩ := E.universal _ hf
-  have h := he e
-  by_cases h0 : E.eval (e, e) = some 0
-  · simp [h0] at h
-  · simp [h0] at h
-
-#print axioms NonVacuity2c.partialComputableIndexing_isEmpty
-
-/-- Every statement about all indexings holds, whatever it says. `spec_15_W`, `spec_15_O` and
-`spec_18d_O` have this form. -/
-theorem all_indexings (P : PartialComputableIndexing → Prop) (E : PartialComputableIndexing) : P E :=
-  (partialComputableIndexing_isEmpty.false E).elim
-
-#print axioms NonVacuity2c.all_indexings
-
-/-! ## Notions of Corollary 15 that do not depend on an indexing -/
+/-! ## Notions of Corollary 15, used by `Challenge6b.lean` -/
 
 /-- A Π¹₁ set and a set that is not Π¹₁: Kleene's O of the repository and its complement. -/
 theorem pi11Definable_examples : Pi11Definable Describability.KleeneO ∧
@@ -70,12 +41,6 @@ theorem pi11Complete_examples : Pi11Complete Describability.W ∧ Pi11Complete D
   exact fun a => iff_of_false (fun h => h trivial) fun ⟨_, h⟩ => Bool.noConfusion (h 0)
 
 #print axioms NonVacuity2c.pi11Complete_examples
-
-/-- The characteristic function has the values 1 and 0. -/
-theorem setCharacteristic_examples : SetCharacteristic {0} 0 = 1 ∧ SetCharacteristic {0} 1 = 0 := by
-  simp [SetCharacteristic]
-
-#print axioms NonVacuity2c.setCharacteristic_examples
 
 /-! ## H5 -/
 

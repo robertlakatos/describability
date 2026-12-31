@@ -87,46 +87,6 @@ def HasSigma11NatWitnessFormat (f : ℕ → ℕ) : Prop :=
   ∃ (Φ : TuringFunctional) (H : Set NatBehaviour),
     IsWitnessFormat f Φ H ∧ Sigma11NatClass H
 
-/-- “The usual enumeration φ₀,φ₁,… of partial computable functions, with a
-computable pairing code for two inputs.” (Appendix A.8) -/
-structure PartialComputableIndexing where
-  pairCode : ℕ × ℕ → ℕ
-  pairCode_computable : Computable pairCode
-  pairCode_injective : Function.Injective pairCode
-  eval : ℕ × ℕ → Option ℕ
-  eval_computable : Computable eval
-  universal : ∀ f : ℕ → Option ℕ, Computable f →
-    ∃ e, ∀ n, eval (e, n) = f n
-
-/-- “The relation computed by φₑ is a≤b when φₑ(⟨a,b⟩)=1.” (Appendix A.8) -/
-def IndexedLe (E : PartialComputableIndexing) (e a b : ℕ) : Prop :=
-  E.eval (e, E.pairCode (a, b)) = some 1
-
-/-- “The field of the computed ordering consists of the a with a≤a.” (Appendix A.8) -/
-def IndexedField (E : PartialComputableIndexing) (e a : ℕ) : Prop :=
-  IndexedLe E e a a
-
-/-- “The strict part of the computed ordering.” (Appendix A.8) -/
-def IndexedLt (E : PartialComputableIndexing) (e a b : ℕ) : Prop :=
-  IndexedLe E e a b ∧ ¬ IndexedLe E e b a
-
-/-- “The index e computes a well-ordering on the field of its relation.”
-(Corollary 15, §B.15) -/
-def IsWellOrderingIndex (E : PartialComputableIndexing) (e : ℕ) : Prop :=
-  (∀ a b, ∃ v, E.eval (e, E.pairCode (a, b)) = some v ∧ (v = 0 ∨ v = 1)) ∧
-  (∀ a, IndexedField E e a → IndexedLe E e a a) ∧
-  (∀ a b, IndexedField E e a → IndexedField E e b →
-    IndexedLe E e a b ∨ IndexedLe E e b a) ∧
-  (∀ a b, IndexedField E e a → IndexedField E e b →
-    IndexedLe E e a b → IndexedLe E e b a → a = b) ∧
-  (∀ a b c, IndexedLe E e a b → IndexedLe E e b c → IndexedLe E e a c) ∧
-  WellFounded (fun a b => IndexedField E e a ∧ IndexedField E e b ∧ IndexedLt E e a b)
-
-/-- “W is the set of indices whose computed binary relation is a well-ordering.”
-(Corollary 15, §B.15) -/
-def WellOrderingIndices (E : PartialComputableIndexing) : Set ℕ :=
-  {e | IsWellOrderingIndex E e}
-
 /-- “A set is Π¹₁-complete if it is Π¹₁ and every Π¹₁ set computably many-one
 reduces to it.” (Corollary 15, §B.15) -/
 def Pi11Definable (A : Set ℕ) : Prop := Sigma11Definable Aᶜ
@@ -140,43 +100,3 @@ def ComputableManyOneReduces (A B : Set ℕ) : Prop :=
 (Corollary 15, §B.15) -/
 def Pi11Complete (A : Set ℕ) : Prop :=
   Pi11Definable A ∧ ∀ B : Set ℕ, Pi11Definable B → ComputableManyOneReduces B A
-
-/-- “The characteristic function of a set, coded with values 0 and 1.” (Corollary 15, §B.15) -/
-noncomputable def SetCharacteristic (A : Set ℕ) : ℕ → ℕ := by
-  classical
-  exact fun n => if n ∈ A then 1 else 0
-
-/-- “A Kleene notation system contains 1 and is closed under successor and
-computable increasing limits, and its notation ordering is transitive.”
-(Appendix A.8) -/
-structure KleeneNotationSystem (E : PartialComputableIndexing) where
-  notations : Set ℕ
-  ltO : ℕ → ℕ → Prop
-  one_mem : 1 ∈ notations
-  successor_mem : ∀ a, a ∈ notations → 2 ^ a ∈ notations
-  successor_lt : ∀ a, a ∈ notations → ltO a (2 ^ a)
-  limit_mem : ∀ e,
-    (∀ n, ∃ a, E.eval (e, n) = some a ∧ a ∈ notations) →
-    (∀ n, ∀ a b, E.eval (e, n) = some a → E.eval (e, n + 1) = some b →
-      ltO a b) →
-    3 * 5 ^ e ∈ notations
-  limit_lt : ∀ e,
-    (∀ n, ∃ a, E.eval (e, n) = some a ∧ a ∈ notations) →
-    (∀ n, ∀ a b, E.eval (e, n) = some a → E.eval (e, n + 1) = some b →
-      ltO a b) →
-    ∀ n a, E.eval (e, n) = some a → ltO a (3 * 5 ^ e)
-  lt_trans : ∀ a b c, ltO a b → ltO b c → ltO a c
-
-/-- “Kleene’s O is the smallest system of notations with the stated closure
-properties.” (Appendix A.8) -/
-def KleeneO (E : PartialComputableIndexing) : Set ℕ :=
-  {a | ∀ S : KleeneNotationSystem E, a ∈ S.notations}
-
-/-- “The transitive notation ordering <_O.” (Appendix A.8) -/
-def KleeneLt (E : PartialComputableIndexing) (a b : ℕ) : Prop :=
-  ∀ S : KleeneNotationSystem E, S.ltO a b
-
-/-- “The characteristic function of Kleene’s O, coded with values 0 and 1.”
-(Corollary 15, §B.15) -/
-noncomputable def KleeneOCharacteristic (E : PartialComputableIndexing) : ℕ → ℕ :=
-  SetCharacteristic (KleeneO E)

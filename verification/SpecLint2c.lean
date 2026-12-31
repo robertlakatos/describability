@@ -1,8 +1,7 @@
 import Challenge2c
 import SpecLintCore
 
-/-! The vacuity check of `SpecLintCore.lean`, run on `Challenge2c.lean`. It does not find that
-`PartialComputableIndexing` has no instance, so that `spec_15_W` and `spec_15_O` are empty; that is
-proved in `NonVacuity2c.lean`, together with the instances of the other parameters. -/
+/-! The vacuity check of `SpecLintCore.lean`, run on `Challenge2c.lean`. That the hypotheses of its statements can
+be satisfied is not checked here but proved in `NonVacuity2c.lean`. -/
 
 #vacuity_lint Challenge2c

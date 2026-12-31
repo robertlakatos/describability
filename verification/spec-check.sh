@@ -5,10 +5,8 @@
 # (b) vacuity check of the specification, with a control file that must fail, (c) Lean Comparator
 # with nanoda: `Solution` proves exactly the statements of `Challenge`, (d) Comparator rejects every
 # deliberately wrong variant in `negative/`, and each variant is proved false. Part two: the same for
-# `ChallengeX`, `SolutionX`, `comparatorX.json` and `negativeX/` with the keys in KEYS. The statements in
-# OMIT have no accepted solution: they say something about an empty structure, which is proved in the file named
-# there. `Challenge4c.lean` has only such statements. `Challenge5a.lean` holds three statements taken out word for
-# word (`extract-check.py`) from `history/Challenge5.lean`, which does not compile.
+# `ChallengeX`, `SolutionX`, `comparatorX.json` and `negativeX/` with the keys in KEYS. `Challenge5a.lean`
+# holds three statements taken out word for word (`extract-check.py`) from `history/Challenge5.lean`, which does not compile.
 # `Challenge6.lean` is the received file but for line breaks and one outdated notation (checked there as well).
 # It does not show that the specification says the same as the paper: a person has to read that.
 set -uo pipefail
@@ -21,8 +19,6 @@ trap 'rm -rf "$TMP"' EXIT
 V=verification
 fail=0
 KEYS=("" 2 2b 2c 3 3b 4 4b 5a 6 6b)
-declare -A OMIT=([_2c]="spec_15_W spec_15_O" [_3b]="spec_18d_O" [_4c]="spec_22d spec_22d_halting")
-declare -A WHY=([_2c]=NonVacuity2c [_3b]=NonVacuity3b [_4c]=Empty4c)
 # Our own files: everything but the specification, its lint files and the control file.
 OWN=$(ls $V/*.lean | grep -vE '/(Challenge[0-9a-z]*|SpecLint[0-9a-zA-Z]*|lint-control|AxiomAudit|Names)\.lean$')
 export OWN
@@ -73,16 +69,16 @@ fi
 echo "[c] Comparator with nanoda"
 compare() { # key
   code=$(cat "$TMP/comparator$1.code")
-  n=$(python3 -I - "$V/comparator$1.json" "$V/Challenge$1.lean" ${OMIT[_$1]:-} <<'PY'
+  n=$(python3 -I - "$V/comparator$1.json" "$V/Challenge$1.lean" <<'PY'
 import json, re, sys
 names = json.load(open(sys.argv[1]))["theorem_names"]
 text = open(sys.argv[2], encoding='utf-8').read()
 space = re.search(r'^namespace (\S+)', text, re.M)
 specs = [(space[1] + '.' if space else '') + t for t in re.findall(r'^theorem (\S+)', text, re.M)]
-print(len(names) if sorted(names + sys.argv[3:]) == sorted(specs) else "wrong list")
+print(len(names) if sorted(names) == sorted(specs) else "wrong list")
 PY
 )
-  [ "$n" -gt 0 ] 2>/dev/null && ok "comparator$1.json lists $n theorems of Challenge$1.lean${OMIT[_$1]:+; without a solution: ${OMIT[_$1]}}" \
+  [ "$n" -gt 0 ] 2>/dev/null && ok "comparator$1.json lists all $n theorems of Challenge$1.lean" \
     || bad "comparator$1.json does not list the theorems of Challenge$1.lean"
   if [ "$code" = 0 ] && grep -q 'nanoda kernel accepts the solution' "$TMP/comparator$1.log" \
     && grep -q 'Lean default kernel accepts the solution' "$TMP/comparator$1.log"; then
@@ -95,10 +91,6 @@ export -f runcomp
 J=$(( $(nproc) / 2 )); J=$(( J < 2 ? 2 : J > 8 ? 8 : J ))
 printf '%s\0' "${KEYS[@]}" | xargs -0 -P "$J" -I{} bash -c 'runcomp "{}"'
 for k in "${KEYS[@]}"; do compare "$k"; done
-for k in "${!OMIT[@]}"; do for t in ${OMIT[$k]}; do
-  grep -qE "^theorem $t\b" "$V/Challenge${k#_}.lean" && grep -q "$t" "$V/${WHY[$k]}.lean" \
-    && ok "$t (Challenge${k#_}.lean) has no solution: see ${WHY[$k]}.lean" || bad "$t: no explanation in ${WHY[$k]}.lean"
-done; done
 python3 -I "$V/extract-check.py" && ok "the statements taken out of a received file are word for word those of that file; Challenge6.lean is the received one but for the repair" || bad "extract-check.py"
 python3 -I - <<'PY' && ok "review.json quotes Challenge.lean word for word" || bad "review.json"
 import hashlib, json, re, sys

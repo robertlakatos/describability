@@ -1,8 +1,7 @@
 import Challenge3b
 import SpecLintCore
 
-/-! The vacuity check of `SpecLintCore.lean`, run on `Challenge3b.lean`. It does not find that
-`PartialComputableIndexing` and `OracleProgramEnumeration` have no instance; that is proved in
-`NonVacuity2c.lean` and `NonVacuity3b.lean`. -/
+/-! The vacuity check of `SpecLintCore.lean`, run on `Challenge3b.lean`. That the hypotheses of its statements can
+be satisfied is not checked here but proved in `NonVacuity3b.lean`. -/
 
 #vacuity_lint Challenge3b

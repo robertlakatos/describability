@@ -12,6 +12,13 @@ As they were at commit `1c2f102`. To check them, check out that commit and run `
 - `Refuted4b.lean`: proves that `spec_21d` of an earlier `Challenge4b.lean` is false. That statement was removed; the three of
   `../Challenge5a.lean` and `spec_21d_fails` replace it.
 
+## `Challenge4c.lean`, `Empty4c.lean`
+
+As they were at commit `b1c8abb`. `Challenge4c.lean` had two statements, `spec_22d` and `spec_22d_halting`, about every
+`OracleProgramEnumeration`; `Empty4c.lean` proves that there is none, so the statements said nothing. At the same time
+`spec_15_W` and `spec_15_O` were removed from `../Challenge2c.lean` and `spec_18d_O` from `../Challenge3b.lean`, with the definitions
+that only these used, for the same reason (`../Refuted2.lean`). The five statements have new versions in `../Challenge6b.lean`.
+
 ## Version 3 of the specification (rejected)
 
 `Challenge.lean`, `ambiguities.md`, `V3Refuted.lean` and `differences.md` as they were at commit `4bae796`.

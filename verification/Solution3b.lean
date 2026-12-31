@@ -5,9 +5,6 @@ import Bridge3bProofs
 
 The statements are word for word those of `Challenge3b.lean`; its definitions are copied in
 `Bridge3b.lean`.
-
-`spec_18d_O` has no solution here: it speaks about every `PartialComputableIndexing`, and no such
-object exists (`NonVacuity2c.lean`), so it would be proved without saying anything about Kleene's O.
 -/
 
 open MeasureTheory

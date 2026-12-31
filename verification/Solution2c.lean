@@ -6,11 +6,6 @@ import Bridge2cReindex
 The statements are word for word those of `Challenge2c.lean`; its definitions are copied in
 `Bridge2c.lean`. Proposition 13 goes through `Bridge2cProofs.lean` and `Bridge2cReindex.lean`,
 Theorem 14 through the format bridges of `Bridge.lean`.
-
-Two statements of the specification have no solution here: `spec_15_W` and `spec_15_O` speak about
-every `PartialComputableIndexing`, and no such object exists (`NonVacuity2c.lean`), so they would be
-proved without saying anything about W or O. The repository's own Corollary 15 is compared with the
-paper in `PaperA8.lean`.
 -/
 
 open MeasureTheory
