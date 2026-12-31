@@ -266,6 +266,7 @@ minden kiszámítható tippelő szabály legalább egyszer eltalálja.
 | Legalább két kérdés esetén a kitalálhatatlan bemenet nem kiszámítható, és a feltevés határértékben sem tesztelhető | `unguessable_not_computable`, `unguessable_not_limitVerifiable` | nem találtunk előzményt |
 | „Minden fordulót megnyernek”: csak cáfolható, véglegesen sosem igazolható | `wins_refutable`, `wins_not_surelyVerifiable` | elemi |
 | Ha minden kérdés valószínűsége pozitív, a független véletlen bemenet 1 valószínűséggel kitalálhatatlan; egy előre rögzített lokális modell, akár gép, akár nem, 1 valószínűséggel veszít | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | a szokásos Bell-érv |
+| Minden fordulóban ugyanaz az eloszlás kell: ha valamelyik kérdés valószínűsége elég gyorsan csökken, a mindig ezt tippelő szabály pozitív valószínűséggel sohasem talál, tehát a kitalálhatatlanság 1 valószínűséggel már nem igaz | `b19_never_hits`, `b19_common_law_needed` | elemi |
 
 ### 20. és 21. tétel: a zajtűrő Bell-tanúsítás és a véletlent használó bíró (3.5–3.6. pont)
 
@@ -532,11 +533,11 @@ formalizálva:
 | Lépés | Eredmény |
 | --- | --- |
 | Tiszta újrafordítás | hibátlan |
-| Tételek / `#print axioms` / kimenetek | 1506 / 1506 / 1506, fájlonként is egyezik |
+| Tételek / `#print axioms` / kimenetek | 1508 / 1508 / 1508, fájlonként is egyezik |
 | Tiltott kulcsszavak (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | nincs |
-| Axióma-audit a lefordított környezet mind a 4909 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
+| Axióma-audit a lefordított környezet mind a 4911 `Describability.*` deklarációján (definíciók és generált segédtételek is) | csak a három megengedett |
 | Kernel-újrajátszás (`leanchecker`), mind a 63 modul | hibátlan |
-| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 41 859 deklaráció | hibátlan |
+| Független külső kernel (`nanoda`, Rust): a teljes függőségi lezárt, 41 869 deklaráció | hibátlan |
 | Független specifikáció (`spec-check.sh`): Comparator és `nanoda` a 16 állításán | elfogadva |
 | Ugyanott: az állítások szándékosan elrontott változatai | a Comparator mind a 25-öt elutasítja, és mind a 25 bizonyítottan hamis |
 | Ugyanott: a 41 definíció és a 16 állítás ürességvizsgálata | nincs lelet |
@@ -712,7 +713,7 @@ describability/
 │   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, PrivateNames.lean   hidak a második rész definícióihoz
 │   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   ugyanaz a `ChallengeX.lean`-hez (X = 2, 2b, 2c, 3, 3b, 4, 4b), mint lent az első részhez
 │   ├── PaperA8.lean          a cikk A.8. pontjának definíciói és a tárhelyéi egyenértékűek
-│   ├── PaperB.lean           a 19., 21. és 22. tétel azon mondatai, amelyek a könyvtárban csak részben vagy sehogy sincsenek meg
+│   ├── PaperB.lean           a 21. és a 22. tétel azon mondatai, amelyek a könyvtárban csak részben vagy sehogy sincsenek meg
 │   ├── Bridge.lean           a specifikáció és a tárhely definíciói egyenértékűek
 │   ├── Solution.lean, comparator.json   a specifikált állítások bizonyítva; a Comparator beállításai
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   példák: egy fogalom sem üres, a feltételek nem ellentmondásosak

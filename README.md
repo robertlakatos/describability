@@ -269,6 +269,7 @@ rule is right at least once.
 | With at least two questions, unguessable inputs are not computable, and the assumption is not testable even in the limit | `unguessable_not_computable`, `unguessable_not_limitVerifiable` | no precedent found |
 | "Every round is won" is only refutable, never finally confirmed | `wins_refutable`, `wins_not_surelyVerifiable` | elementary |
 | If every question has positive probability, independent random inputs are unguessable with probability 1; a local model fixed in advance, machine or not, loses with probability 1 | `unguessable_ae`, `certifies_ae`, `fixed_model_loses_ae` | the usual Bell argument |
+| The questions of all rounds must have the same distribution: if the probability of some question decreases fast enough, the rule that always guesses it never hits with positive probability, so unguessability with probability 1 fails | `b19_never_hits`, `b19_common_law_needed` | elementary |
 
 ### Theorems 20 and 21: noisy Bell certification, and the judge who uses randomness (Sections 3.5–3.6)
 
@@ -539,11 +540,11 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Step | Result |
 | --- | --- |
 | Clean rebuild | no errors |
-| Theorems / `#print axioms` / outputs | 1506 / 1506 / 1506, matching per file as well |
+| Theorems / `#print axioms` / outputs | 1508 / 1508 / 1508, matching per file as well |
 | Forbidden keywords (`sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `opaque`, …) | none |
-| Axiom audit on all 4909 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
+| Axiom audit on all 4911 `Describability.*` declarations of the compiled environment (including definitions and generated auxiliary theorems) | only the three allowed ones |
 | Kernel replay (`leanchecker`), all 63 modules | no errors |
-| Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 859 declarations | no errors |
+| Independent external kernel (`nanoda`, Rust): the full dependency closure, 41 869 declarations | no errors |
 | Independent specification (`spec-check.sh`): Comparator with `nanoda` on its 16 statements | accepted |
 | The same: deliberately wrong variants of these statements | all 25 rejected by Comparator, and all 25 proved false |
 | The same: vacuity check of its 41 definitions and 16 statements | no findings |
@@ -723,7 +724,7 @@ describability/
 │   ├── Bridge2*.lean, Bridge3*.lean, Bridge4*.lean, PrivateNames.lean   bridges for the definitions of part two
 │   ├── SolutionX.lean, comparatorX.json, NonVacuityX.lean, SpecLintX.lean, negativeX/   for `ChallengeX.lean` (X = 2, 2b, 2c, 3, 3b, 4, 4b), the same as below for part one
 │   ├── PaperA8.lean          the definitions of Appendix A.8 of the paper and of the repository are equivalent
-│   ├── PaperB.lean           sentences of Theorems 19, 21 and 22 that the library has only in parts or not at all
+│   ├── PaperB.lean           sentences of Theorems 21 and 22 that the library has only in parts or not at all
 │   ├── Bridge.lean           the definitions of the specification and of the repository are equivalent
 │   ├── Solution.lean, comparator.json   the specified statements proved; the settings of Comparator
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   examples: no notion is empty, no hypotheses contradict

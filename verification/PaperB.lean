@@ -5,14 +5,13 @@ import PaperA8
 
 `blind-spec-feedback-4.md` quotes the final wording of B.3, B.15, B.18(c)–(d), B.21(d)–(e), B.22(d) and of
 Appendix A.8. `differences.md` (6.7) lists sentence by sentence which theorem proves it; most of them are in the library.
+The last sentence of the probabilistic version of Theorem 19 is now there too (`Bell.b19_common_law_needed`).
 This file contains the rest:
 
 * Theorem 21(d): the library assumes p ≤ 1; the paper does not mention it, because it follows if the hypothesis is
   not empty.
 * Theorem 21(e), “all this is also true of questioning judges”: the library has (a), (b), Theorem 9 and verification
   with probability 1 by a computable judge; here are the second sentence of (c), Corollary 10 and Theorem 14.
-* Theorem 19, probabilistic version: “The condition of a common distribution cannot be dropped.” No specified
-  statement and no theorem of the library says this.
 * Theorem 22(d): “x′ ≥_T ∅″” with the jump of A.8, “the set of programs that halt given x”. `PaperA8.jump_equiv`
   compares this set with the jump of the library for one x; here is the same for the double jump, so for the whole
   sentence.
@@ -114,54 +113,6 @@ theorem b21e_thm14 {f : ℕ → ℕ} : Hyperarithmetic f ↔
   exact b21d_third
 
 #print axioms PaperB.b21e_thm14
-
-/-! ## Theorem 19, probabilistic version -/
-
-/-- “If the probability of some question decreases fast enough from round to round, then with positive probability the
-rule that always guesses this question never hits.” The questions are independent, with the law νs n in round n;
-“fast enough” means here that the probabilities of the question q have a sum below 1. Label: elementary. -/
-theorem b19_never_hits {Q : Type*} [MeasurableSpace Q] [MeasurableSingletonClass Q] (νs : ℕ → Measure Q)
-    [∀ n, IsProbabilityMeasure (νs n)] (q : Q) (h : ∑' n, νs n {q} < 1) :
-    0 < Measure.infinitePi νs {z | ∀ n, z n ≠ q} := by
-  have hm : ∀ n, MeasurableSet {z : ℕ → Q | z n = q} := fun n =>
-    (measurable_pi_apply (X := fun _ : ℕ => Q) n) (measurableSet_singleton q)
-  have hn : ∀ n, Measure.infinitePi νs {z | z n = q} = νs n {q} := fun n =>
-    (measurePreserving_eval_infinitePi νs n).measure_preimage
-      (measurableSet_singleton q).nullMeasurableSet
-  have he : {z : ℕ → Q | ∀ n, z n ≠ q} = (⋃ n, {z | z n = q})ᶜ := by ext z; simp
-  rw [he, prob_compl_eq_one_sub (MeasurableSet.iUnion hm)]
-  refine tsub_pos_of_lt ((measure_iUnion_le _).trans_lt ?_)
-  simpa only [hn] using h
-
-#print axioms PaperB.b19_never_hits
-
-/-- “The condition of a common distribution cannot be dropped”: there are independent questions with positive
-probabilities in every round that are not unguessable with probability 1. Label: elementary. -/
-theorem b19_common_law_needed : ∃ (νs : ℕ → Measure Bool) (_ : ∀ n, IsProbabilityMeasure (νs n)),
-    (∀ n b, νs n {b} ≠ 0) ∧ ¬ ∀ᵐ z ∂(Measure.infinitePi νs), Bell.Unguessable z := by
-  let c : ℕ → ℝ≥0∞ := fun n => 2⁻¹ * 2⁻¹ ^ (n + 1)
-  have hc : ∀ n, c n < 1 := fun n =>
-    (mul_le_of_le_one_right' (pow_le_one₀ zero_le (by simp))).trans_lt (by simp)
-  let νs : ℕ → Measure Bool := fun n =>
-    c n • Measure.dirac true + (1 - c n) • Measure.dirac false
-  have hp : ∀ n, IsProbabilityMeasure (νs n) := fun n =>
-    ⟨by simp [νs, add_tsub_cancel_of_le (hc n).le]⟩
-  have ht : ∀ n, νs n {true} = c n := fun n => by simp [νs]
-  have hf : ∀ n, νs n {false} = 1 - c n := fun n => by simp [νs]
-  refine ⟨νs, hp, fun n b => ?_, fun h => ?_⟩
-  · cases b with
-    | false => rw [hf]; exact (tsub_pos_of_lt (hc n)).ne'
-    | true => rw [ht]; simp [c]
-  · have h1 : ∑' n, νs n {true} < 1 := by
-      simp only [ht, c, ENNReal.tsum_mul_left, ENNReal.tsum_geometric_add_one]
-      rw [ENNReal.one_sub_inv_two, inv_inv, ENNReal.inv_mul_cancel (by simp) (by simp)]
-      simp
-    refine (b19_never_hits νs true h1).ne' (measure_mono_null (fun z hz => ?_) (ae_iff.1 h))
-    intro hu
-    obtain ⟨n, hn⟩ := hu (fun _ => true) (Computable.const true)
-    exact hz n hn
-
-#print axioms PaperB.b19_common_law_needed
 
 /-! ## Theorem 22(d), with the jump of Appendix A.8 -/
 

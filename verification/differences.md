@@ -509,7 +509,7 @@ részben: a 18. állítást, a 19., a 21. és a 22. tételt.
 22(d). Kleene O felismerése a 18(d)-ben csak közvetve szerepel.
 
 A közös eloszlásról szóló mondatot a feladatleírás (`blind-spec-input-2.md`) kifejezetten kivette a kért állítások közül. A tárhelyen
-sem volt meg; most bizonyítva van (`PaperB.b19_never_hits`, `b19_common_law_needed`). A többi felsorolt mondatot a tárhely bizonyítja
+sem volt meg; most bizonyítva van (`Bell.b19_never_hits`, `Bell.b19_common_law_needed` a `BellRandom.lean`-ben). A többi felsorolt mondatot a tárhely bizonyítja
 (6.7. pont), csak független specifikáció nem szól róluk.
 
 A bizonyításokhoz fűzött magyarázatok és a számozatlan mondatok (például a B.9. megjegyzése Kreisel eredményéről, vagy az A.7.
