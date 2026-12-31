@@ -565,9 +565,10 @@ the result.
   were made with the author's permission. The history, including the versions that were rejected or replaced, is in
   `REPORT.md` (Rounds 20–30) and in [`verification/differences.md`](verification/differences.md) (both in Hungarian).
 - *Limits.* This certifies that the repository proves what the specification says, not that the specification says
-  the same as the paper. On 30 December 2026 the author compared nine numbered statements of the paper with a
-  plain-language description of `Challenge.lean`, and judged all nine to agree
-  ([`verification/author-check.hu.md`](verification/author-check.hu.md), in Hungarian). The author did not check the Lean
+  the same as the paper. The author compared all 22 numbered statements with the paper, on the basis of a short
+  plain-language description of the formal statements, and judged all of them to agree
+  ([`verification/author-check.hu.md`](verification/author-check.hu.md),
+  [`verification/author-check-2.hu.md`](verification/author-check-2.hu.md), in Hungarian). The author did not check the Lean
   code and is not an independent reviewer.
 
 No human has checked the proofs, and there has been no independent expert review.
@@ -583,7 +584,7 @@ No human has checked the proofs, and there has been no independent expert review
 | technical repairs that make the specification compile | Claude Code, Claude Opus 5.6 | session log |
 | bridges, solution, negative tests, comparison | Claude Code, Claude Opus 5.6 | session log |
 | back-translation of `Challenge.lean` into English (`review.json`) | a separate session of Claude Opus 5.6 that saw only the Lean text | session log |
-| plain-language description of `Challenge.lean`, for the author's comparison (`author-check.hu.md`) | Claude, Claude Opus 5.6 | `author-check.hu.md` |
+| plain-language description of the formal statements, for the author's comparison | Claude, Claude Opus 5.6 | `author-check.hu.md`, `author-check-2.hu.md` |
 
 ---
 
@@ -681,7 +682,7 @@ describability/
 │   ├── SpecLintCore.lean, SpecLint.lean, lint-control.lean   automatic vacuity check, with a control file
 │   ├── negative/, NegativeLemmas.lean   25 deliberately wrong variants, each proved false
 │   ├── differences.md        specification, repository and paper compared (in Hungarian)
-│   ├── author-check.hu.md    the author's comparison of the paper with the specification (in Hungarian)
+│   ├── author-check.hu.md, author-check-2.hu.md   the author's comparison of the paper with the formal statements (in Hungarian)
 │   ├── review.json           every specified statement with its definitions and a back-translation
 │   └── history/              retired files; not checked any more
 ├── .github/workflows/        CI: build and full machine verification on every push

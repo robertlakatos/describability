@@ -1222,6 +1222,20 @@ A README-kben a futási idő is javítva van: a teljes ellenőrzés a specifiká
 
 **Ellenőrzés.** A `verification/verify.sh` könyvtári része: ALL CHECKS PASSED. A `spec-check.sh`: SPECIFICATION CHECKS PASSED (111 állítás, 137 ellenpróba). A módosításokat és a szövegek összevetését a Claude Code készítette.
 
+### Harminckettedik kör: a szerző második ellenőrző lapja
+
+**A feladat.** A 28. feladat A. része, amely a 31. körben a hiányzó fájl miatt nyitva maradt. Lean-fájl nem változott.
+
+**A lap** (`77317a1`). Az `author-check-2.hu.md` változtatás nélkül került a `verification/` mappába. SHA-256: `bb88a819f756aed1008d2c78aac94b392ca9c1b1ff908bc1b3c6cc68d0864514`. Az első lap (`author-check.hu.md`) változatlan.
+
+**Mit rögzít.** A szerző 2026. december 31-én a többi számozott állítást is összevetette a cikkel, a formális állítások rövid, köznyelvi leírása alapján, és minden sort egyezőnek ítélt. A lap A. részének leírása a tárhely tételei alapján készült, a B. részé a kész specifikáció alapján. A két lap sorai együtt mind a 22 számozott állítást lefedik, minden betűzött résszel. A szerző megjegyzése a 4. tételhez: „Feltéve ha biztosan valódi véletlen generálásról van szó.”
+
+**Amit nem rögzít.** A szerző a Lean-kódot nem ellenőrizte, és nem független értékelő. A bizonyításokat továbbra sem ellenőrizte ember, és független szakértői bírálat nem történt.
+
+**A dokumentumok.** A két README és a `differences.md` a kilenc állításról szóló mondat helyett a teljes összevetést írja le.
+
+**Ellenőrzés.** Csak szöveg változott, ezért `git diff --check` futott. A teljes ellenőrzés utoljára a 31. körben futott, ugyanezeken a Lean-fájlokon.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

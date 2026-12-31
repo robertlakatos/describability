@@ -10,9 +10,9 @@ technikai kiegészítésével. „Tárhely”: a `Describability` könyvtár. A 
 3. szakasz írja le.
 
 **Amit ez nem mutat meg.** Azt, hogy a specifikáció ugyanazt mondja-e, mint a cikk, gép nem ellenőrzi. Az alábbi táblázatot
-a Claude Code írta, amely a tárhely bizonyításait is. A szerző 2026. december 30-án tételenként összevetette a cikket a
-specifikáció köznyelvi leírásával, és mind a kilenc állítást egyezőnek ítélte (`verification/author-check.hu.md`). A
-Lean-kódot nem ellenőrizte, és nem független értékelő.
+a Claude Code írta, amely a tárhely bizonyításait is. A szerző mind a 22 számozott állítást összevetette a
+cikkel, a formális állítások rövid, köznyelvi leírása alapján, és mindet egyezőnek ítélte (`verification/author-check.hu.md`,
+`verification/author-check-2.hu.md`). A Lean-kódot nem ellenőrizte, és nem független értékelő.
 
 ## 1. A definíciók és a hidak
 

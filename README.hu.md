@@ -558,9 +558,10 @@ megoldásfájlok mind a 111 állítást levezetik, és a Lean Comparator elfogad
   szerző engedélyével történt. A történet, az elvetett és a lecserélt változatokkal együtt, a `REPORT.md`-ben (20–30. kör) és a
   [`verification/differences.md`](verification/differences.md)-ben van.
 - *Korlátok.* Ez azt tanúsítja, hogy a tárhely bizonyítja, amit a specifikáció mond, azt nem, hogy a specifikáció ugyanazt
-  mondja, mint a cikk. A szerző 2026. december 30-án a cikk kilenc számozott állítását vetette össze a `Challenge.lean`
-  köznyelvi leírásával, és mind a kilencet egyezőnek ítélte
-  ([`verification/author-check.hu.md`](verification/author-check.hu.md)). A Lean-kódot nem ellenőrizte, és nem független értékelő.
+  mondja, mint a cikk. A szerző mind a 22 számozott állítást összevetette a cikkel, a formális állítások rövid,
+  köznyelvi leírása alapján, és mindet egyezőnek ítélte
+  ([`verification/author-check.hu.md`](verification/author-check.hu.md),
+  [`verification/author-check-2.hu.md`](verification/author-check-2.hu.md)). A Lean-kódot nem ellenőrizte, és nem független értékelő.
 
 A bizonyításokat ember nem ellenőrizte, és független szakértői bírálat sem történt.
 
@@ -575,7 +576,7 @@ A bizonyításokat ember nem ellenőrizte, és független szakértői bírálat 
 | a technikai javítások, amelyekkel a specifikáció lefordul | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
 | hidak, megoldás, ellenpróbák, összevetés | Claude Code, Claude Opus 5.6 | a munkamenet naplója |
 | a `Challenge.lean` visszafordítása angolra (`review.json`) | a Claude Opus 5.6 külön munkamenete, amely csak a Lean-szöveget látta | a munkamenet naplója |
-| a `Challenge.lean` köznyelvi leírása a szerző összevetéséhez (`author-check.hu.md`) | Claude, Claude Opus 5.6 | `author-check.hu.md` |
+| a formális állítások köznyelvi leírása a szerző összevetéséhez | Claude, Claude Opus 5.6 | `author-check.hu.md`, `author-check-2.hu.md` |
 
 ---
 
@@ -673,7 +674,7 @@ describability/
 │   ├── SpecLintCore.lean, SpecLint.lean, lint-control.lean   automatikus ürességvizsgálat, kontrollfájllal
 │   ├── negative/, NegativeLemmas.lean   25 szándékosan elrontott változat, mindegyik cáfolva
 │   ├── differences.md        a specifikáció, a tárhely és a cikk összevetése
-│   ├── author-check.hu.md    a szerző összevetése a cikk és a specifikáció között
+│   ├── author-check.hu.md, author-check-2.hu.md   a szerző összevetése a cikk és a formális állítások között
 │   ├── review.json           minden specifikált állítás a definícióival és visszafordítással (angolul)
 │   └── history/              kivezetett fájlok; már nem ellenőrizzük
 ├── .github/workflows/        CI: fordítás és teljes gépi ellenőrzés minden pushnál
