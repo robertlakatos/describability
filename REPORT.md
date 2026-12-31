@@ -972,6 +972,40 @@ A `comparator.json` sem felel meg változtatás nélkül: a Palomar az `external
 
 **README.** Az emberi ellenőrzésről szóló mondat a szerző szövegére változott. A CC BY 4.0 alá tartozó szövegek közé a `blind-spec-input-2.md` is bekerült, mert a cikkből való.
 
+### Huszonhatodik kör: a specifikáció második része, a `Challenge2.lean` harmadik változata
+
+**A feladat.** A harmadik változat befagyasztása és fordítása, megengedett technikai javítások, híd, megoldás, Comparator-beállítás és ellenpróbák mindenhez, ami lefordul; kiterjesztett ürességvizsgálat; a cikk A.8. pontjának összevetése a tárhellyel.
+
+**Ami megérkezett.** A `Challenge2.lean` harmadik változata és az első visszajelzés (`visszajelzes-2-resz.md`, a tárhelyen `verification/blind-spec-feedback-2.md`). Nem érkezett meg a `visszajelzes-3-kor.md`, a másik hét fájl harmadik változata és az új `ambiguities2.md`. A hét fájlnak ezért továbbra is a második változata van a tárhelyen, és egyik sem fordul le.
+
+| Fájl | SHA-256 | Commit |
+| --- | --- | --- |
+| `Challenge2.lean`, ahogy érkezett | `0c55cab852b90387c7fbd88aeb860c332fe8f4a007b602643bd344c1bb4567d4` | `0f6184d` |
+| `Challenge2.lean`, a technikai javítás után | `06c746108ee3b82fa81a12d5305e47e84f2a0221081ba2b0f50075e82631b90e` | `7dd3536` |
+| `blind-spec-feedback-2.md` | `63e39cb28fe581e75970f66896f8bae84d5bb8869edf91aceb646ce9b474937f` | `0f6184d` |
+
+**Technikai javítás.** Egy hiba volt; a fordító üzenete: `verification/fordito-uzenetek-3.md`. A javítást a Claude Code írta, nem a specifikáció szerzője:
+
+| Sor | Régi szöveg | Új szöveg | Indok |
+| --- | --- | --- | --- |
+| 131 | `termination_by sizeOf φ` | törölve | az `ArithFormula.subst` végességének bizonyítása nyitva hagyott egy célt; a két sor nélkül a Lean strukturális rekurzióként elfogadja a definíciót |
+| 132 | `decreasing_by all_goals simp_wf` | törölve | ugyanaz |
+
+A definíció egyenletei és az állítások szövege nem változott. Más fájlt nem javítottunk: a `Challenge2b.lean` hibái között olyan is van, amelyhez egy típust vagy egy állítást kellene módosítani, és a többi hat fájl erre épül.
+
+**Eredmény.** A `Challenge2.lean` mind a 9 állítása (`spec_1a`, `spec_1b`, `nonempty_ArithmeticEnumeration`, `spec_11`, `spec_12_H1`–`H4`, `spec_12_nonempty`) bizonyítva van; a Comparator és a `nanoda` elfogadja (`comparator2.json`). Mind a 11 szándékosan elrontott változatot a Comparator elutasítja, és mind a 11 bizonyítottan hamis (`negative2/`). A hidak a `Bridge2*.lean` fájlokban vannak. A H4 biztos cáfolhatóságát a specifikáció más levezethetőség-fogalma miatt külön kellett bizonyítani (`Bridge2Diagram.lean`).
+
+**Üresség.** Az állítások egyetlen paraméterként szereplő szerkezetének, az `ArithmeticEnumeration`-nak van példánya. A H4 már nem üres. Példák és ellenpéldák a definíciókra: `NonVacuity2.lean`. Az automatikus vizsgálat 0 találatot ad.
+
+**Az A.8. pont.** Ahol a tárhely más alakban mondja ki a fogalmat, az egyenértékűséget a `PaperA8.lean` bizonyítja: kiszámítható törvény (egész, illetve természetes számok hányadosa), Kleene O mint a legszűkebb ilyen rendszer, az ugrás és a megállási probléma. Két megállapítás a cikk szövegéről:
+
+1. „The field of the ordering consists of the numbers a with a ≤ a.” Nem derül ki, mi történik, ha a ≤ b igaz, de a vagy b nincs a mezőben. A két olvasat különböző halmazt ad, a 15. következmény mindkettőre igaz.
+2. A 17. tétel utáni bekezdés második pontja csak 0–1 válaszokra igaz; végtelen válaszhalmazra bizonyítottan hamis (`after_thm17_second_fails`). A bekezdés ezt nem mondja ki.
+
+A részletek a `differences.md` 6.3. és 6.4. pontjában vannak. A B.3., a B.18(c) és a B.21(d) pontosított mondatát nem tudtuk összevetni, mert a `visszajelzes-3-kor.md` hiányzik.
+
+**Ellenőrzés.** A `verification/verify.sh` eredménye: ALL CHECKS PASSED. A `Describability` könyvtár nem változott (1506 tétel, 4909 deklaráció, 63 modul, a `nanoda` 41 859 deklarációt fogadott el). Az új fájlokban 192 tétel van (`Bridge2Syntax` 22, `Bridge2Arith` 55, `Bridge2Models` 29, `Bridge2Diagram` 44, `Solution2` 9, `NonVacuity2` 17, `PaperA8` 16), mind csak a három szokásos axiómával. A `spec-check.sh` az első rész 16 állítása és 25 ellenpróbája mellett a `Challenge2.lean` 9 állítását és 11 ellenpróbáját is ellenőrzi. A második rész másik hét fájlja ebben nincs benne.
+
 ## Eltérések a cikk szövegétől
 
 **Viselkedés H5-ben.** A cikkben y ∈ ℕ^ℕ, a mondatok egy σ₀, σ₁, … felsorolásán indexelve, és a (tₙ, wₙ) pár egy számba van kódolva. Az első körben (`Tarski.lean`) `y : Sentence → Bool × ℕ`, a harmadik körben (`Prop13.lean`) a formulakódokon indexelt `y : ℕ → Bool × ℕ`. A kilencedik körben a cikk saját ábrázolása is formalizálva van (`Reindexing.lean`): y ∈ ℕ^ℕ, y(n) a σₙ mondatra adott pár 2w + t kódja, tetszőleges kiszámítható, ismétlés nélküli, minden mondatot felsoroló σ-ra. Erre az ábrázolásra is bizonyítva van a 13. állítás minden része és a 14(a) tétel (`SentEnum.H5P_eq_singleton`, `prop13_refutableP`, `prop13_excludesP`, `prop13_formatP`, `thm14aP`).

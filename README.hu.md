@@ -540,6 +540,7 @@ formalizálva:
 | Független specifikáció (`spec-check.sh`): Comparator és `nanoda` a 16 állításán | elfogadva |
 | Ugyanott: az állítások szándékosan elrontott változatai | a Comparator mind a 25-öt elutasítja, és mind a 25 bizonyítottan hamis |
 | Ugyanott: a 41 definíció és a 16 állítás ürességvizsgálata | nincs lelet |
+| Ugyanez a második rész első fájljára (`Challenge2.lean`): 9 állítás | elfogadva; mind a 11 elrontott változat elutasítva és cáfolva |
 
 **Tartalmi átnézés.** A gépi ellenőrzés a bizonyítások helyességét garantálja, azt nem, hogy a
 Lean-állítás azt mondja, amit a cikk. Ezt három független átnézés vetette össze a cikk szövegével.
@@ -687,9 +688,13 @@ describability/
 │   ├── Challenge.lean, ambiguities.md   függetlenül írt specifikáció (szándékosan tartalmaz `sorry`-t)
 │   ├── blind-spec-input.md   a szöveg, amelyből a specifikáció készült
 │   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
-│   │                         a specifikáció második része, ahogy megérkezett; még nem fordul le, semmi sincs ellenőrizve
-│   ├── fordito-uzenetek.md, fordito-uzenetek-2.md   a fordító üzenetei a második rész két változatáról
+│   │                         a specifikáció második része; egyelőre csak a `Challenge2.lean` fordul le, és azt ellenőrizzük
+│   ├── fordito-uzenetek.md, -2, -3   a fordító üzenetei a második rész három változatáról
+│   ├── blind-spec-feedback-2.md   az első visszajelzés a specifikáció írójának, a cikk pontosított mondataival
 │   ├── Refuted2.lean, Refuted3.lean   a második rész hamis és üres állításai; a bizonyítások
+│   ├── Bridge2*.lean, PrivateNames.lean   hidak a `Challenge2.lean` definícióihoz
+│   ├── Solution2.lean, comparator2.json, NonVacuity2.lean, SpecLint2.lean, negative2/   ugyanaz a `Challenge2.lean`-hez, mint lent az első részhez
+│   ├── PaperA8.lean          a cikk A.8. pontjának definíciói és a tárhelyéi egyenértékűek
 │   ├── Bridge.lean           a specifikáció és a tárhely definíciói egyenértékűek
 │   ├── Solution.lean, comparator.json   a specifikált állítások bizonyítva; a Comparator beállításai
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   példák: egy fogalom sem üres, a feltételek nem ellentmondásosak
@@ -717,7 +722,7 @@ A rekordban a cikk magyarul és angolul, a LaTeX-forrás és a közreműködést
 
 ## Licenc
 
-Copyright 2026 Lakatos Róbert. A kód licence Apache 2.0 ([`LICENSE`](LICENSE)); a cikkből átvett szöveg (`verification/blind-spec-input.md`, `verification/blind-spec-input-2.md`, `verification/author-check.hu.md` és az idézett mondatok) licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Copyright 2026 Lakatos Róbert. A kód licence Apache 2.0 ([`LICENSE`](LICENSE)); a cikkből átvett szöveg (`verification/blind-spec-input.md`, `verification/blind-spec-input-2.md`, `verification/blind-spec-feedback-2.md`, `verification/author-check.hu.md` és az idézett mondatok) licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Hivatkozások
 

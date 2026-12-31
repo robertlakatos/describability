@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge2",
+  "solution_module": "Solution2",
+  "theorem_names": [
+    "spec_1a",
+    "spec_1b",
+    "nonempty_ArithmeticEnumeration",
+    "spec_11",
+    "spec_12_H1",
+    "spec_12_H2",
+    "spec_12_H3",
+    "spec_12_H4",
+    "spec_12_nonempty"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "external_kernels": { "nanoda": ["nanoda_bin"] }
+}

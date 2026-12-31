@@ -4,7 +4,9 @@
 # Steps: (a) build: bridges, solution, examples, negative tests; no `sorry` where it is not wanted;
 # (b) vacuity check of the specification, with a control file that must fail, (c) Lean Comparator
 # with nanoda: `Solution` proves exactly the statements of `Challenge`, (d) Comparator rejects every
-# deliberately wrong variant in `negative/`, and each variant is proved false.
+# deliberately wrong variant in `negative/`, and each variant is proved false. Part two: the same for
+# `Challenge2`, `Solution2` and `negative2/`; its other files are not checked, because they do not
+# compile yet (see `differences.md`, section 6).
 # It does not show that the specification says the same as the paper: a person has to read that.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -22,7 +24,8 @@ echo "[a] Build of the specification, the bridges, the solution and the tests"
 if lake build Specification > "$TMP/build.log" 2>&1; then ok "lake build Specification"
 else bad "lake build Specification"; grep -A12 '^error' "$TMP/build.log" | head -40; fi
 hits=$(grep -nE '\bsorry\b|\badmit\b|^axiom |native_decide|implemented_by|\bunsafe\b|^opaque|@\[extern|debug\.skipKernelTC|ofReduceBool' \
-  $V/Bridge.lean $V/Solution.lean $V/NonVacuity.lean $V/HypothesesSatisfiable.lean $V/NegativeLemmas.lean $V/Refuted2.lean $V/Refuted3.lean)
+  $V/Bridge.lean $V/Solution.lean $V/NonVacuity.lean $V/HypothesesSatisfiable.lean $V/NegativeLemmas.lean $V/Refuted2.lean $V/Refuted3.lean \
+  $V/PrivateNames.lean $V/Bridge2*.lean $V/Solution2.lean $V/NonVacuity2.lean $V/PaperA8.lean)
 [ -z "$hits" ] && ok "no sorry/admit/axiom/native_decide in the bridges, the solution and the examples" || bad "$hits"
 # Every theorem of these files, and the refutation in every negative test, has a clean axiom list.
 python3 -I - "$TMP/build.log" <<'PY' && ok "axioms" || bad "axioms"
@@ -33,16 +36,17 @@ for m in re.finditer(r"'([\w.₀-₉]+)' (?:depends on axioms: \[([^\]]*)\]|does
     out[m[1]] = set(re.split(r',\s*', m[2])) if m[2] else set()
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 bad = 0
-for f in ['Bridge', 'Solution', 'NonVacuity', 'HypothesesSatisfiable', 'NegativeLemmas', 'Refuted2', 'Refuted3'] + \
-        sorted(p[len('verification/'):-len('.lean')] for p in glob.glob('verification/negative/*.lean')):
+for f in ['Bridge', 'Solution', 'NonVacuity', 'HypothesesSatisfiable', 'NegativeLemmas', 'Refuted2', 'Refuted3',
+          'Bridge2Syntax', 'Bridge2Arith', 'Bridge2Models', 'Bridge2Diagram', 'Solution2', 'NonVacuity2', 'PaperA8'] + \
+        sorted(p[len('verification/'):-len('.lean')] for p in glob.glob('verification/negative*/*.lean')):
     text = open(f'verification/{f}.lean', encoding='utf-8').read()
     names = re.findall(r'^#print axioms (\S+)', text, re.M)
-    thms = re.findall(r'^theorem (\S+)', text, re.M)
-    want = 1 if f.startswith('negative/') else len(thms)
+    thms = re.findall(r'^(?:@\[simp\] )?theorem (\S+)', text, re.M)
+    want = 1 if f.startswith('negative') else len(thms)
     wrong = [n for n in names if n not in out or not out[n] <= allowed]
     if len(names) != want or not names or wrong:
         print(f'      {f}: {len(thms)} theorems, {len(names)} #print axioms, not clean: {wrong}'); bad = 1
-    elif not f.startswith('negative/'):
+    elif not f.startswith('negative'):
         print(f'      {f}: {len(names)} theorems')
 sys.exit(bad)
 PY
@@ -50,8 +54,8 @@ PY
 echo "[b] Vacuity check"
 # A broken specification fails already at (a); here the summary line is checked, and the control.
 grep -o 'VACUITY LINT: .*' "$TMP/build.log" | sed 's/^/      /'
-grep -q 'VACUITY LINT: [1-9][0-9]* definitions, [1-9][0-9]* statements.* 0 findings' "$TMP/build.log" \
-  && ok "no empty definition or statement in Challenge.lean" || bad "vacuity check"
+[ "$(grep -c 'VACUITY LINT: [1-9][0-9]* definitions, [1-9][0-9]* statements.* 0 findings' "$TMP/build.log")" = 2 ] \
+  && ok "no empty definition or statement in Challenge.lean and Challenge2.lean" || bad "vacuity check"
 if lake env lean $V/lint-control.lean > "$TMP/control.log" 2>&1; then bad "the control file passed"; else
   miss=""; for n in A B C D "E'" F t1 t2 t3 t4 t9; do grep -q "VACUOUS $n:" "$TMP/control.log" || miss="$miss $n"; done
   extra=$(grep -cE 'VACUOUS (ok|okS):' "$TMP/control.log")
@@ -59,14 +63,22 @@ if lake env lean $V/lint-control.lean > "$TMP/control.log" 2>&1; then bad "the c
 fi
 
 echo "[c] Comparator with nanoda"
-lake comparator --config $V/comparator.json > "$TMP/cmp.log" 2>&1; code=$?
-n=$(python3 -I -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["theorem_names"]))' $V/comparator.json)
-specs=$(grep -cE '^theorem ' $V/Challenge.lean)
-[ "$n" = "$specs" ] && ok "comparator.json lists all $n theorems of Challenge.lean" || bad "comparator.json: $n names, Challenge.lean: $specs theorems"
-if [ $code = 0 ] && grep -q 'nanoda kernel accepts the solution' "$TMP/cmp.log" \
-  && grep -q 'Lean default kernel accepts the solution' "$TMP/cmp.log"; then
-  ok "Comparator accepts the solution (Lean kernel and nanoda)"
-else bad "Comparator, exit code $code"; tail -5 "$TMP/cmp.log" | cut -c1-500; fi
+compare() { # specification, configuration
+  code=$(cat "$TMP/$2.code")
+  n=$(python3 -I -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["theorem_names"]))' "$V/$2.json")
+  specs=$(grep -cE '^theorem ' "$V/$1.lean")
+  [ "$n" = "$specs" ] && ok "$2.json lists all $n theorems of $1.lean" || bad "$2.json: $n names, $1.lean: $specs theorems"
+  if [ $code = 0 ] && grep -q 'nanoda kernel accepts the solution' "$TMP/$2.log" \
+    && grep -q 'Lean default kernel accepts the solution' "$TMP/$2.log"; then
+    ok "Comparator accepts the solution of $1.lean (Lean kernel and nanoda)"
+  else bad "Comparator on $1.lean, exit code $code"; tail -5 "$TMP/$2.log" | cut -c1-500; fi
+}
+for c in comparator comparator2; do
+  (lake comparator --config "$V/$c.json" > "$TMP/$c.log" 2>&1; echo $? > "$TMP/$c.code") &
+done
+wait
+compare Challenge comparator
+compare Challenge2 comparator2
 python3 -I - <<'PY' && ok "review.json quotes Challenge.lean word for word" || bad "review.json"
 import hashlib, json, re, sys
 c = open('verification/Challenge.lean', encoding='utf-8').read()
@@ -80,24 +92,29 @@ sys.exit(not (r['sha256'] == hashlib.sha256(c.encode()).hexdigest()
 PY
 
 echo "[d] Negative tests"
-lake env leanexport Solution -- $(python3 -I -c 'import json,sys; print(*json.load(open(sys.argv[1]))["theorem_names"])' $V/comparator.json) > "$TMP/solution.export"
 export TMP V
-one() {
-  m=$(basename "$1" .lean); t=$(grep -oE '^theorem [A-Za-z0-9_]+' "$1" | head -1 | cut -d' ' -f2)
-  printf '{"challenge_module":"negative.%s","solution_module":"Solution","theorem_names":["%s"],"definition_names":[],"permitted_axioms":["propext","Classical.choice","Quot.sound"]}' \
-    "$m" "$t" > "$TMP/$m.json"
-  lake comparator --config "$TMP/$m.json" --solution-from-export "$TMP/solution.export" > "$TMP/$m.log" 2>&1; c=$?
-  why=$(grep -E '^error: .*(do not match|does not match|mismatch)' "$TMP/$m.log" | head -1 | cut -c1-200)
+one() { # file, solution
+  d=$(basename "$(dirname "$1")"); m=$(basename "$1" .lean)
+  t=$(grep -oE '^theorem [A-Za-z0-9_]+' "$1" | head -1 | cut -d' ' -f2)
+  printf '{"challenge_module":"%s.%s","solution_module":"%s","theorem_names":["%s"],"definition_names":[],"permitted_axioms":["propext","Classical.choice","Quot.sound"]}' \
+    "$d" "$m" "$2" "$t" > "$TMP/$d.$m.json"
+  lake comparator --config "$TMP/$d.$m.json" --solution-from-export "$TMP/$2.export" > "$TMP/$d.$m.log" 2>&1; c=$?
+  why=$(grep -E '^error: .*(do not match|does not match|mismatch)' "$TMP/$d.$m.log" | head -1 | cut -c1-200)
   if [ $c = 1 ] && [ -n "$why" ]; then echo "REJECTED $m: ${why#error: }"
-  else echo "PROBLEM $m: exit code $c: $(grep '^error' "$TMP/$m.log" | head -2 | cut -c1-300)"; fi
+  else echo "PROBLEM $m: exit code $c: $(grep '^error' "$TMP/$d.$m.log" | head -2 | cut -c1-300)"; fi
 }
 export -f one
-ls $V/negative/*.lean | xargs -P "$(( $(nproc) < 6 ? $(nproc) : 6 ))" -I{} bash -c 'one {}' | sort > "$TMP/neg.log"
-sed 's/^/      /' "$TMP/neg.log"
-total=$(ls $V/negative/*.lean | wc -l); rej=$(grep -c '^REJECTED' "$TMP/neg.log")
-[ "$total" = "$rej" ] && ok "Comparator rejects all $total wrong variants; all $total are proved false" || bad "$rej of $total rejected"
-miss=$(for t in $(grep -oE '^theorem [A-Za-z0-9_]+' $V/Challenge.lean | cut -d' ' -f2); do grep -qE "^theorem $t\b" $V/negative/*.lean || echo "$t"; done)
-[ -z "$miss" ] && ok "every specified theorem has a wrong variant" || bad "no wrong variant for: $miss"
+negatives() { # specification, solution, configuration, folder
+  lake env leanexport "$2" -- $(python3 -I -c 'import json,sys; print(*json.load(open(sys.argv[1]))["theorem_names"])' "$V/$3.json") > "$TMP/$2.export"
+  ls "$V/$4"/*.lean | xargs -P "$(( $(nproc) < 6 ? $(nproc) : 6 ))" -I{} bash -c "one {} $2" | sort > "$TMP/neg.log"
+  sed 's/^/      /' "$TMP/neg.log"
+  total=$(ls "$V/$4"/*.lean | wc -l); rej=$(grep -c '^REJECTED' "$TMP/neg.log")
+  [ "$total" = "$rej" ] && ok "Comparator rejects all $total wrong variants of $1.lean; all $total are proved false" || bad "$rej of $total rejected"
+  miss=$(for t in $(grep -oE '^theorem [A-Za-z0-9_]+' "$V/$1.lean" | cut -d' ' -f2); do grep -qE "^theorem $t\b" "$V/$4"/*.lean || echo "$t"; done)
+  [ -z "$miss" ] && ok "every theorem of $1.lean has a wrong variant" || bad "no wrong variant for: $miss"
+}
+negatives Challenge Solution comparator negative
+negatives Challenge2 Solution2 comparator2 negative2
 
 echo
 [ $fail = 0 ] && echo "SPECIFICATION CHECKS PASSED" || echo "THERE WERE ERRORS (specification)"

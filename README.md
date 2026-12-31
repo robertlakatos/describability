@@ -547,6 +547,7 @@ the definitional choices with the textbook form (without an oracle). Not formali
 | Independent specification (`spec-check.sh`): Comparator with `nanoda` on its 16 statements | accepted |
 | The same: deliberately wrong variants of these statements | all 25 rejected by Comparator, and all 25 proved false |
 | The same: vacuity check of its 41 definitions and 16 statements | no findings |
+| The same for the first file of part two (`Challenge2.lean`): 9 statements | accepted; all 11 wrong variants rejected and proved false |
 
 **Content review.** Machine verification guarantees the correctness of the proofs, not that the
 Lean statement says what the paper says. Three independent reviews compared this against the text
@@ -696,9 +697,13 @@ describability/
 │   ├── Challenge.lean, ambiguities.md   independently written specification (contains `sorry` on purpose)
 │   ├── blind-spec-input.md   the text the specification was written from
 │   ├── Challenge2.lean, 2b, 2c, 3, 3b, 4, 4b, 4c, ambiguities2.md, blind-spec-input-2.md
-│   │                         part two of the specification, as received; it does not compile yet, nothing is checked
-│   ├── fordito-uzenetek.md, fordito-uzenetek-2.md   the compiler's messages on the two versions of part two
+│   │                         part two of the specification; so far only `Challenge2.lean` compiles and is checked
+│   ├── fordito-uzenetek.md, -2, -3   the compiler's messages on the three versions of part two
+│   ├── blind-spec-feedback-2.md   the first feedback to the writer of the specification, with the clarified sentences of the paper
 │   ├── Refuted2.lean, Refuted3.lean   the false and the empty statements of part two; the proofs
+│   ├── Bridge2*.lean, PrivateNames.lean   bridges for the definitions of `Challenge2.lean`
+│   ├── Solution2.lean, comparator2.json, NonVacuity2.lean, SpecLint2.lean, negative2/   for `Challenge2.lean`, the same as below for part one
+│   ├── PaperA8.lean          the definitions of Appendix A.8 of the paper and of the repository are equivalent
 │   ├── Bridge.lean           the definitions of the specification and of the repository are equivalent
 │   ├── Solution.lean, comparator.json   the specified statements proved; the settings of Comparator
 │   ├── NonVacuity.lean, HypothesesSatisfiable.lean   examples: no notion is empty, no hypotheses contradict
@@ -726,7 +731,7 @@ The record contains the paper in Hungarian and English, the LaTeX sources, and a
 
 ## Licence
 
-Copyright 2026 Róbert Lakatos. The code is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE)); the text taken from the paper (`verification/blind-spec-input.md`, `verification/blind-spec-input-2.md`, `verification/author-check.hu.md` and the quoted sentences) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Copyright 2026 Róbert Lakatos. The code is licensed under the Apache License 2.0 ([`LICENSE`](LICENSE)); the text taken from the paper (`verification/blind-spec-input.md`, `verification/blind-spec-input-2.md`, `verification/blind-spec-feedback-2.md`, `verification/author-check.hu.md` and the quoted sentences) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## References
 

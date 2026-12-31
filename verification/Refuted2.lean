@@ -13,6 +13,8 @@ definition of `PA` contains the substitution that does not compile. The result h
 * No theory satisfies `CompleteConsistentExtensionPA`, because derivability also yields open formulas and
   a theory may contain only sentences. So `H4 E` is empty: `spec_12_nonempty` is false and
   `spec_12_H4` speaks of the empty hypothesis.
+  This concerns the second version only: the third version of `Challenge2.lean` (commit `0f6184d`) asks only
+  for the derivable sentences, and there `spec_12_nonempty` and `spec_12_H4` are proved (`Solution2.lean`).
 * `UniversalBinaryPrinter`, `PartialComputableIndexing` and `OracleProgramEnumeration` have no instance, by
   diagonalization: each of them asks for a total computable function that is universal for the total
   computable functions. So every statement about "every such machine" is empty: `spec_3`, `spec_3_data`,

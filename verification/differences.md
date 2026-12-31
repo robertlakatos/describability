@@ -118,17 +118,18 @@ részt írja le. A többi (köztük a 14(b) teljes alakja, a 19(c), a 19. valós
 A `blind-spec-input.md` a 19. tétel valószínűségi változatában azt is kimondja, hogy a kérdések minden körben ugyanabból
 az eloszlásból valók. A megjelent 1.0 változatban ez a kitétel nem szerepel. A 16 állítást ez nem érinti.
 
-## 6. A második rész: előzetes megállapítások
+## 6. A második rész
 
-A második rész második változata nyolc fájl (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `4c`), befagyasztva az
-`51f849d` commitban. A `Challenge2.lean` nem fordul le, és a többi mind erre épül, ezért hidak és megoldások még nincsenek.
-Az alábbi pontok a befagyasztott szövegről szólnak, és a következő változaton újra meg kell nézni őket.
+A második rész nyolc fájl (`Challenge2`, `2b`, `2c`, `3`, `3b`, `4`, `4b`, `4c`). A `Challenge2.lean` harmadik változata
+(`0f6184d`) két technikai sor törlése után lefordul (`7dd3536`); erről a 6.4. pont szól. A többi hét fájlnak a tárhelyen a második
+változata van (`51f849d`), és egyik sem fordul le. A 6.1. és a 6.2. pont a második változatról szól, a H4 sora kivételével ma is
+érvényes; a következő változaton újra meg kell nézni.
 
 ### 6.1. Eltérések
 
 | Állítás | Specifikáció | Tárhely | A cikk mondata | Osztály |
 | --- | --- | --- | --- | --- |
-| 12., H4 | `H4 E` üres, ezért `spec_12_nonempty` **hamis**, `spec_12_H4` pedig az üres hipotézisről szól | `H4`, `trueArith_mem_H4`: nem üres | „a complete, consistent extension of PA” | 1 |
+| 12., H4 (a 3. változatban megszűnt, lásd 6.4) | `H4 E` üres, ezért `spec_12_nonempty` **hamis**, `spec_12_H4` pedig az üres hipotézisről szól | `H4`, `trueArith_mem_H4`: nem üres | „a complete, consistent extension of PA” | 1 |
 | 3. | `spec_3`, `spec_3_data`: `UniversalBinaryPrinter` **nem létezik**, az állítás üres | `Optimal`, `optimal_univ`: van ilyen gép | „a fixed universal machine” | 1 |
 | 15., 18(d) | `spec_15_W`, `spec_15_O`, `spec_18d_O`: `PartialComputableIndexing` **nem létezik**, az állítás üres | a Mathlib `Code` felsorolása: `W`, `KleeneO` | „the binary relation computed by φ_e” | 1 |
 | 22(d) | `spec_22d`, `spec_22d_halting`: `OracleProgramEnumeration` **nem létezik**, az állítás üres | `Jf`, `High`, `K_effLimitVerifiableRel_iff` | „x is high, that is, x′ ≥_T ∅″” | 1 |
@@ -137,8 +138,8 @@ Az alábbi pontok a befagyasztott szövegről szólnak, és a következő válto
 
 A bizonyítások a `Refuted2.lean` fájlban vannak, a definíciók szó szerinti másolatával:
 `no_completeConsistentExtension`, `isEmpty_universalBinaryPrinter`, `isEmpty_encodable_complexityClaim`,
-`isEmpty_partialComputableIndexing`, `isEmpty_oracleProgramEnumeration`, `spec_21d_false`. A táblázat utolsó sorát nem
-bizonyítottuk, az csak a két szöveg összevetése.
+`isEmpty_partialComputableIndexing`, `isEmpty_oracleProgramEnumeration`, `spec_21d_false`. A táblázat utolsó sora
+csak a két szöveg összevetése; hogy a cikk mondatának két olvasata különböző halmazt ad, azt a 6.3. pont bizonyítja.
 
 **H4.** A levezethetőség nyílt formulákat is ad (például x₀ = x₀), a definíció viszont azt kéri, hogy minden levezethető
 formula az elméletben legyen, és az elméletben csak mondat lehet. Ez a kettő együtt nem teljesülhet.
@@ -177,18 +178,71 @@ kért 81 név mind szerepel, egyik sem kétszer. Eltűnt: `spec_18c_limit` (nem 
 | **Azonos szöveg, megváltozott definíció** | `spec_11`, `spec_12_H1`, `spec_12_H2`, `spec_22_truths` (korlátos mag; a Π₁-felsorolás ismételhet); `spec_16_thm14`, `spec_18d`; `spec_20a`, `spec_20b`, `spec_20b_other` (a szabály Bool-értékű függvény) |
 | **Változatlan** | `natSettledYesEvent_measurable`, `spec_1a`, `spec_16_certainty`, `spec_16_limit`, `spec_16_refutable`, `spec_16_thm1`, `spec_16_thm2`, `spec_16_thm9`, `spec_16_cor10`, `spec_19a_devices`, `spec_19c_necessary`, `spec_19c_nonlocal`, `spec_21b`, `spec_21c`, `spec_21c_general`, `spec_21d_fails`, `spec_21e`, `spec_22e` |
 
-### 6.3. Az A.8. pont és a tárhely: előzetes összevetés
+### 6.3. Az A.8. pont, a 17. tétel utáni bekezdés és a tárhely
 
-Az 1.1-es szöveg A.8. pontja nem érkezett meg a tárhelyhez. Az alábbi sorok azokból az idézetekből készültek, amelyeket a
-specifikáció docstringjei „Appendix A.8” jelzéssel közölnek; hogy ezek pontosak és teljesek-e, nem tudjuk. Az eredeti
-szöveggel az összevetést meg kell ismételni.
+A cikk 1.1-es változatának szövege a `blind-spec-feedback-2.md` fájlban van. A „Híd” oszlop tételei a `PaperA8.lean` fájl
+`PaperA8` névterében vannak, a `Bridge2` kezdetűek a `Bridge2Arith.lean` és a `Bridge2Models.lean` fájlban.
 
-| Fogalom | Az idézet szerint | A tárhelyen | Eltérés |
+| Fogalom | A.8. szerint | A tárhelyen | Híd | Eltérés |
+| --- | --- | --- | --- | --- |
+| Gép véletlennel | Φ^r(n) = x(n) minden n-re, r pénzfeldobás-sorozat | `Produces`, `coin half` | nem kell | nincs |
+| Kiszámítható törvény | két **egész** szám hányadosa | `ComputableLaw`: két természetes szám hányadosa | `computableLaw_iff` | egyenértékű |
+| Bonyolultság | rögzített univerzális gép, gépenként konstans többlet; F tételei „KC(x) > m” felsorolhatók és igazak | `Optimal`, `KCof`, `FormalSystemOf`; van ilyen gép: `optimal_univ` | nem kell | nincs. A tárhely gépe véges bitsorozatot ír ki; az A.8. nem mondja meg, mi a kimenet |
+| Aritmetika, jelek | 0, rákövetkező, +, ·, =, < | `Term`, `Formula` | `Bridge2.holds_iff`, `Bridge2.un_surj` | nevesített változók helyett de Bruijn-indexek |
+| Π₁-mondat | ∀x δ(x), δ kvantorai korlátosak | `IsPi1`, `IsD0` | nem kell | nincs |
+| Peano-aritmetika | a rákövetkező, +, ·, < szokásos axiómái és teljes indukció | `baseAx` és indukciós szabály; `HProv` | `Bridge2.holds_PA_iff`; a tárhelyen `PAEquiv.hprov_iff_prov` | a rendezés axiómái mások, a kettő egyenértékű |
+| Ellentmondásmentesség | nem vezethető le ellentmondás | `Prov`, a tárhely `H4`-ének feltétele | `PAEquiv.hprov_iff_prov` | nincs |
+| φₑ | a szokásos felsorolás | Mathlib `Nat.Partrec.Code` | nem kell | nincs |
+| A rendezés mezője | azok az a számok, amelyekre a ≤ a | `W`, `IsWellOrdering`: a ≤ b esetén a és b a mezőben van | `mem_W_iff`, `W_ne_WField`, `cor15_WField` | **a mondat kétféleképpen olvasható**, lásd lent |
+| Kleene O | a legszűkebb rendszer a felsorolt tulajdonságokkal | `OK`, `KleeneO`, `ltO` | `isNotationSystem_O`, `O_least`, `ltO_trans` | nincs |
+| Ugrás | az x-szel megálló programok halmaza | `JumpSet`: program–bemenet párok, ahol a kimenet 1 | `jump_equiv` | sok-egy értelemben egyenértékű |
+| ∅′ | a megállási probléma | `JumpSet (fun _ => 0)` | `jump_zero_equiv` | sok-egy értelemben egyenértékű |
+| A.6., emlékező válaszoló | a válasz a mostani kérdéstől is függ | `runM`, `answers` | nem kell | nincs |
+
+**A rendezés mezője (2. osztály).** Az A.8. nem mondja meg, mi történik, ha a ≤ b igaz, de a vagy b nincs a mezőben. A tárhely
+ilyenkor nem beszél jólrendezésről. A másik olvasatban csak a mezőre szorított reláció számít (`WField`). A két halmaz nem
+ugyanaz (`W_ne_WField`), de a 15. következmény mindkettőre igaz (`cor15`, illetve `cor15_WField`).
+
+**A 17. tétel utáni bekezdés.** A három pont a tárhely tételeiből következik (`after_thm17`), ha az első kettőben A = {0, 1}, mint a
+17. tételben.
+
+- Az első pont tetszőleges kódolható válaszhalmazra is igaz (`after_thm17_first`).
+- **A második pont végtelen válaszhalmazra hamis** (`after_thm17_second_fails`, 3. osztály): a 13. állítás y* viselkedését adó
+  válaszolók közt nincs kiszámítható, egy kiszámítható bíró biztosan cáfolja őket, és egyetlen válaszsorozatuk van, nem
+  kontinuum sok. A bekezdésben nem szerepel, hogy a második pont a 0–1 válaszokra vonatkozik, a harmadik pont viszont
+  kifejezetten természetes számokról szól. Ha a bekezdés A = {0, 1}-et a 17. tételből örökli, a mondat igaz, és a tárhely
+  bizonyítja; ha az A.6. tetszőleges A halmazát érti alatta, akkor többet állít, mint ami igaz.
+- A harmadik pont mindkét fele a tárhely tétele: `memory_thm14_iff`, `memory_thm14_iff_limit`.
+
+**Ami nem vethető össze.** A B.3., a B.18(c) és a B.21(d) pontosított mondata a `visszajelzes-3-kor.md` fájlban van, és ez nem
+érkezett meg.
+
+### 6.4. A `Challenge2.lean` harmadik változata
+
+Mind a kilenc tétele bizonyítva van (`Solution2.lean`), a Comparator és a nanoda elfogadja. Hamis vagy üres állítás nincs benne.
+
+| Állítás | A 2. változathoz képest | A tárhely tétele | Osztály |
 | --- | --- | --- | --- |
-| Π₁-mondat | ∀x δ(x), δ minden kvantora korlátos | `IsPi1`, `IsD0` | nincs |
-| Peano-aritmetika | a rákövetkező, az összeadás, a szorzás és a rendezés axiómái, és indukció minden formulára | `baseAx` és az indukciós szabály; Hilbert-féle alak: `HProv` | a rendezés axiómái mások (`baseAx`) vagy a definíció (`hAx`); a kettő kapcsolata: `PAEquiv1`–`PAEquiv5` |
-| KC | rögzített univerzális gép, konstans többlet; a program véges bináris szó | `Optimal`, `KCof` | a tárhely gépe véges szót ír ki; a specifikációé végtelen sorozatot is. Hogy az A.8. melyiket mondja, az eredeti szövegből dől el |
-| φₑ | a parciális kiszámítható függvények szokásos felsorolása | Mathlib `Nat.Partrec.Code` | nincs |
-| Kleene O | 1, 2^a, 3·5^e, növekvő kiszámítható határértékek, a legszűkebb ilyen rendszer | `OK`, `KleeneO` | nincs |
-| ugrás | az x orákulummal megálló programok halmaza | `JumpSet`, `Jf`: program és bemenet párjai, ahol a kimenet 1 | más kódolás; az egyenértékűséget híd fogja kimondani |
-| kiszámítható törvény | minden kezdőszelet valószínűsége két egész szám hányadosa, kiszámíthatóan | `ComputableLaw`: két természetes szám hányadosa | nincs érdemi |
+| `spec_1a`, `spec_1b` | változatlan | `CantorSpace.thm1a`, `thm1b` | – |
+| `nonempty_ArithmeticEnumeration` | új állítás | nincs párja; bizonyítás: `Bridge2.nonempty_enumeration` | – |
+| `spec_11` | változatlan | `Pi1Enum.lemma11a`, `lemma11b` | – |
+| `spec_12_H1`, `spec_12_H2` | változatlan | `Pi1Enum.prop12_H1`, `prop12_H2` | – |
+| `spec_12_H3` | a definícióban `classical`; a jelentés azonos | `Pi1Enum.prop12_H3` | – |
+| `spec_12_H4` | a definíció változott; **már nem üres** | az utolsó lépés: `H4_excludes`; a cáfolhatóság: `Bridge2.H4_refutable` | 2, lásd lent |
+| `spec_12_nonempty` | a definíció változott; **már igaz** | `Bridge2.H4_nonempty` | – |
+
+**Ahol a modell más, mint a tárhelyé.**
+
+- *Nevesített változók.* A specifikáció formuláiban a változóknak számnevük van; a tárhely de Bruijn-indexeket használ. Híd: `un`,
+  `holds_iff`, `spec_trueInNat_iff`, `spec_isArithSentence_iff`.
+- *Π₁-mondat.* A specifikáció több ∀-t is enged a korlátos mag előtt, és egyet sem követel meg; az A.8. egyet ír. A két felsorolás
+  igazságban megfelel egymásnak: `exists_pi1Enum`, `sat_pi1Of`.
+- *Levezethetőség.* A specifikáció logikai axiómái a **minden struktúrában igaz** formulák; a tárhely szabályokkal dolgozik. Az
+  A.8. nem rögzíti a logikai kalkulust. A H4 biztos cáfolhatósága ezért nem a tárhely tételéből jön, hanem külön bizonyítás:
+  `H4 E` egy Π⁰₁ osztály vetülete (Henkin-féle diagramok és kompaktság), `Bridge2Diagram.lean`. Azt, hogy a két H4 ugyanaz a halmaz,
+  nem bizonyítottuk; ehhez a tárhely kalkulusának teljességi tétele kellene. A megoldásnak nincs rá szüksége.
+- *Nem használt definíciók.* `ElementaryArithmeticAxioms`, `IsQuantifierFree`, `ArithmeticTruth`, `arithNumeral`: egy állításban sem
+  szerepelnek.
+
+**Üresség.** Az állítások egyetlen paraméterként szereplő szerkezete az `ArithmeticEnumeration`; van példánya. A `spec_1a` feltételei
+kielégíthetők (`NonVacuity2.hyp_spec_1a`). A többi definícióra a `NonVacuity2.lean` ad példát és ellenpéldát.
